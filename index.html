@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  班级魔法奖励学院 · 积分工作台（初中班级）
+  ============================================
+  单文件 HTML 工作台：真实花名册 6 个多人小组（每组 5 人）+ 4 名独立小队，共 34 人。
+  两套积分：①个人分（本轮，记在个人名义下，每周期从零开始；小组分＝组内个人分加总）②金币（永不清零，存背包里兑换礼物）。
+  数据保存在本机浏览器（IndexedDB），零外链、零 CDN、全部图标为内联 SVG。
+-->
+<html lang="zh-CN" data-page-node-id="CsxtsyGoWAp8zJUU3r9dLR">
+<head data-page-node-id="YsfoBoO8ClsjkOV2QFTbeB">
+<meta charset="UTF-8" data-page-node-id="iBKe6Ub0ZfeDcBHwZXsnwB">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="mE46tyolfOSsfItBlwXaBE">
+<title>班级魔法奖励学院 · 积分工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page-node-id="eQ4TeRX6pDUDBzOATVTEnC">
+<div class="app" data-page-node-id="cNZCLbPQCpw1pnECxDioHB">
+  <div class="scrim" id="scrim" data-page-node-id="76sVXmMkzoefBqW9n1tYDl"></div>
+
+  <aside class="sidebar" id="sidebar" data-page-node-id="wIpQeft6YEc39FFPwMub8z">
+    <div class="brand" data-page-node-id="nKAA7JPiyvndjs4FBlGaVs">
+      <div class="logo" id="brandLogo" data-page-node-id="ZbUPTNHzyqqJ9R4GQhhHos"></div>
+      <div data-page-node-id="2GDHqTfJEhwSu0D2LcgmmF">
+        <div class="name" data-page-node-id="WBk8jL675IappHhPKbYoQi">魔法奖励学院</div>
+        <div class="sub" id="brandSub" data-page-node-id="2om6u64BC39D57I3CSWskC">积分工作台</div>
+      </div>
+    </div>
+    <div class="nav-group-label" data-page-node-id="kFBom74RYcBidlKiRK2SJD">学院总览</div>
+    <div class="nav-item active" data-view="overview" data-mode="teacher" data-page-node-id="LkMOmRAILCDvtTdJsALwOB"></div>
+    <div class="nav-item" data-view="quick" data-mode="teacher" data-page-node-id="QkAddScoreBoard01"></div>
+    <div class="nav-group-label" data-page-node-id="P2EdTotFT555f6l1RRI1IR">积分管理</div>
+    <div class="nav-item" data-view="score" data-mode="teacher" data-page-node-id="jeIOADLxbnUWLuRFWfPzPa"></div>
+    <div class="nav-item" data-view="groups" data-mode="teacher" data-page-node-id="Q6JKbI5fiiqDw0tC8hSWgC"></div>
+    <div class="nav-item" data-view="ranks" data-mode="teacher" data-page-node-id="Oqi9DlDAN1MdHVKPR4HlXQ"></div>
+    <div class="nav-group-label" data-page-node-id="tp0738iR1MFqTYdys3Mu5z">奖励中心</div>
+    <div class="nav-item" data-view="shop" data-mode="both" data-page-node-id="1arDCvICrL8vJ5hsCabLRT"></div>
+    <div class="nav-item" data-view="wheel" data-mode="teacher" data-page-node-id="50fvIHAvGRnoxlm7akt5Bs"></div>
+    <div class="nav-item" data-view="wishes" data-mode="both" data-page-node-id="zGa4iLnxIhxMPDFNLXGS00"></div>
+    <div class="nav-group-label" data-page-node-id="Nv0wF1C99O0WDqL4hgdK2I">档案与设置</div>
+    <div class="nav-item" data-view="archive" data-mode="teacher" data-page-node-id="8AZNxC8AwcdPSBWavl2x9X"></div>
+    <div class="nav-item" data-view="settings" data-mode="teacher" data-page-node-id="dktrp2iXuL56ud4MHAS9pV"></div>
+    <div class="nav-item" data-view="student" data-mode="both" data-page-node-id="eLma47mmqIc9HAiHN4UpgE"></div>
+    <div class="sidebar-foot" data-page-node-id="c4hPKSoIp4c0QATHlwC1sv">数据保存在本机浏览器<br data-page-node-id="bz0K1fLH7HJST4vkeDYeYG">未上传云端，建议定期备份</div>
+  </aside>
+
+  <div class="main-wrap" data-page-node-id="kAP8BeD25Ogu12pjk9MDZ9">
+    <header class="topbar" data-page-node-id="hIYd5xWaL9W5DCXPF4AHlZ">
+      <div class="tb-left" data-page-node-id="LgJhlEllygMWP6gcjfVIF8">
+        <button class="menu-btn" id="menuBtn" aria-label="菜单" data-page-node-id="BiZ8FjAjJX8lpdYtMnwLmR"></button>
+        <span class="tb-title" id="viewTitle" data-page-node-id="kwTQMPuA5i4E9Gd0y63qhi">首页概览</span>
+        <span class="tb-week" id="roundLabel" data-page-node-id="TvCRL0UHLoH68e57OC3Inz"></span>
+      </div>
+      <div class="tb-right" data-page-node-id="REbq3GikxklUzlGuo1suIJ">
+        <button class="mode-pill" id="modePill" data-page-node-id="feNwOBqed8nldrnSX7A75c"></button>
+        <span class="save-status s-saved" id="saveStatus" data-page-node-id="j6jR5Co3Ya1VxPP65dGpRn"><span class="dot" data-page-node-id="N3AUMpAH3eRTFGiXIBIgJ1"></span><span id="saveText" data-page-node-id="H2Bz0bIEzJxl9VfL79w9Yh">修改已保存</span></span>
+        <button class="btn" id="btnPrint" title="打印当前页" data-page-node-id="zRpkT6JQb0mwWp9IPBrEHy"><span data-page-node-id="KAa3whbmdZMRwjEUDfmwJy">打印</span></button>
+        <button class="btn tb-tools" id="btnCSV" title="导出存档记录 CSV" data-page-node-id="FjOT4dOOrjQMWOm0k4z05w"><span data-page-node-id="ZS4CcNGZ0Qurgu0DRb2IvU">CSV</span></button>
+        <button class="btn tb-tools" id="btnExport" title="导出完整备份" data-page-node-id="b5qWXmCcC8Q8J49NMHnLpS"><span data-page-node-id="aTgzQLAoJC3Vr2NYKH1kEA">备份</span></button>
+        <button class="btn tb-tools" id="btnImport" title="导入备份" data-page-node-id="1ATKJ7S2hzQ6ACXrSSTwh2"><span data-page-node-id="V8oGWDTVqIRumyVPJJU758">导入</span></button>
+        <input type="file" id="importFile" accept="application/json" class="hidden" data-page-node-id="so2tFWESuDiXh0CzTdLWL6">
+      </div>
+    </header>
+    <main class="content" data-page-node-id="WSbuWQNHQ944MHRO6TX0BF">
+      <div class="notice hidden" id="envNotice" data-page-node-id="A3IOytSWnj58f131RaDNnb"></div>
+      <div id="viewRoot" data-page-node-id="0O5LXW0KB7L3O3qBUFF1bO"></div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-mask hidden" id="mask" data-page-node-id="39YupYlstLIzWPBRKq1Dm8">
+  <div class="modal" id="modalBox" data-page-node-id="4dZXgMcOUO0ryPow72T5cZ">
+    <div class="modal-head" data-page-node-id="hWFsaHoehgKGmtFrvj5U5f">
+      <h3 id="modalTitle" data-page-node-id="Fp31B2xArMFTj8q4pRGjga"></h3>
+      <button class="close" data-act="closeModal" aria-label="关闭" data-page-node-id="FCFT0o9sVpyDna4VWQi6CZ">&times;</button>
+    </div>
+    <div id="modalBody" data-page-node-id="7xkdZKTnOChiGhp5eLczk9"></div>
+  </div>
+</div>
+
+<div class="modal-mask hidden" id="fmask" data-page-node-id="a6FxCb3f5oww8Ccl3YkpFi">
+  <div class="modal modal-sm" data-page-node-id="ysBN0dIus8ttF6MJWcEaT1">
+    <div class="modal-head" data-page-node-id="GAXK4HhDVEMqo8j2eDmrfV"><h3 id="fTitle" data-page-node-id="hv2YaUM3vf3FkBt56KAQKB"></h3></div>
+    <div id="fBody" data-page-node-id="qaN1LADjh5JH8LvVO71q1G"></div>
+    <div class="modal-foot" data-page-node-id="oOLWs7m9xbAQKuyv97qDoy">
+      <button class="btn" data-act="fno" data-page-node-id="EZ3RjcmEZPHcafFsnhByUF">取消</button>
+      <button class="btn btn-primary" data-act="fyes" id="fYes" data-page-node-id="HNYguqZFtdIW04y2E8OMzl">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" data-page-node-id="u0RGTZ6LHztD0G5Nrejr61"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
