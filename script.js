@@ -301,6 +301,9 @@ function seedFirstRun(){
 }
 async function persistAll(){
   if(!apiReady) throw new Error('SQLite API 尚未连接');
+  /* replace 是全量事务：先把已经排队的增量写完，再做快照替换，避免请求乱序 */
+  if(pending.size) flush();
+  await apiWritePromise;
   await apiJSON('/api/replace', {
     method:'POST',
     body:JSON.stringify({tables:data})
