@@ -2041,25 +2041,36 @@ function redeemModal(itemId){
     '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
       '<button class="btn btn-primary" data-act="doRedeem" data-id="' + it.id + '">确认兑换</button></div>', 'sm');
 }
-function doRedeem(itemId, sid){
+async function doRedeem(itemId, sid){
   const it = data.shop.find(x => x.id === itemId); if(!it) return;
   sid = sid || (mode === 'student' ? currentStudentId : '');
   if(!sid){ toast('请先选择学生', 'warn'); return; }
   const s = stud(sid); if(!s) return;
+  if(!apiReady){ toast('SQLite 服务未连接，无法兑换', 'err'); return; }
   const bal = honorOf(sid);
   if(r1(bal - it.cost) < 0){ toast(s.name + ' 的金币不足（当前 ' + fmtPts(bal) + ' 金币）', 'warn'); return; }
   if(it.stock === 0){ toast('「' + it.name + '」已兑完，请先在商城补充库存', 'warn'); return; }
-  const ts = Date.now();
-  const rec = {id:uid(), ts:ts, kind:'score', dim:'honor', delta:r1(-it.cost), reason:'兑换商品：' + it.name,
-    sid:sid, gid:s.groupId || null, roundId:activeRound() ? activeRound().id : '', batch:uid(), operator:mode};
-  data.records.push(rec); queuePut('records', rec);
-  const rd = {id:uid(), ts:ts, sid:sid, itemId:it.id, name:it.name, cost:r1(it.cost), status:'pending'};
-  data.redeems.push(rd); queuePut('redeems', rd);
-  if(it.stock >= 0){ it.stock = Math.max(0, it.stock - 1); upsert('shop', it); }
-  toast(s.name + ' 兑换成功，扣除 ' + fmtPts(it.cost) + ' 金币，请向班主任领取');
-  closeModal(); render();
+  try{
+    const out = await apiJSON('/api/redeem', {
+      method:'POST',
+      body:JSON.stringify({
+        sid:sid, itemId:itemId,
+        roundId:activeRound() ? activeRound().id : '',
+        operator:mode
+      })
+    });
+    const rec = out.result.record, rd = out.result.redeem, shop = out.result.shop;
+    data.records.push(rec);
+    data.redeems.push(rd);
+    const idx = data.shop.findIndex(x => x.id === shop.id);
+    if(idx >= 0) data.shop[idx] = shop;
+    else data.shop.push(shop);
+    toast(s.name + ' 兑换成功，扣除 ' + fmtPts(it.cost) + ' 金币，请向班主任领取');
+    closeModal(); render();
+  }catch(e){
+    toast('兑换未完成：' + e.message, 'err');
+  }
 }
-
 /* ═══════════════ 转盘动作 ═══════════════ */
 let editingPrizeId = '';
 function prizeModal(id){
