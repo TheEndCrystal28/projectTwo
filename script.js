@@ -3103,13 +3103,14 @@ async function wipeAll(){
     '建议先点「导出完整备份」留一份文件。清空后页面会恢复为初始空状态。</div>', '确认清空');
   if(!ok) return;
   exportJSON();
-  for(const s of STORES){
-    await new Promise(res => {
-      const tx = db.transaction(s, 'readwrite'); tx.objectStore(s).clear();
-      tx.oncomplete = res; tx.onerror = res;
-    });
+  try{
+    await apiJSON('/api/replace', {method:'POST', body:JSON.stringify({tables:{
+      students:[],groups:[],records:[],shop:[],redeems:[],prizes:[],draws:[],wishes:[],rounds:[],meta:[]
+    }})});
+    location.reload();
+  }catch(e){
+    toast('服务器未连接，未清空数据', 'err');
   }
-  location.reload();
 }
 
 /* ═══════════════ 事件委托 ═══════════════ */
