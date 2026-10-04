@@ -145,7 +145,7 @@ function flush(){
       setStatus('unsaved');
       /* 放回队列，避免网络瞬断造成静默丢数据 */
       operations.forEach(op => {
-        const key = op.store + ':' + (op.key || (op.value && (op.value.sid || op.value.id)));
+        const key = op.store + ':' + (op.key || (op.value && (op.value.id || op.value.sid)));
         pending.set(key, op.op === 'delete'
           ? {store:op.store, key:op.key, del:true}
           : {store:op.store, value:op.value, del:false});
@@ -1270,9 +1270,11 @@ function renderSettings(){
         '<option value="2"' + (st.cycleWeeks === 2 ? ' selected' : '') + '>2 周</option>' +
         '<option value="3"' + (st.cycleWeeks === 3 ? ' selected' : '') + '>3 周</option>' +
         '<option value="4"' + (st.cycleWeeks === 4 ? ' selected' : '') + '>4 周</option></select></label>' +
-      '<label class="field">班主任操作口令<input id="setPin" value="' + esc(st.pin) + '" placeholder="用于学生端返回"></label>' +
     '</div>' +
-    '<div style="margin-top:8px"><button class="btn btn-primary" data-act="saveSet">' + svg(I.check) + '保存设置</button></div></div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">' +
+      '<button class="btn btn-primary" data-act="saveSet">' + svg(I.check) + '保存设置</button>' +
+      '<button class="btn" data-act="changePassword">' + svg(I.key) + '修改班主任密码</button>' +
+    '</div></div>' +
   '<div class="card card--scroll"><div class="card-head"><div>' +
     '<h3 class="card-title">' + svg(I.star) + '快捷加减分理由</h3>' +
     '<p class="card-sub">加减分弹窗里的一键选项，可按班级习惯增删</p></div></div>' +
@@ -1335,9 +1337,9 @@ function renderSettings(){
       '&nbsp;&nbsp;– 误点随时可「撤回」：撤回不会删除原记录，而是补写一条反向的冲正记录。<br>' +
       '· <b>两条账互不影响</b>：点「开启新一轮」时，<b>个人分会清零重新开始</b>（小组分随之归零）；' +
       '「金币」是学生已拥有的资产，<b>永不清零</b>，换周期也不会消失。<br>' +
-      '· <b>学生查看端</b>：点右上角切换后，只能查看自己的积分、商城商品、自己的愿望与自己提交愿望，' +
-      '所有加减分与管理入口都会隐藏；许愿池的「抽取心愿」也只有班主任模式可用。返回班主任模式需要口令（当前口令见上方，可修改）。<br>' +
-      '· 口令只用于切换模式，属于本地提醒性质，不替代账号安全措施。' +
+      '· <b>学生查看端</b>：网页打开时默认进入此模式，只能查看自己的积分、商城商品、自己的愿望与自己提交愿望，' +
+      '所有管理入口都会隐藏；返回班主任模式需要服务器验证的密码。<br>' +
+      '· <b>班主任密码</b>只保存为服务器上的加盐密码哈希，浏览器源码中不包含密码，也不会把密码发到数据表里。' +
     '</div></div>' +
   '<div class="card card--scroll"><div class="card-head"><h3 class="card-title">' + svg(I.archive) + '数据管理</h3></div>' +
     '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
@@ -1428,7 +1430,7 @@ const NAV_ICON = {overview:I.home, quick:I.sparkle, score:I.scale, groups:I.user
 const NAV_LABEL = {overview:'首页概览', quick:'快速加分台', score:'积分操作台', groups:'小组与小队', ranks:'排行榜', shop:'积分商城',
   wheel:'幸运转盘', wishes:'许愿池', archive:'存档与统计', settings:'工作台设置', student:'学生中心'};
 let currentView = 'overview';
-let mode = 'teacher';
+let mode = 'student';
 let currentStudentId = '';
 
 function render(){
@@ -3512,7 +3514,6 @@ document.addEventListener('click', e => {
       st.className = (($('#setClass') || {}).value || '').trim() || st.className;
       st.termName = (($('#setTerm') || {}).value || '').trim() || st.termName;
       st.cycleWeeks = parseInt(($('#setWeeks') || {}).value || '2', 10);
-      st.pin = (($('#setPin') || {}).value || '').trim() || '2026';
       upsert('meta', st);
       toast('设置已保存'); render(); break;
     }
@@ -3702,29 +3703,65 @@ document.addEventListener('input', e => {
 });
 
 /* ═══════════════ 模式切换（权限）═══════════════ */
-function toggleMode(){
+async function toggleMode(){
   if(mode === 'teacher'){
+    try{ await apiJSON('/api/auth/logout', {method:'POST'}); }catch(e){}
     mode = 'student';
     switchView('student');
-    toast('已切换到学生查看端：只能查看自己的积分、商城与许愿池');
-  }else{
-    const st = settings();
-    openModal('返回班主任模式',
-      '<div class="field"><label>请输入班主任口令</label><input id="pinInput" type="password" placeholder="默认口令 ' + esc(st.pin) + '" style="height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit"></div>' +
-      '<div class="impact" style="margin-top:16px">口令用于避免学生误改数据，可在「工作台设置」中修改。若忘记口令，可在设置页「权限说明」处查看当前口令。</div>' +
-      '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
-      '<button class="btn btn-primary" data-act="doPin">进入班主任模式</button></div>', 'sm');
+    toast('已切换到学生查看端');
+    return;
   }
+  openTeacherLogin();
 }
-document.addEventListener('click', e => {
-  const el = e.target.closest('[data-act="doPin"]');
+function openTeacherLogin(){
+  openModal('进入班主任模式',
+    '<div class="field"><label>班主任密码</label><input id="teacherPassword" type="password" autocomplete="current-password" placeholder="请输入密码" style="height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit"></div>' +
+    '<div class="impact" style="margin-top:16px">密码由服务器验证；源码和浏览器数据中不会保存密码。</div>' +
+    '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
+    '<button class="btn btn-primary" data-act="doTeacherLogin">进入班主任模式</button></div>', 'sm');
+}
+function openPasswordChange(){
+  openModal('修改班主任密码',
+    '<div class="field"><label>当前密码</label><input id="currentPassword" type="password" autocomplete="current-password" style="height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit"></div>' +
+    '<div class="field" style="margin-top:16px"><label>新密码（至少 8 位）</label><input id="newPassword" type="password" autocomplete="new-password" style="height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit"></div>' +
+    '<div class="field" style="margin-top:16px"><label>再次输入新密码</label><input id="newPassword2" type="password" autocomplete="new-password" style="height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit"></div>' +
+    '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
+    '<button class="btn btn-primary" data-act="doPasswordChange">修改密码</button></div>', 'sm');
+}
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act="doTeacherLogin"]');
   if(!el) return;
-  const v = (($('#pinInput') || {}).value || '').trim();
-  if(v === settings().pin){
-    mode = 'teacher'; closeModal(); switchView('overview');
-    toast('已进入班主任模式，可编辑全部数据');
-  }else{
-    toast('口令不正确，请重试', 'err');
+  const input = $('#teacherPassword');
+  const password = input ? input.value : '';
+  if(!password){ toast('请输入密码', 'warn'); return; }
+  try{
+    await apiJSON('/api/auth/login', {method:'POST', body:JSON.stringify({password:password})});
+    mode = 'teacher';
+    closeModal();
+    switchView('overview');
+    toast('已进入班主任模式');
+  }catch(err){
+    toast('登录失败：' + err.message, 'err', 3000);
+    if(input) input.select();
+  }
+});
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act="doPasswordChange"]');
+  if(!el) return;
+  const current = (($('#currentPassword') || {}).value || '');
+  const next = (($('#newPassword') || {}).value || '');
+  const next2 = (($('#newPassword2') || {}).value || '');
+  if(next.length < 8){ toast('新密码至少需要 8 位', 'warn'); return; }
+  if(next !== next2){ toast('两次新密码不一致', 'warn'); return; }
+  try{
+    await apiJSON('/api/auth/change-password', {
+      method:'POST',
+      body:JSON.stringify({currentPassword:current,newPassword:next})
+    });
+    closeModal();
+    toast('班主任密码已修改');
+  }catch(err){
+    toast('密码修改失败：' + err.message, 'err', 3000);
   }
 });
 
