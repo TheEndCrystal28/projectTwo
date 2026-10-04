@@ -43,7 +43,53 @@ async function apiJSON(path, options){
   if(!res.ok || !body || body.ok === false) throw new Error((body && body.error) || ('API 请求失败：' + res.status));
   return body;
 }
-async function apiState(){
+async function normalizeTables(tables){
+  const out = Object.assign({}, tables || {});
+  const fromTenths = v => {
+    const n = Number(v);
+    if(!Number.isFinite(n)) return 0;
+    return n / 10;
+  };
+  out.records = (out.records || []).map(r => {
+    const x = Object.assign({}, r);
+    if(x.delta == null && x.delta_tenths != null) x.delta = fromTenths(x.delta_tenths);
+    return x;
+  });
+  out.shop = (out.shop || []).map(r => {
+    const x = Object.assign({}, r);
+    if(x.cost == null && x.cost_tenths != null) x.cost = fromTenths(x.cost_tenths);
+    return x;
+  });
+  out.redeems = (out.redeems || []).map(r => {
+    const x = Object.assign({}, r);
+    if(x.cost == null && x.cost_tenths != null) x.cost = fromTenths(x.cost_tenths);
+    return x;
+  });
+  out.prizes = (out.prizes || []).map(r => {
+    const x = Object.assign({}, r);
+    if(x.cost == null && x.cost_tenths != null) x.cost = fromTenths(x.cost_tenths);
+    if(x.honor == null && x.honor_tenths != null) x.honor = fromTenths(x.honor_tenths);
+    return x;
+  });
+  out.draws = (out.draws || []).map(r => {
+    const x = Object.assign({}, r);
+    if(x.cost == null && x.cost_tenths != null) x.cost = fromTenths(x.cost_tenths);
+    if(x.honor == null && x.honor_tenths != null) x.honor = fromTenths(x.honor_tenths);
+    return x;
+  });
+  out.rounds = (out.rounds || []).map(r => {
+    const x = Object.assign({}, r);
+    if(Array.isArray(x.snapshot)) x.snapshot = x.snapshot.map(s => {
+      const y = Object.assign({}, s);
+      if(y.pts == null && y.pts_tenths != null) y.pts = fromTenths(y.pts_tenths);
+      return y;
+    });
+    return x;
+  });
+  return out;
+}
+
+function apiState(){
   const out = await apiJSON('/api/state');
   return out.tables;
 }
@@ -3782,7 +3828,7 @@ async function init(){
       }catch(e){ legacyTables = null; }
     }
 
-    const tables = await bootstrapAPI(legacyTables || {});
+    const tables = normalizeTables(await bootstrapAPI(legacyTables || {}));
     STORES.forEach(store => { data[store] = Array.isArray(tables[store]) ? tables[store] : []; });
     apiReady = true;
 
