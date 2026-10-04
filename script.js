@@ -89,7 +89,7 @@ async function normalizeTables(tables){
   return out;
 }
 
-function apiState(){
+async function apiState(){
   const out = await apiJSON('/api/state');
   return out.tables;
 }
