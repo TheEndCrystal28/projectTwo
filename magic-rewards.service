@@ -1,0 +1,19 @@
+[Unit]
+Description=Magic Rewards SQLite API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/html
+ExecStart=/usr/bin/python3 /var/www/html/server.py
+Restart=always
+RestartSec=2
+User=www-data
+Group=www-data
+StateDirectory=magic-rewards
+Environment=MAGIC_REWARDS_DB=/var/lib/magic-rewards/magic_rewards.db
+Environment=MAGIC_REWARDS_HOST=127.0.0.1
+Environment=MAGIC_REWARDS_PORT=8000
+
+[Install]
+WantedBy=multi-user.target
