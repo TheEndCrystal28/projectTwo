@@ -1,10 +1,8 @@
-/* ═══════════════ 数据层（本机浏览器存储，范式见工作台规范）═══════════════ */
-const WORKBENCH_ID = 'junior-magic-reward-academy-class1';   // 初中 · 魔法奖励学院 · 1 班
-const DB_NAME = 'teacher-workbench-' + WORKBENCH_ID;
-const DB_VERSION = 1;
+/* ═══════════════ 数据层（SQLite API，本机 / 服务器统一）═══════════════ */
+const WORKBENCH_ID = 'junior-magic-reward-academy-class1';
+const DB_VERSION = 2;
 const STORES = ['students','groups','records','shop','redeems','prizes','draws','wishes','rounds','meta'];
 
-/* 真实花名册：6 个多人小组（每组 5 人）+ 4 名独立小队学生 */
 const ROSTER = [
   {g:'第1组', names:['钟佳雯','杨凯迪','肖景元','王晓彬','邓天佑']},
   {g:'第2组', names:['朱晟睿','孙晟睿','李书瑶','胡腾','黄楚仪']},
@@ -13,16 +11,17 @@ const ROSTER = [
   {g:'第5组', names:['柳丁懿','蔡云钰','陈可心','黄洛曦','李睿麒']},
   {g:'第6组', names:['杨圳轩','朱子淇','乔子宸','王紫涵','徐子依']}
 ];
-const SOLO_NAMES = ['邵恩泽','邓恺','何家霖','樊君宇'];   // 单独坐 → 独立小队
+const SOLO_NAMES = ['邵恩泽','邓恺','何家霖','樊君宇'];
 
 const data = {students:[],groups:[],records:[],shop:[],redeems:[],prizes:[],draws:[],wishes:[],rounds:[],meta:[]};
-let db = null;
+let apiReady = false;
+let apiWritePromise = Promise.resolve();
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 const $  = s => document.querySelector(s);
 const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ── 分值精度工具：所有分值统一保留 1 位小数，避免浮点误差（如 0.30000000000000004）── */
+/* 分值统一按 0.1 分保存；SQLite 后端实际以整数 tenths 存储，彻底避免浮点误差 */
 const r1 = n => {
   const v = Number(n);
   if(!isFinite(v)) return 0;
@@ -30,82 +29,86 @@ const r1 = n => {
 };
 const fmtPts = n => { const v = r1(n); return Number.isInteger(v) ? String(v) : v.toFixed(1); };
 const parsePts = v => {
-  const n = parseFloat(String(v == null ? '' : v).replace(/[^\d\-+.]/g, ''));
-  return isFinite(n) ? r1(n) : NaN;
+  const s = String(v == null ? '' : v).trim();
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return NaN;
+  return r1(Number(s));
 };
 const sum = (arr, f) => r1(arr.reduce((a,b) => a + (Number(f(b)) || 0), 0));
 
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    if(!('indexedDB' in window)){ reject(new Error('本机存储不可用')); return; }
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = e => {
-      const d = e.target.result;
-      // 累加式建表：后续新增模块时递增 DB_VERSION 并在此追加，勿删旧分支
-      if(!d.objectStoreNames.contains('students')){ const s=d.createObjectStore('students',{keyPath:'sid'}); s.createIndex('by_group','groupId'); }
-      if(!d.objectStoreNames.contains('groups')){ d.createObjectStore('groups',{keyPath:'id'}); }
-      if(!d.objectStoreNames.contains('records')){ const s=d.createObjectStore('records',{keyPath:'id'}); s.createIndex('by_round','roundId'); s.createIndex('by_sid','sid'); }
-      if(!d.objectStoreNames.contains('shop')){ d.createObjectStore('shop',{keyPath:'id'}); }
-      if(!d.objectStoreNames.contains('redeems')){ const s=d.createObjectStore('redeems',{keyPath:'id'}); s.createIndex('by_sid','sid'); }
-      if(!d.objectStoreNames.contains('prizes')){ d.createObjectStore('prizes',{keyPath:'id'}); }
-      if(!d.objectStoreNames.contains('draws')){ const s=d.createObjectStore('draws',{keyPath:'id'}); s.createIndex('by_gid','gid'); }
-      if(!d.objectStoreNames.contains('wishes')){ const s=d.createObjectStore('wishes',{keyPath:'id'}); s.createIndex('by_sid','sid'); }
-      if(!d.objectStoreNames.contains('rounds')){ d.createObjectStore('rounds',{keyPath:'id'}); }
-      if(!d.objectStoreNames.contains('meta')){ d.createObjectStore('meta',{keyPath:'id'}); }
-    };
-    req.onsuccess = e => { db = e.target.result; resolve(); };
-    req.onerror = () => reject(req.error);
+async function apiJSON(path, options){
+  const opts = Object.assign({headers:{'Content-Type':'application/json'}}, options || {});
+  const res = await fetch(path, opts);
+  let body = null;
+  try{ body = await res.json(); }catch(e){}
+  if(!res.ok || !body || body.ok === false) throw new Error((body && body.error) || ('API 请求失败：' + res.status));
+  return body;
+}
+async function apiState(){
+  const out = await apiJSON('/api/state');
+  return out.tables;
+}
+async function bootstrapAPI(legacyTables){
+  const out = await apiJSON('/api/bootstrap', {
+    method:'POST',
+    body:JSON.stringify({workbenchId:WORKBENCH_ID, dbVersion:DB_VERSION, tables:legacyTables || {}})
   });
+  return out.tables;
 }
-function getAll(store){
-  return new Promise(res => {
-    if(!db){ res([]); return; }
-    try{
-      const r = db.transaction(store,'readonly').objectStore(store).getAll();
-      r.onsuccess = () => res(r.result || []);
-      r.onerror = () => res([]);
-    }catch(e){ res([]); }
-  });
-}
-async function loadAll(){
-  for(const s of STORES){ data[s] = await getAll(s); }
-}
-/* 只写变更的记录 / 字段，防抖批处理；失败回到「修改未保存」不假成功 */
+
+/* 只写发生变化的记录；服务端每批写入使用一个 SQLite 事务 */
 const pending = new Map();
 let saveTimer = null;
+let saveError = null;
 function setStatus(state){
   const el = $('#saveStatus'), t = $('#saveText');
   if(!el) return;
   el.className = 'save-status ' + (state === 'unsaved' ? 's-unsaved' : state === 'saving' ? 's-saving' : 's-saved');
   t.textContent = state === 'unsaved' ? '修改未保存' : state === 'saving' ? '保存中…' : '修改已保存';
 }
-function queuePut(store, value){ if(READONLY) return; pending.set(store + ':' + (value.sid || value.id), {store, value, del:false}); scheduleFlush(); }
-function queueDel(store, key){ if(READONLY) return; pending.set(store + ':' + key, {store, key, del:true}); scheduleFlush(); }
+function queuePut(store, value){
+  if(READONLY) return;
+  pending.set(store + ':' + (value.sid || value.id), {store, value, del:false});
+  scheduleFlush();
+}
+function queueDel(store, key){
+  if(READONLY) return;
+  pending.set(store + ':' + key, {store, key, del:true});
+  scheduleFlush();
+}
 function scheduleFlush(){
   setStatus('unsaved');
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(flush, 500);
+  saveTimer = setTimeout(flush, 300);
 }
-async function flush(){
-  if(!pending.size) return;
-  if(!db){ return; }
-  setStatus('saving');
+function flush(){
+  if(!pending.size || !apiReady) return apiWritePromise;
   const items = Array.from(pending.values());
   pending.clear();
-  try{
-    const stores = Array.from(new Set(items.map(i => i.store)));
-    const tx = db.transaction(stores, 'readwrite');
-    items.forEach(it => {
-      const st = tx.objectStore(it.store);
-      if(it.del) st.delete(it.key); else st.put(it.value);
-    });
-    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
-    setStatus('saved');
-    try{ localStorage.setItem('twb:' + WORKBENCH_ID + ':lastSaved', new Date().toISOString()); }catch(e){}
-  }catch(e){
-    setStatus('unsaved');
-    toast('数据未能写入本机，请点右上角「备份」先导出一份', 'err');
-  }
+  const operations = items.map(it => it.del
+    ? {op:'delete', store:it.store, key:it.key}
+    : {op:'put', store:it.store, value:it.value});
+  apiWritePromise = apiWritePromise.then(async () => {
+    setStatus('saving');
+    try{
+      await apiJSON('/api/batch', {method:'POST', body:JSON.stringify({operations})});
+      saveError = null;
+      setStatus('saved');
+      try{ localStorage.setItem('twb:' + WORKBENCH_ID + ':lastSaved', new Date().toISOString()); }catch(e){}
+    }catch(e){
+      saveError = e;
+      setStatus('unsaved');
+      /* 放回队列，避免网络瞬断造成静默丢数据 */
+      operations.forEach(op => {
+        const key = op.store + ':' + (op.key || (op.value && (op.value.sid || op.value.id)));
+        pending.set(key, op.op === 'delete'
+          ? {store:op.store, key:op.key, del:true}
+          : {store:op.store, value:op.value, del:false});
+      });
+      toast('服务器未保存本次修改，请检查本地 Python 服务后重试', 'err', 3500);
+    }
+    if(pending.size) scheduleFlush();
+  });
+  return apiWritePromise;
 }
 function upsert(store, obj, keyField){
   const kf = keyField || 'id';
@@ -120,7 +123,8 @@ function dropEntity(store, key, keyField){
   queueDel(store, key);
 }
 
-/* ═══════════════ 领域模型助手 ═══════════════ */
+/* 领域模型助手 */
+ ═══════════════ */
 const settings = () => data.meta.find(m => m.id === 'settings');
 const activeRound = () => data.rounds.find(r => r.status === 'active') || data.rounds[0];
 const stud = sid => data.students.find(s => s.sid === sid);
@@ -297,19 +301,14 @@ function seedFirstRun(){
   );
 }
 async function persistAll(){
-  // 单事务原子写入：任一 store 失败则整体回滚，绝不留下「学生已存、小组未存」这类半份数据
-  return new Promise((resolve, reject) => {
-    if(!db){ reject(new Error('本机存储不可用')); return; }
-    const tx = db.transaction(STORES, 'readwrite');
-    STORES.forEach(s => {
-      const st = tx.objectStore(s);
-      st.clear();
-      data[s].forEach(r => st.put(r));
-    });
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error);
+  if(!apiReady) throw new Error('SQLite API 尚未连接');
+  await apiJSON('/api/replace', {
+    method:'POST',
+    body:JSON.stringify({tables:data})
   });
+  pending.clear();
+  saveError = null;
+  setStatus('saved');
 }
 
 /* ═══════════════ 通用小工具 ═══════════════ */
@@ -3732,40 +3731,70 @@ async function init(){
     render();
     return;
   }
+
   setStatus('saving');
-  if(location.protocol === 'file:'){
-    const n = $('#envNotice'); n.classList.remove('hidden');
-    n.innerHTML = svg(I.lock) + '<span>数据保存在这台电脑的当前浏览器里，未上传云端；换电脑或换浏览器不会同步，建议定期点右上角「备份」留一份存档文件。</span>';
-  }
+  const n = $('#envNotice');
   try{
-    await openDB();
-    await loadAll();
-    const isEmpty = data.students.length === 0 && data.rounds.length === 0 && data.groups.length === 0;
-    if(isEmpty){ seedFirstRun(); await persistAll(); }
-    else{
-      // 自愈：补齐缺失的骨架数据（历史半份数据或手工清库后的兜底），避免页面打不开
-      if(!data.rounds.length){
-        const nr = {id:uid(), seq:1, name:'第 1 轮 PK', startAt:Date.now(), status:'active', snapshot:null};
-        data.rounds.push(nr); queuePut('rounds', nr);
-      }
-      if(!data.meta.some(m => m.id === 'settings')){
-        const st = defaultSettings(); data.meta.push(st); queuePut('meta', st);
-      }
+    /* 首次启动时，把现有 IndexedDB 快照作为一次性迁移源；之后服务器状态永远是唯一真源 */
+    let legacyTables = null;
+    const legacy = window.indexedDB;
+    if(legacy){
+      try{
+        const oldName = 'teacher-workbench-' + WORKBENCH_ID;
+        const oldReq = indexedDB.open(oldName);
+        legacyTables = {};
+        await new Promise(resolve => {
+          oldReq.onerror = () => resolve();
+          oldReq.onsuccess = async e => {
+            const oldDb = e.target.result;
+            const names = Array.from(oldDb.objectStoreNames);
+            for(const name of STORES){
+              if(!names.includes(name)) continue;
+              legacyTables[name] = await new Promise(res => {
+                try{
+                  const req = oldDb.transaction(name,'readonly').objectStore(name).getAll();
+                  req.onsuccess = () => res(req.result || []);
+                  req.onerror = () => res([]);
+                }catch(err){ res([]); }
+              });
+            }
+            oldDb.close();
+            resolve();
+          };
+        });
+        if(!Object.keys(legacyTables).some(k => Array.isArray(legacyTables[k]) && legacyTables[k].length)){
+          legacyTables = null;
+        }
+      }catch(e){ legacyTables = null; }
+    }
+
+    const tables = await bootstrapAPI(legacyTables || {});
+    STORES.forEach(store => { data[store] = Array.isArray(tables[store]) ? tables[store] : []; });
+    apiReady = true;
+
+    if(n && location.protocol === 'file:'){
+      n.classList.remove('hidden');
+      n.innerHTML = svg(I.lock) + '<span>当前页面已连接到本机 SQLite 服务，数据不再只存在浏览器缓存中。</span>';
+    }else if(n){
+      n.classList.remove('hidden');
+      n.innerHTML = svg(I.lock) + '<span>数据由本地 / 服务器 SQLite 保存。</span>';
     }
     try{ currentStudentId = localStorage.getItem('twb:' + WORKBENCH_ID + ':studentId') || ''; }catch(e){}
     const r = activeRound(); if(r) rankRoundId = r.id;
     setStatus('saved');
   }catch(err){
-    const n = $('#envNotice'); n.classList.remove('hidden');
-    n.innerHTML = svg(I.lock) + '<span>当前浏览器暂时无法保存数据（可能开了无痕模式或存储空间已满），本次修改可能不会保留。请先点右上角「备份」导出。</span>';
-    if(!data.students.length && !data.groups.length){ seedFirstRun(); }
-    else if(!data.rounds.length){
-      data.rounds.push({id:uid(), seq:1, name:'第 1 轮 PK', startAt:Date.now(), status:'active', snapshot:null});
-      if(!data.meta.some(m => m.id === 'settings')) data.meta.push(defaultSettings());
+    apiReady = false;
+    if(n){
+      n.classList.remove('hidden');
+      n.innerHTML = svg(I.lock) + '<span><b>SQLite 服务未连接。</b>请先运行 <code>python3 server.py</code>，然后刷新页面。当前页面不会把修改当作已保存。</span>';
     }
     setStatus('unsaved');
+    if(!data.students.length && !data.groups.length){
+      seedFirstRun();
+    }
   }
   render();
 }
+
 /* 首次装载完成的可等待句柄（供本机自检 / 自动化检查使用，不参与业务逻辑） */
 window.__INIT__ = init();
