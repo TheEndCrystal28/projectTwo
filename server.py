@@ -9,10 +9,15 @@ No third-party packages are required.
 """
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
 import json
 import os
+import secrets
 import sqlite3
 import sys
+import time
 import uuid
 from decimal import Decimal, ROUND_HALF_UP
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +28,12 @@ HOST = os.environ.get("MAGIC_REWARDS_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MAGIC_REWARDS_PORT", "8000"))
 DB_PATH = Path(os.environ.get("MAGIC_REWARDS_DB", Path(__file__).with_name("magic_rewards.db")))
 ROOT = Path(__file__).resolve().parent
+AUTH_PATH = Path(os.environ.get("MAGIC_REWARDS_AUTH", str(DB_PATH.with_name("teacher-auth.json"))))
+SESSION_COOKIE = "__Host-MagicRewardsSession"
+SESSION_TTL = 8 * 60 * 60
+SESSIONS = {}
+LOGIN_FAILS = {}
+PBKDF2_ROUNDS = 600_000
 
 STORES = [
     "students", "groups", "records", "shop", "redeems",
@@ -173,6 +184,102 @@ CREATE TABLE IF NOT EXISTS settings (
 );
 """
 
+def _b64(data):
+    return base64.urlsafe_b64encode(data).decode("ascii").rstrip("=")
+
+
+def _unb64(text):
+    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def hash_password(password):
+    if not isinstance(password, str) or len(password) < 8:
+        raise ValueError("teacher password must be at least 8 characters")
+    salt = secrets.token_bytes(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, PBKDF2_ROUNDS)
+    return "pbkdf2-sha256$%d$%s$%s" % (PBKDF2_ROUNDS, _b64(salt), _b64(digest))
+
+
+def verify_password(password, encoded):
+    try:
+        algo, rounds, salt, digest = encoded.split("$", 3)
+        if algo != "pbkdf2-sha256":
+            return False
+        actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), _unb64(salt), int(rounds))
+        return hmac.compare_digest(actual, _unb64(digest))
+    except (ValueError, TypeError):
+        return False
+
+
+def load_password_hash():
+    try:
+        payload = json.loads(AUTH_PATH.read_text(encoding="utf-8"))
+        return payload.get("passwordHash")
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
+        return None
+
+
+def save_password_hash(encoded):
+    AUTH_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = AUTH_PATH.with_suffix(AUTH_PATH.suffix + ".tmp")
+    tmp.write_text(json.dumps({"version": 1, "passwordHash": encoded}, ensure_ascii=False) + "\\n", encoding="utf-8")
+    os.replace(tmp, AUTH_PATH)
+    try:
+        os.chmod(AUTH_PATH, 0o640)
+    except OSError:
+        pass
+
+
+def session_from_request(handler):
+    raw = handler.headers.get("Cookie", "")
+    token = None
+    for part in raw.split(";"):
+        name, sep, value = part.strip().partition("=")
+        if sep and name == SESSION_COOKIE:
+            token = value
+            break
+    if not token:
+        return None
+    item = SESSIONS.get(token)
+    if not item or item["expires"] <= time.time():
+        if item:
+            SESSIONS.pop(token, None)
+        return None
+    item["expires"] = time.time() + SESSION_TTL
+    return item
+
+
+def set_session_cookie(handler, token):
+    proto = handler.headers.get("X-Forwarded-Proto", "http").lower()
+    secure = "; Secure" if proto == "https" else ""
+    handler.send_header("Set-Cookie", "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d%s" %
+                        (SESSION_COOKIE, token, SESSION_TTL, secure))
+
+
+def clear_session_cookie(handler):
+    handler.send_header("Set-Cookie", "%s=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0" % SESSION_COOKIE)
+
+
+def require_teacher(handler):
+    session = session_from_request(handler)
+    if not session:
+        error_response(handler, 401, "teacher authentication required")
+        return None
+    return session
+
+
+def login_allowed(handler):
+    key = handler.client_address[0]
+    now = time.time()
+    recent = [t for t in LOGIN_FAILS.get(key, []) if now - t < 60]
+    LOGIN_FAILS[key] = recent
+    return len(recent) < 5
+
+
+def record_login_failure(handler):
+    key = handler.client_address[0]
+    LOGIN_FAILS.setdefault(key, []).append(time.time())
+
 def now_ms():
     import time
     return int(time.time() * 1000)
@@ -283,7 +390,7 @@ def row_round(r, con):
 def row_meta(r):
     return {
         "id": r["id"], "className": r["class_name"], "termName": r["term_name"],
-        "pin": r["pin"], "cycleWeeks": r["cycle_weeks"], "dataState": r["data_state"],
+        "cycleWeeks": r["cycle_weeks"], "dataState": r["data_state"],
         "plusReasons": json.loads(r["plus_reasons_json"] or "[]"),
         "minusReasons": json.loads(r["minus_reasons_json"] or "[]"),
     }
@@ -543,6 +650,9 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/health":
             json_response(self, 200, {"ok":True,"service":"magic-rewards","db":str(DB_PATH.name)})
             return
+        if path == "/api/auth/status":
+            json_response(self, 200, {"ok": True, "authenticated": bool(session_from_request(self))})
+            return
         if path == "/api/state":
             try:
                 con = connect()
@@ -554,6 +664,8 @@ class Handler(SimpleHTTPRequestHandler):
                 error_response(self, 500, str(e))
             return
         if path == "/api/backup":
+            if not require_teacher(self):
+                return
             try:
                 backup = safe_backup()
                 json_response(self, 200, {"ok":True,"path":backup.name})
@@ -567,6 +679,56 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             body = read_json(self)
             con = connect()
+            if path == "/api/auth/login":
+                if not login_allowed(self):
+                    error_response(self, 429, "too many failed login attempts; try again later")
+                    con.close()
+                    return
+                password = body.get("password")
+                encoded = load_password_hash()
+                if not encoded:
+                    error_response(self, 503, "teacher password is not configured; run set_teacher_password.py")
+                    con.close()
+                    return
+                if not isinstance(password, str) or not verify_password(password, encoded):
+                    record_login_failure(self)
+                    error_response(self, 401, "invalid teacher password")
+                    con.close()
+                    return
+                token = secrets.token_urlsafe(32)
+                SESSIONS[token] = {"created": time.time(), "expires": time.time() + SESSION_TTL}
+                set_session_cookie(self, token)
+                con.close()
+                json_response(self, 200, {"ok": True, "authenticated": True})
+                return
+
+            if path == "/api/auth/logout":
+                raw = self.headers.get("Cookie", "")
+                for part in raw.split(";"):
+                    name, sep, value = part.strip().partition("=")
+                    if sep and name == SESSION_COOKIE:
+                        SESSIONS.pop(value, None)
+                clear_session_cookie(self)
+                con.close()
+                json_response(self, 200, {"ok": True, "authenticated": False})
+                return
+
+            if path == "/api/auth/change-password":
+                if not require_teacher(self):
+                    con.close()
+                    return
+                current = body.get("currentPassword")
+                new = body.get("newPassword")
+                encoded = load_password_hash()
+                if not encoded or not isinstance(current, str) or not verify_password(current, encoded):
+                    con.close()
+                    error_response(self, 401, "current password is incorrect")
+                    return
+                save_password_hash(hash_password(new))
+                con.close()
+                json_response(self, 200, {"ok": True})
+                return
+
             if path == "/api/bootstrap":
                 con.execute("BEGIN IMMEDIATE")
                 if not is_initialized(con):
@@ -587,6 +749,9 @@ class Handler(SimpleHTTPRequestHandler):
                 return
 
             if path == "/api/batch":
+                if not require_teacher(self):
+                    con.close()
+                    return
                 ops = body.get("operations")
                 if not isinstance(ops, list) or len(ops) > 5000:
                     raise ValueError("operations must be an array with at most 5000 items")
@@ -599,6 +764,9 @@ class Handler(SimpleHTTPRequestHandler):
                 return
 
             if path == "/api/replace":
+                if not require_teacher(self):
+                    con.close()
+                    return
                 tables = body.get("tables")
                 if not isinstance(tables, dict):
                     raise ValueError("tables must be an object")
@@ -610,6 +778,9 @@ class Handler(SimpleHTTPRequestHandler):
                 return
 
             if path == "/api/redeem":
+                if not require_teacher(self):
+                    con.close()
+                    return
                 result = redeem_transaction(con, body)
                 con.close()
                 json_response(self, 200, {"ok":True,"result":result})
