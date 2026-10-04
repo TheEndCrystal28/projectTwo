@@ -607,7 +607,7 @@ def apply_batch(con, operations):
         else:
             raise ValueError("unknown operation")
 
-def json_response(handler, status, payload):
+def json_response(handler, status, payload, extra_headers=None):
     raw = json.dumps(payload, ensure_ascii=False, separators=(",",":")).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type","application/json; charset=utf-8")
@@ -697,9 +697,9 @@ class Handler(SimpleHTTPRequestHandler):
                     return
                 token = secrets.token_urlsafe(32)
                 SESSIONS[token] = {"created": time.time(), "expires": time.time() + SESSION_TTL}
-                set_session_cookie(self, token)
+                cookie = "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d%s" % (SESSION_COOKIE, token, SESSION_TTL, "; Secure" if self.headers.get("X-Forwarded-Proto", "http").lower() == "https" else "")
                 con.close()
-                json_response(self, 200, {"ok": True, "authenticated": True})
+                json_response(self, 200, {"ok": True, "authenticated": True}, [("Set-Cookie", cookie)])
                 return
 
             if path == "/api/auth/logout":
@@ -708,9 +708,9 @@ class Handler(SimpleHTTPRequestHandler):
                     name, sep, value = part.strip().partition("=")
                     if sep and name == SESSION_COOKIE:
                         SESSIONS.pop(value, None)
-                clear_session_cookie(self)
+                cookie = "%s=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0" % SESSION_COOKIE
                 con.close()
-                json_response(self, 200, {"ok": True, "authenticated": False})
+                json_response(self, 200, {"ok": True, "authenticated": False}, [("Set-Cookie", cookie)])
                 return
 
             if path == "/api/auth/change-password":
