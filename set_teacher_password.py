@@ -17,7 +17,7 @@ import pwd
 import secrets
 from pathlib import Path
 
-DB_PATH = Path(os.environ.get("MAGIC_REWARDS_DB", Path(__file__).with_name("magic_rewards.db")))
+DB_PATH = Path(os.environ.get("MAGIC_REWARDS_DB", "/var/lib/magic-rewards/magic_rewards.db"))
 AUTH_PATH = Path(os.environ.get("MAGIC_REWARDS_AUTH", str(DB_PATH.with_name("teacher-auth.json"))))
 PBKDF2_ROUNDS = 600_000
 
