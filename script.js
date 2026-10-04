@@ -1378,7 +1378,7 @@ function renderStudent(){
     const can = r1(honorOf(sid) - it.cost) >= 0;
     return '<div class="rank-row"><div style="flex:1;min-width:0"><div class="rank-name">' + esc(it.name) + '</div>' +
       '<div class="rank-meta">需要 ' + fmtPts(it.cost) + ' 金币 · ' + (can ? '我的金币够啦' : '还差 ' + fmtPts(r1(it.cost - honorOf(sid))) + ' 金币') + '</div></div>' +
-      '<button class="btn btn-sm ' + (can ? 'btn-primary' : '') + '" data-act="redeem" data-id="' + it.id + '"' + (can ? '' : ' disabled') + '>兑换</button></div>';
+      '<button class="btn btn-sm" disabled>' + (can ? '请班主任兑换' : '金币不足') + '</button></div>';
   }).join('');
   const myWishes = data.wishes.filter(w => w.sid === sid).sort((a,b) => b.ts - a.ts);
   const myRecs = allRecords().filter(r => (r.sid === sid) || (r.gid && r.gid === s.groupId && r.kind !== 'score')).slice(0, 12);
