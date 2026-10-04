@@ -307,7 +307,7 @@ function answerConfirm(v){ $('#fmask').classList.add('hidden'); if(fResolve){ fR
 /* ═══════════════ 初始化数据（真实花名册：34 人 / 6 组 + 4 独立小队）═══════════════ */
 function defaultSettings(){
   return {
-    id:'settings', className:'初中班级', termName:'2026 秋季学期', pin:'2026',
+    id:'settings', className:'初中班级', termName:'2026 秋季学期',
     cycleWeeks:2, dataState:'real',
     plusReasons:['课堂积极发言','作业优秀','课堂展示','遵守纪律','主动助人','卫生优秀'],
     minusReasons:['上课讲话','作业迟交','课堂走神','扰乱纪律','卫生不合格']
