@@ -612,6 +612,8 @@ def json_response(handler, status, payload, extra_headers=None):
     handler.send_response(status)
     handler.send_header("Content-Type","application/json; charset=utf-8")
     handler.send_header("Cache-Control","no-store")
+    for key, value in (extra_headers or []):
+        handler.send_header(key, value)
     handler.send_header("Content-Length", str(len(raw)))
     handler.end_headers()
     handler.wfile.write(raw)
