@@ -748,6 +748,25 @@ class Handler(SimpleHTTPRequestHandler):
                 json_response(self, 200, {"ok":True,"migrated":migrated,"tables":state})
                 return
 
+            if path == "/api/student-wish":
+                sid = body.get("sid")
+                wish_text = str(body.get("text") or "").strip()
+                if not sid or len(wish_text) == 0 or len(wish_text) > 500:
+                    raise ValueError("student wish requires a valid sid and 1-500 characters")
+                student = con.execute("SELECT sid FROM students WHERE sid=?", (sid,)).fetchone()
+                if not student:
+                    raise ValueError("student not found")
+                w = {
+                    "id": uid(), "ts": now_ms(), "sid": sid, "text": wish_text,
+                    "status": "new", "reply": "", "doneAt": None, "source": "student",
+                    "drawn": False, "drawnAt": None, "drawnRoundId": None,
+                }
+                insert_wish(con, w)
+                con.commit()
+                con.close()
+                json_response(self, 200, {"ok": True, "wish": w})
+                return
+
             if path == "/api/batch":
                 if not require_teacher(self):
                     con.close()
