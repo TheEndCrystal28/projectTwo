@@ -43,7 +43,7 @@ async function apiJSON(path, options){
   if(!res.ok || !body || body.ok === false) throw new Error((body && body.error) || ('API 请求失败：' + res.status));
   return body;
 }
-async function normalizeTables(tables){
+function normalizeTables(tables){
   const out = Object.assign({}, tables || {});
   const fromTenths = v => {
     const n = Number(v);
