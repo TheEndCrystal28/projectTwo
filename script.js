@@ -123,8 +123,7 @@ function dropEntity(store, key, keyField){
   queueDel(store, key);
 }
 
-/* 领域模型助手 */
- ═══════════════ */
+/* ═══════════════ 领域模型助手 ═══════════════ */
 const settings = () => data.meta.find(m => m.id === 'settings');
 const activeRound = () => data.rounds.find(r => r.status === 'active') || data.rounds[0];
 const stud = sid => data.students.find(s => s.sid === sid);
