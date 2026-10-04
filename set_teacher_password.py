@@ -56,7 +56,9 @@ def main():
     os.replace(tmp, AUTH_PATH)
     try:
         os.chmod(AUTH_PATH, 0o640)
-    except OSError:
+        user = pwd.getpwnam("www-data")
+        os.chown(AUTH_PATH, user.pw_uid, user.pw_gid)
+    except (OSError, KeyError):
         pass
 
     print("Password updated successfully.")
