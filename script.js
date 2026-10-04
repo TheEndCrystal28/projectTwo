@@ -939,7 +939,7 @@ function shopCardHTML(it, studentMode){
   const soldOut = it.stock === 0;
   const img = it.img ? '<img src="' + it.img + '" alt="' + esc(it.name) + '">' : svg(I.gift);
   const acts = studentMode
-    ? '<button class="btn btn-primary btn-block" data-act="redeem" data-id="' + it.id + '"' + (soldOut ? ' disabled' : '') + '>' + svg(I.coin) + (soldOut ? '已兑完' : '兑换') + '</button>'
+    ? '<button class="btn btn-block" disabled>' + svg(I.lock) + (soldOut ? '已兑完' : '请班主任兑换') + '</button>'
     : '<button class="btn btn-primary btn-sm" data-act="redeem" data-id="' + it.id + '"' + (soldOut ? ' disabled' : '') + '>兑换</button>' +
       '<button class="btn btn-sm" data-act="editItem" data-id="' + it.id + '">编辑</button>' +
       '<button class="btn btn-sm btn-danger" data-act="delItem" data-id="' + it.id + '">删除</button>';
@@ -966,7 +966,7 @@ function renderShop(){
     '<h3 class="card-title">' + svg(I.gift) + '在售商品</h3>' +
     '<p class="card-sub">共 ' + data.shop.length + ' 件 · ' + esc(ts.termName) + '</p></div>' +
     '<button class="btn btn-primary" data-act="newItem">' + svg(I.plus) + '新增商品</button></div>' +
-    (data.shop.length ? '<div class="shop-grid">' + data.shop.map(it => shopCardHTML(it, false)).join('') + '</div>'
+    (data.shop.length ? '<div class="shop-grid">' + data.shop.map(it => shopCardHTML(it, mode === 'student')).join('') + '</div>'
       : emptyState('还没有商品','点右上角「新增商品」，填写名称与所需金币，可上传商品图片','','')) +
   '</div>' +
   '<div class="card card--scroll"><div class="card-head"><h3 class="card-title">' + svg(I.archive) + '兑换记录（永久留存）</h3></div>' + table + '</div>';
@@ -2215,15 +2215,22 @@ function newWishModal(){
     '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
       '<button class="btn btn-primary" data-act="saveWish">保存愿望</button></div>', 'sm');
 }
-function submitWish(){
+async function submitWish(){
   if(mode !== 'student' || !currentStudentId){ toast('请先在学生端选择自己的名字', 'warn'); return; }
   const el = $('#wishText');
   const text = el ? el.value.trim() : '';
   if(!text){ toast('先写下你的愿望吧', 'warn'); return; }
-  const w = {id:uid(), ts:Date.now(), sid:currentStudentId, text:text, status:'new', reply:'', doneAt:null, source:'student'};
-  data.wishes.push(w); queuePut('wishes', w);
-  toast('愿望已提交，等班主任查看');
-  render();
+  try{
+    const out = await apiJSON('/api/student-wish', {
+      method:'POST',
+      body:JSON.stringify({sid:currentStudentId,text:text})
+    });
+    data.wishes.push(out.wish);
+    toast('愿望已提交，等班主任查看');
+    render();
+  }catch(err){
+    toast('愿望提交失败：' + err.message, 'err', 3000);
+  }
 }
 function wishReplyModal(id){
   const w = data.wishes.find(x => x.id === id); if(!w) return;
@@ -3509,6 +3516,7 @@ document.addEventListener('click', e => {
     case 'expStats': exportStatsCSV(); break;
 
     /* 设置 */
+    case 'changePassword': openPasswordChange(); break;
     case 'saveSet': {
       const st = settings();
       st.className = (($('#setClass') || {}).value || '').trim() || st.className;
