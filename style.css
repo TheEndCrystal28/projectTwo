@@ -59,8 +59,21 @@ b,strong{color:var(--ink)}
 .sidebar-foot{margin-top:auto;padding:18px 24px 22px;font-size:12.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line)}
 
 /* ═══ ④ 顶栏 ═══ */
-.topbar{height:76px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;
-  align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:20;gap:14px}
+.topbar{
+  height:76px;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 32px;
+  position:sticky;
+  top:0;z-index:20;
+  gap:10px 14px;
+  min-height:76px;
+  height:auto;
+  flex-wrap:wrap;
+}
 .tb-left{display:flex;align-items:center;gap:14px;min-width:0}
 .tb-title{font-size:22px;font-weight:800;color:var(--ink);white-space:nowrap}
 .tb-week{font-size:13.5px;color:var(--muted);white-space:nowrap;padding-left:14px;border-left:1px solid var(--line)}
@@ -517,7 +530,13 @@ tr[data-row].dirty td{background:rgba(200,170,60,.06)}
   .sidebar.open{transform:translateX(0)}
   .menu-btn{display:inline-flex!important}
   .content{padding:20px 18px 70px}
-  .topbar{padding:0 18px;height:70px}
+  .topbar{
+    padding:8px 18px;
+    height:auto;
+    min-height:70px;
+    flex-wrap:wrap;
+    gap:10px 14px;
+  }
   .tb-week{display:none}
   .tb-right .btn span,.mode-pill span{display:none}
   .tb-right .btn,.mode-pill{padding:0 12px}

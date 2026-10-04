@@ -21,7 +21,19 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7
 const $  = s => document.querySelector(s);
 const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sum = (arr, f) => arr.reduce((a,b) => a + f(b), 0);
+
+/* ── 分值精度工具：所有分值统一保留 1 位小数，避免浮点误差（如 0.30000000000000004）── */
+const r1 = n => {
+  const v = Number(n);
+  if(!isFinite(v)) return 0;
+  return Math.round((v + (v >= 0 ? 1e-9 : -1e-9)) * 10) / 10;
+};
+const fmtPts = n => { const v = r1(n); return Number.isInteger(v) ? String(v) : v.toFixed(1); };
+const parsePts = v => {
+  const n = parseFloat(String(v == null ? '' : v).replace(/[^\d\-+.]/g, ''));
+  return isFinite(n) ? r1(n) : NaN;
+};
+const sum = (arr, f) => r1(arr.reduce((a,b) => a + (Number(f(b)) || 0), 0));
 
 function openDB(){
   return new Promise((resolve,reject)=>{
@@ -151,7 +163,7 @@ function roundStandings(round, type){
   if(!round) return [];
   if(round.status !== 'active' && round.snapshot){
     const snap = round.snapshot.filter(x => x.type === type);
-    if(snap.length) return snap.map(x => ({gid:x.gid, name:x.name, pts:x.pts, type:x.type, archived:true}));
+    if(snap.length) return snap.map(x => ({gid:x.gid, name:x.name, pts:r1(x.pts), type:x.type, archived:true}));
   }
   return data.groups.filter(g => g.type === type && !g.archived)
     .map(g => ({gid:g.id, name:g.name, pts:cyclePts(g.id, round.id), type:g.type}))
@@ -318,7 +330,7 @@ function rankRow(no, name, meta, pts, unit, right){
     '<div class="rank-no ' + (no <= 3 ? 'top' + no : '') + '">' + no + '</div>' +
     '<div style="flex:1;min-width:0"><div class="rank-name">' + esc(name) + '</div>' +
     (meta ? '<div class="rank-meta">' + meta + '</div>' : '') + '</div>' +
-    (right || ('<div class="rank-pts">' + pts + '<small>' + (unit || '分') + '</small></div>')) +
+    (right || ('<div class="rank-pts">' + fmtPts(pts) + '<small>' + (unit || '分') + '</small></div>')) +
   '</div>';
 }
 function emptyState(title, desc, btn, act){
@@ -357,7 +369,7 @@ function renderOverview(){
   const stats = '<div class="grid g4" style="margin-bottom:22px">' +
     statCard('学院人数', data.students.length + '<small style="font-size:16px"> 人</small>', data.groups.filter(g=>g.type==='team').length + ' 个多人小组 · ' + data.groups.filter(g=>g.type==='solo').length + ' 支独立小队', I.users) +
     statCard('本轮 PK 天数', days + '<small style="font-size:16px"> 天</small>', '建议每 ' + st.cycleWeeks + ' 周重置开启新一轮', I.clock) +
-    statCard('金币总额', honorRank().reduce((a,b)=>a+b.pts,0), '永不清零 · 存背包，用于商城兑换', I.coin) +
+    statCard('金币总额', fmtPts(honorRank().reduce((a,b)=>a+b.pts,0)), '永不清零 · 存背包，用于商城兑换', I.coin) +
     statCard('待处理', (pendingRedeem + pendingWish) + '<small style="font-size:16px"> 项</small>', '待发放兑换 ' + pendingRedeem + ' · 待兑现愿望 ' + pendingWish, I.wish) +
   '</div>';
 
@@ -399,7 +411,7 @@ function renderOverview(){
       statCard('转盘奖项', data.prizes.length + '<small style="font-size:16px"> 项</small>', '可自由新增 / 修改 / 删除', I.star) +
       statCard('抽奖次数', data.draws.length + '<small style="font-size:16px"> 次</small>', lastDraw ? '最近：' + esc(lastDraw.prizeName) : '还没有抽奖记录', I.wheel) +
       '</div>' +
-      (teamTop.length ? '<p class="muted" style="margin:14px 0 0">当前积分最高：<b>' + esc(teamTop[0].name) + '</b> ' + teamTop[0].pts + ' 分</p>' : '') +
+      (teamTop.length ? '<p class="muted" style="margin:14px 0 0">当前积分最高：<b>' + esc(teamTop[0].name) + '</b> ' + fmtPts(teamTop[0].pts) + ' 分</p>' : '') +
     '</div>' +
     '<div class="big-foot"><button class="btn btn-primary" data-act="go" data-view="wheel">去抽奖</button></div></div>';
 
@@ -466,7 +478,7 @@ function qkSummaryHTML(){
   const dims = qkSel();
   const dimText = dims.length ? dims.map(d => QK_SHORT[d]).join(' + ') : '（还没有选择积分体系）';
   const reason = qkReasonText();
-  return '<b>当前设置：</b>' + (qk.sign > 0 ? '加 ' : '减 ') + '<b>' + qk.amount + ' 分</b> · 记入 <b>' +
+  return '<b>当前设置：</b>' + (qk.sign > 0 ? '加 ' : '减 ') + '<b>' + fmtPts(qk.amount) + ' 分</b> · 记入 <b>' +
     esc(dimText) + '</b>' + ((qk.reason || '').trim() ? ' · 事由 <b>' + esc(reason) + '</b>' : '') +
     '<br><span class="muted">' + (qk.multi
       ? '多选模式：点学生卡片即选中（可跨组多选），底部会出现操作条，一次提交给所有被选中的学生。'
@@ -491,16 +503,16 @@ function qcardHTML(s){
     '<div class="qname">' + esc(s.name) + '</div>' +
     '<div class="qgrp">' + esc(tag) + '</div>' +
     '<div class="qpts">' +
-      '<div class="qp p"><div class="k">个人分</div><div class="v">' + personalOf(s.sid) + '</div></div>' +
-      '<div class="qp h"><div class="k">金币</div><div class="v">' + honorOf(s.sid) + '</div></div>' +
+      '<div class="qp p"><div class="k">个人分</div><div class="v">' + fmtPts(personalOf(s.sid)) + '</div></div>' +
+      '<div class="qp h"><div class="k">金币</div><div class="v">' + fmtPts(honorOf(s.sid)) + '</div></div>' +
     '</div>' +
     (qk.multi ? '' :
       /* ── 直接填最终分数（不需要算加减，填完回车即生效）── */
       '<div class="qfill" title="直接填这个学生最后的分数，填完按回车或点✓即可">' +
         '<span class="qf-hint">填分</span>' +
         '<span class="qf-dim" data-act="qfilldim">' + fd.short + '</span>' +
-        '<input class="qf-in" type="number" data-qfill="' + s.sid + '" value="' + fillNow +
-          '" title="直接填最终分数，例如 14" placeholder="' + fillNow + '">' +
+        '<input class="qf-in" type="number" step="0.1" data-qfill="' + s.sid + '" value="' + fmtPts(fillNow) +
+          '" title="直接填最终分数，例如 14.5" placeholder="' + fmtPts(fillNow) + '">' +
         '<button class="qf-ok" data-act="qfillgo" data-sid="' + s.sid + '" title="把分数改成框里的数字">' +
           svg(I.check) + '改</button>' +
       '</div>') +
@@ -516,7 +528,7 @@ function qcardHTML(s){
 }
 function undoBarHTML(){
   if(!qk.last) return '';
-  const dl = qk.last.delta == null ? '' : ' · ' + (qk.last.delta > 0 ? '+' : '') + qk.last.delta + ' 分';
+  const dl = qk.last.delta == null ? '' : ' · ' + (qk.last.delta > 0 ? '+' : '') + fmtPts(qk.last.delta) + ' 分';
   return svg(I.clock) + '<span>刚刚：<b>' + esc(qk.last.label) + '</b>' + dl +
     ' · ' + qk.last.dims.map(d => QK_SHORT[d]).join('、') + ' · 事由 ' + esc(qk.last.reason) +
     ' · ' + fmtTime(qk.last.ts) + '（共 ' + qk.last.n + ' 条记录）</span>' +
@@ -526,7 +538,7 @@ function refreshQUndo(){ const b = document.getElementById('qUndoBox'); if(b) b.
 function dockHTML(){
   const n = qk.picked.length;
   const dt = qkSel().length ? qkSel().map(d => QK_SHORT[d]).join(' + ') : '未选择体系';
-  return '<span>' + svg(I.check) + ' 已选 ' + n + ' 人 · ' + (qk.sign > 0 ? '加 ' : '减 ') + qk.amount + ' 分 · ' +
+  return '<span>' + svg(I.check) + ' 已选 ' + n + ' 人 · ' + (qk.sign > 0 ? '加 ' : '减 ') + fmtPts(qk.amount) + ' 分 · ' +
     esc(dt) + ' · ' + esc(qkReasonText()) + '</span>' +
     '<button class="dbtn" data-act="qcommit"' + (qkSel().length ? '' : ' disabled') + '>' +
       (qk.sign > 0 ? '给这 ' + n + ' 人加分' : '给这 ' + n + ' 人减分') + '</button>' +
@@ -543,7 +555,7 @@ function syncQDock(){
 }
 function renderQuick(){
   const st = settings();
-  const dims = qkSel(), amount = qk.amount, sign = qk.sign, reason = qkReasonText();
+  const dims = qkSel(), amount = r1(qk.amount || 0), sign = qk.sign, reason = qkReasonText();
   const list = qkList(), groups = data.groups.filter(g => !g.archived);
 
   const dimBtns = QK_DIMS.map(d =>
@@ -569,7 +581,7 @@ function renderQuick(){
       '<span class="qlabel">分值</span>' +
       '<div class="qmode"><button class="' + (sign > 0 ? 'on' : '') + '" data-act="qsign" data-v="1" title="点学生时给他加分">加分</button>' +
       '<button class="' + (sign < 0 ? 'on' : '') + '" data-act="qsign" data-v="-1" title="点学生时给他减分">减分</button></div>' +
-      '<input class="qs-big" id="qAmt" type="number" min="1" max="999" value="' + amount + '" title="填数字即可">' +
+      '<input class="qs-big" id="qAmt" type="number" min="0.1" step="0.1" max="999" value="' + fmtPts(amount) + '" title="填数字即可，支持 1 位小数">' +
       '<button class="qbtn sm" data-act="qamtstep" data-v="-1" title="分值减 1">−1</button>' +
       '<button class="qbtn sm" data-act="qamtstep" data-v="1" title="分值加 1">+1</button>' +
       '<span class="muted" style="font-size:14px">常用：</span>' +
@@ -589,7 +601,7 @@ function renderQuick(){
     '</div>' +
     '<div class="qsimple" style="padding-top:2px">' +
       '<span class="muted" style="font-size:13.5px"><b>最推荐 · 直接填分：</b>每张学生卡片下都有一个「填分」框，' +
-      '把计分表上那个学生的分数<b>原样敲进去</b>（比如钟佳雯 14 分就填 <b>14</b>），按 <b>回车</b> 或点「改」即可，' +
+      '把计分表上那个学生的分数<b>原样敲进去</b>（比如钟佳雯 14.5 分就填 <b>14.5</b>），按 <b>回车</b> 或点「改」即可，' +
       '不用自己算加减。框左边的小标签点一下可切换这条分记到 <b>个人分／金币</b>哪一套。</span>' +
       '<button class="qbtn sm" data-act="qfillzero">' + svg(I.eraser) + '把这一套分全班归零</button>' +
     '</div>' +
@@ -653,8 +665,8 @@ function refreshQCard(sid){
   if(!el) return;
   const vs = el.querySelectorAll('.qp .v');
   if(vs.length === 2){
-    vs[0].textContent = personalOf(sid);
-    vs[1].textContent = honorOf(sid);
+    vs[0].textContent = fmtPts(personalOf(sid));
+    vs[1].textContent = fmtPts(honorOf(sid));
   }
 }
 function qFly(sid, delta){
@@ -662,7 +674,7 @@ function qFly(sid, delta){
   if(!el) return;
   const f = document.createElement('div');
   f.className = 'qfly' + (delta < 0 ? ' neg' : '');
-  f.textContent = (delta > 0 ? '+' : '') + delta;
+  f.textContent = (delta > 0 ? '+' : '') + fmtPts(delta);
   el.appendChild(f);
   el.classList.add('cycle-hit');
   requestAnimationFrame(() => f.classList.add('hit'));
@@ -677,7 +689,7 @@ function quickAdd(sids, gids){
   if(!dims.length){ toast('请先选择至少一套积分体系', 'warn'); return null; }
   if(!(qk.amount > 0)){ toast('分值需要大于 0', 'warn'); return null; }
   const reason = qkReasonText();
-  const delta = qk.sign * Math.floor(qk.amount);
+  const delta = r1(qk.sign * qk.amount);
   const rid = activeRound() ? activeRound().id : '';
   const ts = Date.now(), batch = uid();
   const made = [];
@@ -704,7 +716,7 @@ function undoBatch(batch){
   if(!rs.length){ toast('这一批已经没有可撤回的记录', 'warn'); return 0; }
   const ts = Date.now(), nb = uid();
   rs.forEach(r => {
-    const n = {id:uid(), ts:ts, kind:'score', dim:r.dim, delta:-r.delta, reason:'冲正：' + r.reason,
+    const n = {id:uid(), ts:ts, kind:'score', dim:r.dim, delta:r1(-r.delta), reason:'冲正：' + r.reason,
       sid:r.sid, gid:r.gid, roundId:r.roundId, batch:nb, operator:'teacher'};
     data.records.push(n); queuePut('records', n);
     r.reversed = true; upsert('records', r);
@@ -732,7 +744,7 @@ function qHit(sid){
   refreshQCard(sid);
   markQkLast(r, s.name);
   refreshQUndo();
-  toast((r.delta > 0 ? '已给 ' : '已给 ') + s.name + (r.delta > 0 ? ' 加 ' : ' 减 ') + Math.abs(r.delta) + ' 分（' +
+  toast((r.delta > 0 ? '已给 ' : '已给 ') + s.name + (r.delta > 0 ? ' 加 ' : ' 减 ') + fmtPts(Math.abs(r.delta)) + ' 分（' +
     r.dims.map(d => QK_SHORT[d]).join('、') + '）', r.delta > 0 ? 'gold' : 'warn');
 }
 function qGroup(gid){
@@ -743,7 +755,7 @@ function qGroup(gid){
   ms.forEach((m, i) => setTimeout(() => { qFly(m.sid, r.delta); refreshQCard(m.sid); }, i * 55));
   markQkLast(r, g.name + ' 全组 ' + ms.length + ' 人');
   refreshQUndo();
-  toast('已给 ' + g.name + ' 全组 ' + ms.length + ' 人各' + (r.delta > 0 ? '加 ' : '减 ') + Math.abs(r.delta) + ' 分',
+  toast('已给 ' + g.name + ' 全组 ' + ms.length + ' 人各' + (r.delta > 0 ? '加 ' : '减 ') + fmtPts(Math.abs(r.delta)) + ' 分',
     r.delta > 0 ? 'gold' : 'warn');
 }
 
@@ -755,9 +767,9 @@ function stuCardHTML(s){
     '<div class="stu-top"><div><div class="stu-name">' + esc(s.name) + '</div><div class="stu-meta">' + esc(gLabel) + '</div></div>' +
     '<span class="tag t-gray">' + s.sid + '</span></div>' +
     '<div class="stu-scores">' +
-      '<div class="sc personal"><div class="k">个人分（本轮）</div><div class="v">' + personalOf(s.sid) + '</div></div>' +
-      '<div class="sc honor"><div class="k">金币</div><div class="v">' + honorOf(s.sid) + '</div></div>' +
-      '<div class="sc personal"><div class="k">个人分(本轮)</div><div class="v">' + personalOf(s.sid) + '</div></div>' +
+      '<div class="sc personal"><div class="k">个人分（本轮）</div><div class="v">' + fmtPts(personalOf(s.sid)) + '</div></div>' +
+      '<div class="sc honor"><div class="k">金币</div><div class="v">' + fmtPts(honorOf(s.sid)) + '</div></div>' +
+      '<div class="sc personal"><div class="k">个人分(本轮)</div><div class="v">' + fmtPts(personalOf(s.sid)) + '</div></div>' +
     '</div>' +
     '<div class="stu-actions">' +
       '<button class="btn btn-primary" data-act="openScore" data-tt="student" data-tid="' + s.sid + '" data-sign="1">' + svg(I.plus) + '加分</button>' +
@@ -772,8 +784,8 @@ function renderScore(){
       '<div class="crest" style="width:44px;height:44px;border-radius:13px">' + badgeSVG(g.badge) + '</div>' +
       '<div style="flex:1;min-width:0"><div class="rank-name">' + esc(g.name) + '</div>' +
       '<div class="rank-meta">' + typeName(g.type) + ' · ' + members(g.id).length + ' 人 · 金币合计 ' +
-        members(g.id).reduce((a,m) => a + honorOf(m.sid), 0) + ' 分</div></div>' +
-      '<div class="rank-pts">' + cyclePts(g.id) + '<small>分</small></div>' +
+        fmtPts(sum(members(g.id), m => honorOf(m.sid))) + ' 分</div></div>' +
+      '<div class="rank-pts">' + fmtPts(cyclePts(g.id)) + '<small>分</small></div>' +
       '<button class="btn btn-primary btn-sm" data-act="openScore" data-tt="group" data-tid="' + g.id + '" data-sign="1">' + svg(I.plus) + '组加分</button>' +
       '<button class="btn btn-danger btn-sm" data-act="openScore" data-tt="group" data-tid="' + g.id + '" data-sign="-1">' + svg(I.minus) + '组减分</button>' +
     '</div>').join('');
@@ -805,7 +817,7 @@ function grpCardHTML(g){
       '<div class="crest" data-act="pickBadge" data-gid="' + g.id + '" title="点击更换徽章">' + badgeSVG(g.badge) + '</div>' +
       '<div style="flex:1;min-width:0">' +
         '<input class="grp-name-input" value="' + esc(g.name) + '" data-act="renameGroup" data-gid="' + g.id + '" title="点这里可直接改组名">' +
-        '<div class="stu-meta">' + typeName(g.type) + ' · ' + ms.length + ' 人 · 本轮小组分 <b>' + cyclePts(g.id) + '</b> 分</div>' +
+        '<div class="stu-meta">' + typeName(g.type) + ' · ' + ms.length + ' 人 · 本轮小组分 <b>' + fmtPts(cyclePts(g.id)) + '</b> 分</div>' +
       '</div>' +
     '</div>' +
     '<div class="mem-wrap">' + (ms.length ? ms.map(m =>
@@ -855,11 +867,11 @@ function renderRanks(){
       : emptyState('还没有小组成绩','去「小组与小队」添加小组，然后开始加减分吧','去小组管理','go-groups');
   } else if(rankTab === 'personal'){
     const list = personalRank();
-    body = list.length ? list.map((h,i) => rankRow(i+1, h.s.name, esc(groupName(h.s.sid)) + ' · 个人分 ' + personalOf(h.s.sid) + ' · 金币 ' + honorOf(h.s.sid), h.pts)).join('')
+    body = list.length ? list.map((h,i) => rankRow(i+1, h.s.name, esc(groupName(h.s.sid)) + ' · 个人分 ' + fmtPts(personalOf(h.s.sid)) + ' · 金币 ' + fmtPts(honorOf(h.s.sid)), h.pts)).join('')
       : '<p class="muted">暂无数据</p>';
   } else {
     const list = honorRank();
-    body = list.length ? list.map((h,i) => rankRow(i+1, h.s.name, esc(groupName(h.s.sid)) + ' · 可兑换余额 ' + h.pts + ' 分', h.pts)).join('')
+    body = list.length ? list.map((h,i) => rankRow(i+1, h.s.name, esc(groupName(h.s.sid)) + ' · 可兑换余额 ' + fmtPts(h.pts) + ' 分', h.pts)).join('')
       : '<p class="muted">暂无数据</p>';
   }
   const roundSel = '<select style="height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:15px;font-family:inherit;background:#fff" data-act="pickRound" id="rankRound">' +
@@ -887,7 +899,7 @@ function shopCardHTML(it, studentMode){
   return '<div class="shop-card"><div class="shop-img">' + img + '</div>' +
     '<div class="shop-body"><div class="shop-name">' + esc(it.name) + '</div>' +
     (it.desc ? '<div class="stu-meta">' + esc(it.desc) + '</div>' : '') +
-    '<div class="shop-cost">' + it.cost + ' 金币</div>' +
+    '<div class="shop-cost">' + fmtPts(it.cost) + ' 金币</div>' +
     '<div class="stu-meta">' + (it.stock < 0 || it.stock == null ? '不限量' : (soldOut ? '<span class="tag t-red">已兑完</span>' : '剩余 ' + it.stock + ' 件')) + '</div></div>' +
     '<div class="shop-acts">' + acts + '</div></div>';
 }
@@ -897,7 +909,7 @@ function renderShop(){
   const table = recs.length ? '<div class="table-wrap"><table class="table"><thead><tr>' +
       '<th>时间</th><th>学生</th><th>商品</th><th class="num">消耗金币</th><th>状态</th><th>操作</th></tr></thead><tbody>' +
       recs.map(x => '<tr><td>' + fmtTime(x.ts) + '</td><td class="name">' + esc((stud(x.sid)||{}).name || '—') + '</td>' +
-        '<td>' + esc(x.name) + '</td><td class="num">' + x.cost + '</td>' +
+        '<td>' + esc(x.name) + '</td><td class="num">' + fmtPts(x.cost) + '</td>' +
         '<td>' + (x.status === 'pending' ? '<span class="tag t-amber">待发放</span>' : '<span class="tag t-green">已发放</span>') + '</td>' +
         '<td>' + (x.status === 'pending' ? '<button class="btn btn-sm" data-act="given" data-id="' + x.id + '">标记已发放</button>' : '<span class="muted">已留存</span>') + '</td></tr>').join('') +
       '</tbody></table></div>' : emptyState('还没有兑换记录','学生用金币兑换后，这里会自动留存每一次记录','','');
@@ -941,10 +953,10 @@ function wheelSVG(prizes, rot){
 function renderWheel(){
   const list = data.groups.filter(g => !g.archived);
   const partSel = '<select id="drawTarget" style="height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;background:#fff">' +
-    list.map(g => '<option value="' + g.id + '">' + esc(g.name) + '（本轮 ' + cyclePts(g.id) + ' 分）</option>').join('') + '</select>';
+    list.map(g => '<option value="' + g.id + '">' + esc(g.name) + '（本轮 ' + fmtPts(cyclePts(g.id)) + ' 分）</option>').join('') + '</select>';
   const prizeRows = data.prizes.length ? data.prizes.map(p =>
     '<div class="rank-row"><div style="flex:1;min-width:0"><div class="rank-name">' + esc(p.name) + '</div>' +
-    '<div class="rank-meta">消耗本轮个人分 ' + p.cost + ' 分' + (p.honor > 0 ? ' · 额外奖励金币 +' + p.honor + '（' + (p.scope === 'all' ? '全组每人' : '随机 1 人') + '）' : '') + '</div></div>' +
+    '<div class="rank-meta">消耗本轮个人分 ' + fmtPts(p.cost) + ' 分' + (p.honor > 0 ? ' · 额外奖励金币 +' + fmtPts(p.honor) + '（' + (p.scope === 'all' ? '全组每人' : '随机 1 人') + '）' : '') + '</div></div>' +
     '<button class="btn btn-sm" data-act="editPrize" data-id="' + p.id + '">编辑</button>' +
     '<button class="btn btn-sm btn-danger" data-act="delPrize" data-id="' + p.id + '">删除</button></div>').join('')
     : emptyState('还没有转盘奖项','新增奖项并设置所需消耗积分，就可以开始抽奖了','','');
@@ -952,7 +964,7 @@ function renderWheel(){
   const drawTable = draws.length ? '<div class="table-wrap"><table class="table"><thead><tr>' +
     '<th>时间</th><th>参与对象</th><th>奖项</th><th class="num">消耗个人分</th><th>金币奖励</th></tr></thead><tbody>' +
     draws.map(d => '<tr><td>' + fmtTime(d.ts) + '</td><td class="name">' + esc(d.groupName) + '</td><td>' + esc(d.prizeName) + '</td>' +
-      '<td class="num">' + d.cost + '</td><td>' + (d.honor ? '全组各 +' + d.honor + ' 分' : '—') + '</td></tr>').join('') +
+      '<td class="num">' + fmtPts(d.cost) + '</td><td>' + (d.honor ? '全组各 +' + fmtPts(d.honor) + ' 分' : '—') + '</td></tr>').join('') +
     '</tbody></table></div>' : emptyState('还没有抽奖记录','抽奖结果会自动保存到存档','','');
   return '<div class="notice">' + svg(I.wheel) + '<div>转盘消耗<b>本轮小组分</b>（＝组内个人分总和，换周期会清零）。' +
     '多人小组和独立小队都能参与；奖项可自定义消耗分数，也可以设置「奖励金币」，让弱组同学也有收获。</div></div>' +
@@ -1093,9 +1105,9 @@ function allRecords(){
   const list = [];
   data.records.forEach(r => list.push({id:r.id, ts:r.ts, kind:'score', dim:r.dim, delta:r.delta,
     reason:r.reason, sid:r.sid, gid:r.gid, roundId:r.roundId, raw:r}));
-  data.redeems.forEach(r => list.push({id:r.id, ts:r.ts, kind:'redeem', delta:-r.cost, reason:'兑换商品：' + r.name,
+  data.redeems.forEach(r => list.push({id:r.id, ts:r.ts, kind:'redeem', delta:r1(-r.cost), reason:'兑换商品：' + r.name,
     sid:r.sid, gid:null, roundId:null, raw:r}));
-  data.draws.forEach(r => list.push({id:r.id, ts:r.ts, kind:'draw', delta:-r.cost, reason:'转盘抽奖：' + r.prizeName,
+  data.draws.forEach(r => list.push({id:r.id, ts:r.ts, kind:'draw', delta:r1(-r.cost), reason:'转盘抽奖：' + r.prizeName,
     sid:null, gid:r.gid, roundId:r.roundId, raw:r}));
   return list.sort((a,b) => b.ts - a.ts);
 }
@@ -1120,7 +1132,7 @@ function renderArchive(){
       const kindTag = r.kind === 'score' ? '<span class="tag t-blue">加减分</span>' : r.kind === 'redeem' ? '<span class="tag t-gold">商品兑换</span>' : '<span class="tag t-lilac">转盘抽奖</span>';
       return '<tr><td>' + fmtTime(r.ts) + '</td><td>' + kindTag + '</td><td class="name">' + esc(who) + '</td>' +
         '<td>' + (r.kind === 'score' ? '<span class="tag ' + dimTag(r.dim) + '">' + dimName(r.dim) + '</span>' : '<span class="muted">—</span>') + '</td>' +
-        '<td class="num" style="font-weight:800;color:' + (r.delta >= 0 ? 'var(--success)' : 'var(--danger)') + '">' + (r.delta > 0 ? '+' : '') + r.delta + '</td>' +
+        '<td class="num" style="font-weight:800;color:' + (r.delta >= 0 ? 'var(--success)' : 'var(--danger)') + '">' + (r.delta > 0 ? '+' : '') + fmtPts(r.delta) + '</td>' +
         '<td>' + esc(r.reason || '') + '</td>' +
         '<td>' + (r.kind === 'score' ? '<button class="btn btn-sm" data-act="reverse" data-id="' + r.id + '">冲正</button>' : '<span class="muted">留存</span>') + '</td></tr>';
     }).join('') + '</tbody></table></div>';
@@ -1141,17 +1153,17 @@ function renderArchive(){
     const allRoundPts = data.rounds.reduce((a,r) => {
       if(r.status === 'active') return a + cyclePts(g.id, r.id);
       const snap = (r.snapshot || []).find(x => x.gid === g.id);
-      return a + (snap ? snap.pts : 0);
+      return a + (snap ? r1(snap.pts) : 0);
     }, 0);
-    return {g, size:ms.length, cur:cyclePts(g.id), all:allRoundPts,
-      honor: ms.reduce((a,m) => a + honorOf(m.sid), 0),
+    return {g, size:ms.length, cur:cyclePts(g.id), all:r1(allRoundPts),
+      honor: sum(ms, m => honorOf(m.sid)),
       draws: data.draws.filter(d => d.gid === g.id).length,
       redeems: data.redeems.filter(x => ms.some(m => m.sid === x.sid)).length};
   });
   const grpTable = '<div class="table-wrap"><table class="table"><thead><tr><th>小组 / 小队</th><th>类型</th><th class="num">人数</th>' +
     '<th class="num">本轮小组分</th><th class="num">累计小组分</th><th class="num">金币合计</th><th class="num">抽奖次数</th><th class="num">兑换次数</th></tr></thead><tbody>' +
     grpStats.map(x => '<tr><td class="name">' + esc(x.g.name) + '</td><td>' + typeName(x.g.type) + (x.g.archived ? ' · 已解散' : '') + '</td><td class="num">' + x.size + '</td>' +
-      '<td class="num">' + x.cur + '</td><td class="num">' + x.all + '</td><td class="num">' + x.honor + '</td>' +
+      '<td class="num">' + fmtPts(x.cur) + '</td><td class="num">' + fmtPts(x.all) + '</td><td class="num">' + fmtPts(x.honor) + '</td>' +
       '<td class="num">' + x.draws + '</td><td class="num">' + x.redeems + '</td></tr>').join('') + '</tbody></table></div>';
   const stuStats = data.students.map(s => ({s,
     cycle:cycleOfStudent(s.sid), honor:honorOf(s.sid), honorAll:honorEarned(s.sid), personal:personalOf(s.sid),
@@ -1161,14 +1173,14 @@ function renderArchive(){
     '<th class="num">本轮个人分</th><th class="num">金币余额</th><th class="num">金币累计获得</th><th class="num">个人分累计</th>' +
     '<th class="num">兑换次数</th><th class="num">参与中奖</th></tr></thead><tbody>' +
     stuStats.map(x => '<tr><td>' + x.s.sid + '</td><td class="name">' + esc(x.s.name) + '</td><td>' + esc(groupName(x.s.sid)) + '</td>' +
-      '<td class="num">' + x.cycle + '</td><td class="num">' + x.honor + '</td><td class="num">' + x.honorAll + '</td>' +
-      '<td class="num">' + x.personal + '</td><td class="num">' + x.redeems + '</td><td class="num">' + x.draws + '</td></tr>').join('') + '</tbody></table></div>';
+      '<td class="num">' + fmtPts(x.cycle) + '</td><td class="num">' + fmtPts(x.honor) + '</td><td class="num">' + fmtPts(x.honorAll) + '</td>' +
+      '<td class="num">' + fmtPts(x.personal) + '</td><td class="num">' + x.redeems + '</td><td class="num">' + x.draws + '</td></tr>').join('') + '</tbody></table></div>';
 
   const roundRows = data.rounds.slice().sort((a,b) => b.seq - a.seq).map(r => {
     const champ = r.status === 'active' ? rankList('team', r)[0] : (r.snapshot || []).filter(x => x.type === 'team')[0];
     return '<tr><td class="name">' + esc(r.name) + '</td><td>' + fmtTime(r.startAt) + '</td>' +
       '<td>' + (r.closedAt ? fmtTime(r.closedAt) : '<span class="tag t-blue">进行中</span>') + '</td>' +
-      '<td>' + (champ ? esc(champ.name) + '（' + champ.pts + ' 分）' : '—') + '</td>' +
+      '<td>' + (champ ? esc(champ.name) + '（' + fmtPts(champ.pts) + ' 分）' : '—') + '</td>' +
       '<td>' + (r.status === 'active' ? '<span class="muted">进行中</span>' : '<span class="tag t-green">已存档</span>') + '</td>' +
       '<td>' + (r.status === 'active'
         ? '<span class="muted" style="font-size:13px">进行中不可删</span>'
@@ -1239,7 +1251,8 @@ function renderSettings(){
     '<div class="notice" style="margin:16px 0">' + svg(I.keypad) + '<div>' +
       '<b>可以直接在下面表格里改分数。</b>把某个分数改成你要的数字，然后点表格上方或下方的「<b>保存表格改动</b>」，' +
       '系统会自动补写差额记录（差值）来达成目标分值。<b>原始记录全部保留</b>，随时可查。<br>' +
-      '「清零」按钮会把该生<b>三个分数全部归零</b>（同样以补写冲正的方式，记录不删）。</div></div>' +
+      '「清零」按钮会把该生<b>三个分数全部归零</b>（同样以补写冲正的方式，记录不删）。' +
+      '分值支持 1 位小数。</div></div>' +
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
       '<button class="btn btn-primary" data-act="saveGrid">' + svg(I.check) + '保存表格改动</button>' +
       '<button class="btn" data-act="gridReset">' + svg(I.refresh) + '撤销未保存的改动</button>' +
@@ -1255,8 +1268,8 @@ function renderSettings(){
       return '<tr data-row="' + s.sid + '"><td>' + s.sid + '</td>' +
         '<td class="name">' + esc(s.name) + (s.avatar ? ' <img class="avatar" src="' + s.avatar + '" alt="" style="width:22px;height:22px">' : '') + '</td>' +
         '<td>' + esc(g ? g.name : '未分组') + '</td>' +
-        '<td><input class="grid-input" data-grid="personal" data-sid="' + s.sid + '" type="number" value="' + personalOf(s.sid) + '"></td>' +
-        '<td><input class="grid-input" data-grid="honor" data-sid="' + s.sid + '" type="number" value="' + honorOf(s.sid) + '"></td>' +
+        '<td><input class="grid-input" data-grid="personal" data-sid="' + s.sid + '" type="number" step="0.1" value="' + fmtPts(personalOf(s.sid)) + '"></td>' +
+        '<td><input class="grid-input" data-grid="honor" data-sid="' + s.sid + '" type="number" step="0.1" value="' + fmtPts(honorOf(s.sid)) + '"></td>' +
         '<td><button class="btn btn-sm" data-act="setScore" data-sid="' + s.sid + '">设定</button>' +
         '<button class="btn btn-sm" data-act="zeroStu" data-sid="' + s.sid + '"' + (z ? ' disabled' : '') + ' style="color:var(--danger)">清零</button></td></tr>';
     }).join('') +
@@ -1268,7 +1281,7 @@ function renderSettings(){
   '<div class="card card--scroll"><div class="card-head"><h3 class="card-title">' + svg(I.lock) + '权限说明</h3></div>' +
     '<div class="impact">' +
       '· <b>班主任模式</b>：可加减分、管理小组、商城、转盘、许愿池与全部数据，当前即为该模式。日常最常用的是「<b>快速加分台</b>」：<br>' +
-      '&nbsp;&nbsp;– <b>只要填一个数字</b>（默认同时记「个人分 + 金币」），然后点学生卡片就直接记分，不用再确认，也不用填事由；<br>' +
+      '&nbsp;&nbsp;– <b>只要填一个数字</b>（默认同时记「个人分 + 金币」，支持 1 位小数），然后点学生卡片就直接记分，不用再确认，也不用填事由；<br>' +
       '&nbsp;&nbsp;– 想只记一套体系，点掉另一个即可；想改事由、整组一键、上传表格、多选批量，展开「<b>更多设置</b>」；<br>' +
       '&nbsp;&nbsp;– 「整组一键」可以一次给整组计分：给组内每人各记一份个人分，小组分自动加总；<br>' +
       '&nbsp;&nbsp;– 点卡片右上角「+」打开完整面板，可单独为该生选择体系、分值与自定义事由；<br>' +
@@ -1292,7 +1305,7 @@ function renderSettings(){
     '<div class="impact" style="margin-top:16px">数据保存在这台电脑的当前浏览器里，换电脑或换浏览器不会同步；' +
     '上班用电脑与家里电脑的数据彼此独立，建议定期点「导出完整备份」留一份存档文件。<br>' +
     '表格导入支持 <b>.xlsx / .csv / .tsv</b>，也可以直接在 Excel 里框选复制、粘贴到导入框；' +
-    '每次导入都会自动先导出一份回滚备份，导入后还可以一键撤回。</div></div>';
+    '每次导入都会自动先导出一份回滚备份，导入后还可以一键撤回。分值支持 1 位小数。</div></div>';
 }
 
 /* ═══════════════ ⑩ 学生查看端（只读）═══════════════ */
@@ -1313,9 +1326,9 @@ function renderStudent(){
   const myRank = rankAll.findIndex(x => x.gid === s.groupId) + 1;
   const pRank = personalRank().findIndex(x => x.s.sid === sid) + 1;
   const shopList = data.shop.map(it => {
-    const can = honorOf(sid) >= it.cost;
+    const can = r1(honorOf(sid) - it.cost) >= 0;
     return '<div class="rank-row"><div style="flex:1;min-width:0"><div class="rank-name">' + esc(it.name) + '</div>' +
-      '<div class="rank-meta">需要 ' + it.cost + ' 金币 · ' + (can ? '我的金币够啦' : '还差 ' + (it.cost - honorOf(sid)) + ' 金币') + '</div></div>' +
+      '<div class="rank-meta">需要 ' + fmtPts(it.cost) + ' 金币 · ' + (can ? '我的金币够啦' : '还差 ' + fmtPts(r1(it.cost - honorOf(sid))) + ' 金币') + '</div></div>' +
       '<button class="btn btn-sm ' + (can ? 'btn-primary' : '') + '" data-act="redeem" data-id="' + it.id + '"' + (can ? '' : ' disabled') + '>兑换</button></div>';
   }).join('');
   const myWishes = data.wishes.filter(w => w.sid === sid).sort((a,b) => b.ts - a.ts);
@@ -1330,11 +1343,11 @@ function renderStudent(){
     '<div class="field" style="min-width:220px"><select data-act="pickStu">' +
       data.students.map(x => '<option value="' + x.sid + '"' + (x.sid === sid ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></div></div>' +
     '<div class="grid g3">' +
-      '<div class="stu-card"><div class="stu-meta">我为本轮小组 PK 贡献</div><div class="num" style="font-size:40px;font-weight:900;color:var(--brand)">' + cycleOfStudent(sid) + '</div>' +
-        '<div class="stu-meta">小组本轮共 ' + cyclePts(s.groupId) + ' 分（重置会清零）</div></div>' +
-      '<div class="stu-card"><div class="stu-meta">我的金币（背包）</div><div class="num" style="font-size:40px;font-weight:900;color:#6E5518">' + honorOf(sid) + '</div>' +
+      '<div class="stu-card"><div class="stu-meta">我为本轮小组 PK 贡献</div><div class="num" style="font-size:40px;font-weight:900;color:var(--brand)">' + fmtPts(cycleOfStudent(sid)) + '</div>' +
+        '<div class="stu-meta">小组本轮共 ' + fmtPts(cyclePts(s.groupId)) + ' 分（重置会清零）</div></div>' +
+      '<div class="stu-card"><div class="stu-meta">我的金币（背包）</div><div class="num" style="font-size:40px;font-weight:900;color:#6E5518">' + fmtPts(honorOf(sid)) + '</div>' +
         '<div class="stu-meta">学期不清零，用于商城兑换</div></div>' +
-      '<div class="stu-card"><div class="stu-meta">我的个人分（本轮）</div><div class="num" style="font-size:40px;font-weight:900;color:#4A4478">' + personalOf(sid) + '</div>' +
+      '<div class="stu-card"><div class="stu-meta">我的个人分（本轮）</div><div class="num" style="font-size:40px;font-weight:900;color:#4A4478">' + fmtPts(personalOf(sid)) + '</div>' +
         '<div class="stu-meta">个人排名使用</div></div>' +
     '</div></div>' +
   '<div class="grid g2">' +
@@ -1348,12 +1361,12 @@ function renderStudent(){
   '<div class="grid g2">' +
     '<div class="card"><div class="card-head"><h3 class="card-title">' + svg(I.wheel) + '我们的小队 / 小组转盘记录</h3></div>' +
       (draws.length ? draws.map(d => '<div class="rank-row"><div style="flex:1"><div class="rank-name">' + esc(d.prizeName) + '</div>' +
-        '<div class="rank-meta">' + fmtTime(d.ts) + ' · 消耗 ' + d.cost + ' 分</div></div></div>').join('')
+        '<div class="rank-meta">' + fmtTime(d.ts) + ' · 消耗 ' + fmtPts(d.cost) + ' 分</div></div></div>').join('')
         : '<p class="muted">还没有抽奖记录，小组本轮积分攒够就可以抽啦</p>') + '</div>' +
     '<div class="card"><div class="card-head"><h3 class="card-title">' + svg(I.archive) + '与我相关的记录</h3></div>' +
       (myRecs.length ? '<div class="table-wrap"><table class="table"><thead><tr><th>时间</th><th>事由</th><th class="num">分值</th></tr></thead><tbody>' +
         myRecs.map(r => '<tr><td>' + fmtTime(r.ts) + '</td><td>' + esc(r.reason) + '</td>' +
-        '<td class="num" style="color:' + (r.delta >= 0 ? 'var(--success)' : 'var(--danger)') + '">' + (r.delta > 0 ? '+' : '') + r.delta + '</td></tr>').join('') + '</tbody></table></div>'
+        '<td class="num" style="color:' + (r.delta >= 0 ? 'var(--success)' : 'var(--danger)') + '">' + (r.delta > 0 ? '+' : '') + fmtPts(r.delta) + '</td></tr>').join('') + '</tbody></table></div>'
         : '<p class="muted">还没有记录</p>') + '</div>' +
   '</div>';
 }
@@ -1549,7 +1562,7 @@ function shotItemsFromText(text){
 }
 function shotAppendRow(){
   if(!shot) return;
-  shot.items.push({target:'student', id:'', name:'', raw:'', delta:(shot.amount || 2), reason:'', ok:false, hit:'none', cands:[], manual:true});
+  shot.items.push({target:'student', id:'', name:'', raw:'', delta:r1(shot.amount || 2), reason:'', ok:false, hit:'none', cands:[], manual:true});
   renderShotModal();
   setTimeout(() => {
     const rows = $$('#shotBody tr');
@@ -1568,7 +1581,7 @@ function renderShotModal(extraHTML){
       '<b>怎么用最快：</b>拍下计分表 → 用手机相册或微信「<b>提取文字</b>」把表格变成文字 → 粘贴到第 ② 步。' +
       '本工作台负责帮你<b>认名字、认分数、匹配学生</b>，识别这一步交给系统自带的工具，比在网页里硬认准得多。<br>' +
       '<span class="muted" style="font-size:13.5px">本工作台是离线单文件，浏览器里没有手写 OCR 引擎，' +
-      '所以不会假装能认出手写字——而是让你用最快的方式把字变成文本，剩下的交给我。</span></div></div>';
+      '所以不会假装能认出手写字——而是让你用最快的方式把字变成文本，剩下的交给我。分值支持 1 位小数。</span></div></div>';
 
   const preview = '<div class="shot-wrap" style="margin-top:16px">' +
     '<div class="shot-preview">' + (shot.dataUrl
@@ -1597,9 +1610,9 @@ function renderShotModal(extraHTML){
     '<div style="display:flex;gap:10px;flex-wrap:wrap">' + dims + '</div>' +
     '<span class="muted" style="font-size:13.5px">可多选，三套互相独立</span></div>' +
     '<div class="qrow"><span class="qlabel">默认分值</span>' +
-      '<input id="shotAmt" type="number" min="1" max="999" value="' + (shot.amount || 2) + '" style="width:110px;height:50px;' +
+      '<input id="shotAmt" type="number" min="0.1" step="0.1" max="999" value="' + fmtPts(shot.amount || 2) + '" style="width:110px;height:50px;' +
       'border:1px solid var(--line);border-radius:14px;font-size:19px;font-weight:900;text-align:center;font-family:inherit">' +
-      '<span class="muted" style="font-size:13.5px">照片里没写数字时用这个分值</span></div></div>';
+      '<span class="muted" style="font-size:13.5px">照片里没写数字时用这个分值，支持 1 位小数</span></div></div>';
 
   let body = '';
   if(shot.text){
@@ -1619,7 +1632,7 @@ function renderShotModal(extraHTML){
       return '<tr><td>' + (i + 1) + '</td>' +
         '<td><input data-f="name" data-i="' + i + '" value="' + esc(it.name || it.raw || '') + '" placeholder="姓名" ' +
           'style="width:100%;min-width:110px;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;font-weight:700;font-family:inherit;color:var(--ink)"></td>' +
-        '<td><input data-f="delta" data-i="' + i + '" type="number" value="' + (it.delta == null ? '' : it.delta) + '" ' +
+        '<td><input data-f="delta" data-i="' + i + '" type="number" step="0.1" value="' + (it.delta == null ? '' : fmtPts(it.delta)) + '" ' +
           'style="width:88px;height:44px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:17px;font-weight:900;font-family:inherit;color:var(--ink)"></td>' +
         '<td><input data-f="reason" data-i="' + i + '" value="' + esc(it.reason || '') + '" placeholder="事由（可留空）" ' +
           'style="width:100%;min-width:130px;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:15px;font-family:inherit;color:var(--ink)"></td>' +
@@ -1641,9 +1654,9 @@ function renderShotModal(extraHTML){
   }else{
     body = '<div class="notice" style="margin-top:18px">' + svg(I.edit) + '<div>' +
       '<b>把提取出来的文字直接粘进下面的框</b>，点「识别名字和分数」，系统会自动把每行的姓名匹配到班上学生、把数字当作分值。' +
-      '认不准的会给你候选按钮点选，全部核对过再写入。</div></div>' +
+      '认不准的会给你候选按钮点选，全部核对过再写入。分值支持 1 位小数。</div></div>' +
       '<div class="field" style="margin-top:16px"><label>粘贴区域 · 每行一条（姓名 分值 ／ 姓名,分值 ／ 姓名 分值 事由）</label>' +
-      '<textarea id="shotText" style="min-height:220px" placeholder="钟佳雯 5&#10;杨凯迪 3&#10;薛媛 4&#10;（直接从微信/相册提取的文字整段粘进来也行，多余的符号会自动忽略）"></textarea></div>' +
+      '<textarea id="shotText" style="min-height:220px" placeholder="钟佳雯 5&#10;杨凯迪 3.5&#10;薛媛 4&#10;（直接从微信/相册提取的文字整段粘进来也行，多余的符号会自动忽略）"></textarea></div>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">' +
         '<button class="btn btn-primary" data-act="shotParse">' + svg(I.search) + '识别名字和分数</button>' +
         '<button class="btn" data-act="shotLoadMyRoster">' + svg(I.users) + '载入全班空表格（对着照片一行行填）</button>' +
@@ -1719,8 +1732,8 @@ function shotTextToGrid(){
     const nm = String(r[0] == null ? '' : r[0]).trim();
     if(!nm) return null;
     const sv = r[1] == null ? '' : String(r[1]).trim();
-    let d = parseInt(sv.replace(/[^\d\-+]/g, ''), 10);
-    if(!isFinite(d) || isNaN(d) || !d) d = shot.amount || 2;
+    let d = parsePts(sv);
+    if(!isFinite(d) || isNaN(d) || !d) d = r1(shot.amount || 2);
     const reason = r[2] == null ? '' : String(r[2]).trim();
     const m = matchTarget(nm);
     const it = {raw:nm, name:nm, delta:d, reason:reason, ok:false, cands:[]};
@@ -1752,7 +1765,7 @@ function shotCommit(){
   let n = 0;
   okItems.forEach(it => {
     dims.forEach(dim => {
-      const mk = o => { const r = Object.assign({id:uid(), ts:ts, kind:'score', dim:dim, delta:it.delta,
+      const mk = o => { const r = Object.assign({id:uid(), ts:ts, kind:'score', dim:dim, delta:r1(it.delta),
         reason:it.reason || '拍照识别加分', batch:batch, operator:'teacher', src:'photo'}, o);
         r.roundId = (r.dim === 'personal' || r.dim === 'cycle') ? rid : '';
         data.records.push(r); queuePut('records', r); n += 1; };
@@ -1767,7 +1780,7 @@ function shotCommit(){
     });
   });
   if(!n){ toast('没有写入任何记录', 'warn'); return; }
-  markQkLast({batch:batch, ts:ts, delta:mixed ? null : deltas[0], dims:dims, reason:'拍照识别加分', n:n},
+  markQkLast({batch:batch, ts:ts, delta:mixed ? null : r1(deltas[0]), dims:dims, reason:'拍照识别加分', n:n},
     '拍照识别 ' + okItems.length + ' 条');
   closeModal();
   shot = null;
@@ -1809,7 +1822,7 @@ function readImage(file, cb, max){
 
 /* ═══════════════ 加减分弹窗（核心）═══════════════ */
 let sc = null, modalBadge = BADGE_KEYS[0], itemImg = '';
-const fmtD = v => (v > 0 ? '+' : '') + v;
+const fmtD = v => { const n = r1(v); return (n > 0 ? '+' : '') + fmtPts(n); };
 const svgS = (p, size, style) => '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" style="' + (style || '') + '">' + p + '</svg>';
 
 function openScoreModal(tt, tid, sign){
@@ -1828,7 +1841,7 @@ function scoreTargetOptions(){
 }
 function impactHTML(){
   const dims = Object.keys(sc.dims).filter(k => sc.dims[k]);
-  const v = fmtD(sc.sign * sc.amount);
+  const v = fmtD(r1(sc.sign * sc.amount));
   if(!dims.length) return '请至少选择一套积分体系，否则不会写入任何记录。';
   const tName = sc.tt === 'student' ? (stud(sc.tid) || {}).name : (grp(sc.tid) || {}).name;
   const n = sc.tt === 'group' ? members(sc.tid).length : 1;
@@ -1861,10 +1874,10 @@ function renderScoreModal(){
     '<div class="field" style="margin-bottom:18px"><label>写入哪几套积分（可多选，两套互相独立）</label>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' + dimBtns + '</div>' +
       '<p class="muted" style="font-size:13.5px;margin:8px 0 0">个人分每个周期从零开始；金币永不清零，用于兑换礼物。' +
-      '<b>给小组记分＝给组内每人各记一份</b>，小组总分由组内个人分自动加总。</p></div>' +
+      '<b>给小组记分＝给组内每人各记一份</b>，小组总分由组内个人分自动加总。分值支持 1 位小数。</p></div>' +
     '<div class="field" style="margin-bottom:18px"><label>分值</label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
       '<div class="amount-grid">' + amounts + '</div>' +
-      '<input id="scAmount" type="number" min="1" max="999" value="' + sc.amount + '" style="width:110px;height:52px;border:1px solid var(--line);border-radius:14px;font-size:20px;font-weight:800;text-align:center;font-family:inherit;color:var(--ink)">' +
+      '<input id="scAmount" type="number" min="0.1" step="0.1" max="999" value="' + fmtPts(sc.amount) + '" style="width:110px;height:52px;border:1px solid var(--line);border-radius:14px;font-size:20px;font-weight:800;text-align:center;font-family:inherit;color:var(--ink)">' +
       '<span class="muted">分</span></div></div>' +
     '<div class="field" style="margin-bottom:18px"><label>' + (sc.sign > 0 ? '加分理由' : '减分理由') + '（点选一个）</label>' +
       '<div class="reason-grid">' + rBtns + '</div>' +
@@ -1881,7 +1894,7 @@ function applyScore(){
   if(!(sc.amount > 0)){ toast('分值需要大于 0', 'warn'); return; }
   const reason = (sc.reason || '').trim() || (sc.sign > 0 ? '表现优秀' : '需要改进');
   const rid = activeRound() ? activeRound().id : '';
-  const delta = sc.sign * Math.floor(sc.amount);
+  const delta = r1(sc.sign * sc.amount);
   const ts = Date.now(), batch = uid();
   const push = rec => { rec.roundId = (rec.dim === 'personal' || rec.dim === 'cycle') ? rid : '';
     data.records.push(rec); queuePut('records', rec); };
@@ -1904,7 +1917,7 @@ function applyScore(){
     n = ms.length;
   }
   const tName = sc.tt === 'student' ? (stud(sc.tid) || {}).name : (grp(sc.tid) || {}).name;
-  toast((delta > 0 ? '已加分 ' : '已减分 ') + Math.abs(delta) + ' 分 · ' + tName + (sc.tt === 'group' ? '（' + n + ' 名学生各计）' : ''), delta > 0 ? '' : 'warn');
+  toast((delta > 0 ? '已加分 ' : '已减分 ') + fmtPts(Math.abs(delta)) + ' 分 · ' + tName + (sc.tt === 'group' ? '（' + n + ' 名学生各计）' : ''), delta > 0 ? '' : 'warn');
   closeModal(); sc = null; render();
 }
 
@@ -1917,9 +1930,9 @@ function studentDetail(sid){
     : '<tr><td colspan="4" class="muted">还没有记录</td></tr>';
   openModal(esc(s.name) + ' · 积分明细',
     '<div class="grid g3" style="margin-bottom:20px">' +
-      '<div class="sc personal"><div class="k">个人分（本轮）</div><div class="v">' + personalOf(sid) + '</div></div>' +
-      '<div class="sc honor"><div class="k">金币（背包）</div><div class="v">' + honorOf(sid) + '</div></div>' +
-      '<div class="sc personal"><div class="k">个人分(本轮)</div><div class="v">' + personalOf(sid) + '</div></div>' +
+      '<div class="sc personal"><div class="k">个人分（本轮）</div><div class="v">' + fmtPts(personalOf(sid)) + '</div></div>' +
+      '<div class="sc honor"><div class="k">金币（背包）</div><div class="v">' + fmtPts(honorOf(sid)) + '</div></div>' +
+      '<div class="sc personal"><div class="k">个人分(本轮)</div><div class="v">' + fmtPts(personalOf(sid)) + '</div></div>' +
     '</div>' +
     '<div class="table-wrap"><table class="table"><thead><tr><th>时间</th><th>积分体系</th><th>事由</th><th class="num">分值</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<div class="modal-foot">' +
@@ -2005,7 +2018,7 @@ function itemModal(id){
   openModal(it ? '编辑商品' : '新增商品',
     '<div class="form-grid">' +
       '<label class="field">商品名称<input id="itName" value="' + esc(it ? it.name : '') + '" placeholder="例如：拼豆材料包"></label>' +
-      '<label class="field">所需金币<input id="itCost" type="number" min="1" value="' + (it ? it.cost : 20) + '"></label>' +
+      '<label class="field">所需金币<input id="itCost" type="number" min="0.1" step="0.1" value="' + (it ? fmtPts(it.cost) : 20) + '"></label>' +
       '<label class="field">库存（-1 表示不限量）<input id="itStock" type="number" min="-1" value="' + (it && it.stock != null ? it.stock : -1) + '"></label>' +
       '<label class="field">商品说明<input id="itDesc" value="' + esc(it ? (it.desc || '') : '') + '" placeholder="选填"></label>' +
     '</div>' +
@@ -2024,9 +2037,9 @@ function redeemModal(itemId){
   const stuSel = mode === 'student'
     ? '<div class="field"><label>兑换人</label><input value="' + esc((stud(currentStudentId) || {}).name || '') + '" disabled style="height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:15.5px;background:var(--bg-soft)"></div>'
     : '<div class="field"><label>选择兑换的学生</label><select data-act="redeemStu"><option value="">请选择…</option>' +
-      data.students.map(s => '<option value="' + s.sid + '">' + esc(s.name) + '（金币 ' + honorOf(s.sid) + '）</option>').join('') + '</select></div>';
+      data.students.map(s => '<option value="' + s.sid + '">' + esc(s.name) + '（金币 ' + fmtPts(honorOf(s.sid)) + '）</option>').join('') + '</select></div>';
   openModal('兑换「' + esc(it.name) + '」',
-    stuSel + '<div class="impact" style="margin-top:18px">本次将消耗 <b>' + it.cost + ' 金币</b>，确认后系统自动扣减并留存兑换记录（状态为待发放，发放礼物后可在商城页标记）。</div>' +
+    stuSel + '<div class="impact" style="margin-top:18px">本次将消耗 <b>' + fmtPts(it.cost) + ' 金币</b>，确认后系统自动扣减并留存兑换记录（状态为待发放，发放礼物后可在商城页标记）。</div>' +
     '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
       '<button class="btn btn-primary" data-act="doRedeem" data-id="' + it.id + '">确认兑换</button></div>', 'sm');
 }
@@ -2036,16 +2049,16 @@ function doRedeem(itemId, sid){
   if(!sid){ toast('请先选择学生', 'warn'); return; }
   const s = stud(sid); if(!s) return;
   const bal = honorOf(sid);
-  if(bal < it.cost){ toast(s.name + ' 的金币不足（当前 ' + bal + ' 金币）', 'warn'); return; }
+  if(r1(bal - it.cost) < 0){ toast(s.name + ' 的金币不足（当前 ' + fmtPts(bal) + ' 金币）', 'warn'); return; }
   if(it.stock === 0){ toast('「' + it.name + '」已兑完，请先在商城补充库存', 'warn'); return; }
   const ts = Date.now();
-  const rec = {id:uid(), ts:ts, kind:'score', dim:'honor', delta:-it.cost, reason:'兑换商品：' + it.name,
+  const rec = {id:uid(), ts:ts, kind:'score', dim:'honor', delta:r1(-it.cost), reason:'兑换商品：' + it.name,
     sid:sid, gid:s.groupId || null, roundId:activeRound() ? activeRound().id : '', batch:uid(), operator:mode};
   data.records.push(rec); queuePut('records', rec);
-  const rd = {id:uid(), ts:ts, sid:sid, itemId:it.id, name:it.name, cost:it.cost, status:'pending'};
+  const rd = {id:uid(), ts:ts, sid:sid, itemId:it.id, name:it.name, cost:r1(it.cost), status:'pending'};
   data.redeems.push(rd); queuePut('redeems', rd);
   if(it.stock >= 0){ it.stock = Math.max(0, it.stock - 1); upsert('shop', it); }
-  toast(s.name + ' 兑换成功，扣除 ' + it.cost + ' 金币，请向班主任领取');
+  toast(s.name + ' 兑换成功，扣除 ' + fmtPts(it.cost) + ' 金币，请向班主任领取');
   closeModal(); render();
 }
 
@@ -2057,13 +2070,13 @@ function prizeModal(id){
   openModal(p ? '编辑奖项' : '新增奖项',
     '<div class="form-grid">' +
       '<label class="field">奖项名称<input id="pzName" value="' + esc(p ? p.name : '') + '" placeholder="例如：免写一次作业券"></label>' +
-      '<label class="field">所需消耗本轮个人分<input id="pzCost" type="number" min="0" value="' + (p ? p.cost : 5) + '"></label>' +
-      '<label class="field">额外奖励金币<input id="pzHonor" type="number" min="0" value="' + (p ? p.honor : 0) + '"></label>' +
+      '<label class="field">所需消耗本轮个人分<input id="pzCost" type="number" min="0" step="0.1" value="' + (p ? fmtPts(p.cost) : 5) + '"></label>' +
+      '<label class="field">额外奖励金币<input id="pzHonor" type="number" min="0" step="0.1" value="' + (p ? fmtPts(p.honor) : 0) + '"></label>' +
       '<label class="field">金币发放范围<select id="pzScope">' +
         '<option value="all"' + (p && p.scope === 'all' ? ' selected' : '') + '>全组每人各得</option>' +
         '<option value="one"' + (p && p.scope === 'one' ? ' selected' : '') + '>随机 1 人获得</option></select></label>' +
     '</div>' +
-    '<div class="impact">奖励金币是为了让弱组同学也有收获：即使本轮小组分低，抽中的金币照样能攒起来兑换礼物。</div>' +
+    '<div class="impact">奖励金币是为了让弱组同学也有收获：即使本轮小组分低，抽中的金币照样能攒起来兑换礼物。消耗分值支持 1 位小数。</div>' +
     '<div class="modal-foot"><button class="btn" data-act="closeModal">取消</button>' +
       '<button class="btn btn-primary" data-act="savePrize">保存奖项</button></div>');
 }
@@ -2077,8 +2090,8 @@ function spinWheel(){
   const pts = cyclePts(gid);
   const idx = Math.floor(Math.random() * data.prizes.length);
   const p = data.prizes[idx];
-  if(pts < p.cost){
-    toast(g.name + ' 当前本轮小组分只有 ' + pts + ' 分，抽中「' + p.name + '」需要 ' + p.cost + ' 分，再攒攒吧', 'warn');
+  if(r1(pts - p.cost) < 0){
+    toast(g.name + ' 当前本轮小组分只有 ' + fmtPts(pts) + ' 分，抽中「' + p.name + '」需要 ' + fmtPts(p.cost) + ' 分，再攒攒吧', 'warn');
     return;
   }
   spinning = true;
@@ -2096,7 +2109,7 @@ function spinWheel(){
       '<div style="text-align:center">' + svgS(I.sparkle, 56, 'stroke:#B08A3C;fill:none;stroke-width:1.5') + '</div>' +
       '<div style="text-align:center;font-size:15px;color:var(--muted)">' + esc(g.name) + ' 抽中</div>' +
       '<div style="text-align:center;font-size:30px;font-weight:900;color:var(--ink);margin:10px 0 4px">' + esc(p.name) + '</div>' +
-      '<div style="text-align:center;font-size:15px;color:var(--ink-soft)">消耗本轮个人分 ' + p.cost + ' 分' +
+      '<div style="text-align:center;font-size:15px;color:var(--ink-soft)">消耗本轮个人分 ' + fmtPts(p.cost) + ' 分' +
         (honorNote ? '<br>额外奖励：' + esc(honorNote) : '') + '</div>' +
       '<div class="impact" style="margin-top:20px">抽奖记录已自动保存到存档，可在「存档与统计」查看。</div>' +
       '<div class="modal-foot"><button class="btn btn-primary" data-act="closeModal">知道了</button></div>', 'sm');
@@ -2108,10 +2121,10 @@ function applyDraw(g, p){
   const ts = Date.now(), batch = uid();
   /* 新模型：小组分 = 组内个人分之和，因此抽奖消耗按「组内每人各扣一份」记录，
      这样小组分自动减少 人数 × cost，且明细里每人都有据可查。 */
-  const costPer = Math.floor(p.cost);
+  const costPer = r1(p.cost);
   if(costPer > 0){
     members(g.id).forEach(m => {
-      const rec = {id:uid(), ts:ts, kind:'score', dim:'personal', delta:-costPer, reason:'转盘消耗：' + p.name,
+      const rec = {id:uid(), ts:ts, kind:'score', dim:'personal', delta:r1(-costPer), reason:'转盘消耗：' + p.name,
         sid:m.sid, gid:g.id, roundId:rid, batch:batch, operator:'wheel'};
       data.records.push(rec); queuePut('records', rec);
     });
@@ -2121,13 +2134,13 @@ function applyDraw(g, p){
     let targets = members(g.id);
     if(p.scope === 'one' && targets.length > 1) targets = [targets[Math.floor(Math.random() * targets.length)]];
     targets.forEach(m => {
-      const r2 = {id:uid(), ts:ts, kind:'score', dim:'honor', delta:p.honor, reason:'转盘奖励：' + p.name,
+      const r2 = {id:uid(), ts:ts, kind:'score', dim:'honor', delta:r1(p.honor), reason:'转盘奖励：' + p.name,
         sid:m.sid, gid:g.id, roundId:'', batch:batch, operator:'wheel'};
       data.records.push(r2); queuePut('records', r2);
     });
-    note = targets.map(m => m.name).join('、') + ' 金币 +' + p.honor + ' 个';
+    note = targets.map(m => m.name).join('、') + ' 金币 +' + fmtPts(p.honor) + ' 个';
   }
-  const d = {id:uid(), ts:ts, gid:g.id, groupName:g.name, prizeName:p.name, cost:p.cost, honor:p.honor,
+  const d = {id:uid(), ts:ts, gid:g.id, groupName:g.name, prizeName:p.name, cost:r1(p.cost), honor:r1(p.honor),
     roundId:rid, memberNames:members(g.id).map(m => m.name)};
   data.draws.push(d); queuePut('draws', d);
   return note;
@@ -2233,13 +2246,13 @@ async function resetRound(){
   const top = rankList('team', r)[0], topS = rankList('solo', r)[0];
   const ok = await askConfirm('重置并开启新一轮 PK',
     '<div class="impact">当前轮次：<b>' + esc(r.name) + '</b><br>' +
-    '多人小组榜首：<b>' + (top ? esc(top.name) + '（' + top.pts + ' 分）' : '—') + '</b><br>' +
-    '独立小队榜首：<b>' + (topS ? esc(topS.name) + '（' + topS.pts + ' 分）' : '—') + '</b><br><br>' +
+    '多人小组榜首：<b>' + (top ? esc(top.name) + '（' + fmtPts(top.pts) + ' 分）' : '—') + '</b><br>' +
+    '独立小队榜首：<b>' + (topS ? esc(topS.name) + '（' + fmtPts(topS.pts) + ' 分）' : '—') + '</b><br><br>' +
     '重置后本轮个人分与小组分清零并自动存档，可随时在「存档与统计」回看。<br>' +
     '<b>金币不受影响，不会清零。</b>新周期里每个人的个人分从 0 开始，小组分也随之归零。</div>', '开启新一轮');
   if(!ok) return;
-  const teamSnap = rankList('team', r).map(x => ({gid:x.gid, name:x.name, pts:x.pts, type:'team'}));
-  const soloSnap = rankList('solo', r).map(x => ({gid:x.gid, name:x.name, pts:x.pts, type:'solo'}));
+  const teamSnap = rankList('team', r).map(x => ({gid:x.gid, name:x.name, pts:r1(x.pts), type:'team'}));
+  const soloSnap = rankList('solo', r).map(x => ({gid:x.gid, name:x.name, pts:r1(x.pts), type:'solo'}));
   r.status = 'closed'; r.closedAt = Date.now(); r.snapshot = teamSnap.concat(soloSnap);
   upsert('rounds', r);
   const nr = {id:uid(), seq:(r.seq || 1) + 1, name:'第 ' + ((r.seq || 1) + 1) + ' 轮 PK', startAt:Date.now(), status:'active', snapshot:null};
@@ -2313,7 +2326,7 @@ async function deleteRound(rid){
 }
 function reverseRecord(id){
   const r = data.records.find(x => x.id === id); if(!r || r.kind !== 'score') return;
-  const n = {id:uid(), ts:Date.now(), kind:'score', dim:r.dim, delta:-r.delta, reason:'冲正：' + r.reason,
+  const n = {id:uid(), ts:Date.now(), kind:'score', dim:r.dim, delta:r1(-r.delta), reason:'冲正：' + r.reason,
     sid:r.sid, gid:r.gid, roundId:r.roundId, batch:uid(), operator:'teacher'};
   data.records.push(n); queuePut('records', n);
   r.reversed = true; upsert('records', r);
@@ -2322,7 +2335,7 @@ function reverseRecord(id){
 }
 
 /* ═══════════════ 卡片上「直接填最终分数」 ═══════════════ */
-/* 场景：计分表上钟佳雯最终 14 分 → 卡片上「填分」框里直接敲 14 → 回车/点✓ */
+/* 场景：计分表上钟佳雯最终 14.5 分 → 卡片上「填分」框里直接敲 14.5 → 回车/点✓ */
 function cycleFillDim(){                      // 循环切换这条分数记到哪一套体系
   const i = FILL_ORDER.indexOf(qk.fillDim);
   qk.fillDim = FILL_ORDER[(i + 1) % FILL_ORDER.length];
@@ -2332,7 +2345,7 @@ function cycleFillDim(){                      // 循环切换这条分数记到�
     const sid = card.dataset.sid;
     const btn = box.querySelector('.qf-dim'), inp = box.querySelector('.qf-in');
     if(btn) btn.textContent = fd.short;
-    if(inp){ inp.value = fd.get(sid); inp.classList.remove('dirty'); }
+    if(inp){ inp.value = fmtPts(fd.get(sid)); inp.classList.remove('dirty'); }
     const ok = box.querySelector('.qf-ok'); if(ok) ok.disabled = true;
   });
   toast('「填分」现在改的是：' + fd.label, 'info', 1800);
@@ -2340,8 +2353,8 @@ function cycleFillDim(){                      // 循环切换这条分数记到�
 function fillDirty(inp){                      // 输入框内容与当前净值不同 → 标脏
   const sid = inp.dataset.qfill;
   const fd = FILL_DIMS[qk.fillDim] || FILL_DIMS.personal;
-  const want = parseInt(inp.value, 10);
-  const dirty = inp.value.trim() !== '' && !isNaN(want) && want !== fd.get(sid);
+  const want = parsePts(inp.value);
+  const dirty = inp.value.trim() !== '' && isFinite(want) && want !== fd.get(sid);
   inp.classList.toggle('dirty', dirty);
   const ok = inp.closest('.qfill').querySelector('.qf-ok');
   if(ok) ok.disabled = !dirty;
@@ -2352,27 +2365,27 @@ function fillScore(sid, rawVal, srcEl){
   if(READONLY){ toast('这是一份只读离线副本，不能修改数据', 'warn'); return false; }
   const inp = srcEl || document.querySelector('input[data-qfill="' + sid + '"]');
   const raw = rawVal == null ? (inp ? inp.value : '') : rawVal;
-  const want = parseInt(String(raw).trim(), 10);
-  if(isNaN(want)){ toast('请填一个数字，例如 14', 'warn'); if(inp) inp.focus(); return false; }
-  const val = Math.max(-9999, Math.min(99999, want));
+  const want = parsePts(raw);
+  if(!isFinite(want) || isNaN(want)){ toast('请填一个数字，例如 14.5', 'warn'); if(inp) inp.focus(); return false; }
+  const val = r1(Math.max(-9999, Math.min(99999, want)));
   const k = qk.fillDim;
   const fd = FILL_DIMS[k] || FILL_DIMS.personal;
   const now = fd.get(sid);
-  const diff = val - now;
+  const diff = r1(val - now);
   if(!diff){
-    toast(s.name + ' 的' + fd.label + '本来就是 ' + now + ' 分，没有变化', 'info', 1900);
-    if(inp){ inp.value = now; inp.classList.remove('dirty'); const ok = inp.closest('.qfill').querySelector('.qf-ok'); if(ok) ok.disabled = true; }
+    toast(s.name + ' 的' + fd.label + '本来就是 ' + fmtPts(now) + ' 分，没有变化', 'info', 1900);
+    if(inp){ inp.value = fmtPts(now); inp.classList.remove('dirty'); const ok = inp.closest('.qfill').querySelector('.qf-ok'); if(ok) ok.disabled = true; }
     return false;
   }
   const rid = (activeRound() || {}).id || '';
   const r = {id:uid(), ts:Date.now(), kind:'score', dim:k, delta:diff,
-    reason:'卡片直接填分（' + now + ' → ' + val + '）',
+    reason:'卡片直接填分（' + fmtPts(now) + ' → ' + fmtPts(val) + '）',
     sid:sid, gid:'', roundId:(k === 'personal' || k === 'cycle') ? rid : '', batch:uid(),
     operator:'teacher', manualSet:true};
   data.records.push(r); queuePut('records', r);
   qk.last = null;                              // 填分不是「这一次加减」，不能一键撤回
-  if(inp){ inp.value = val; inp.classList.remove('dirty'); const ok = inp.closest('.qfill').querySelector('.qf-ok'); if(ok) ok.disabled = true; }
-  toast(s.name + ' 的' + fd.label + '已改为 ' + val + ' 分（' + (diff > 0 ? '加' : '减') + Math.abs(diff) + '，补写 1 条记录）');
+  if(inp){ inp.value = fmtPts(val); inp.classList.remove('dirty'); const ok = inp.closest('.qfill').querySelector('.qf-ok'); if(ok) ok.disabled = true; }
+  toast(s.name + ' 的' + fd.label + '已改为 ' + fmtPts(val) + ' 分（' + (diff > 0 ? '加' : '减') + fmtPts(Math.abs(diff)) + '，补写 1 条记录）');
   refreshQCard(sid);
   refreshQUndo();
   if(currentView !== 'quick') render(); else { const ub = document.getElementById('qUndoBox'); if(ub) ub.innerHTML = undoBarHTML(); }
@@ -2405,18 +2418,18 @@ function renderSetScore(){
   const cur = {cycle:cycleOfStudent(ss.sid), honor:honorOf(ss.sid), personal:personalOf(ss.sid)};
   const field = (k, label, hint) => {
     const now = cur[k], want = ss.vals[k];
-    const diff = want - now;
+    const diff = r1(want - now);
     const diffTxt = diff === 0 ? '<span class="muted">不变</span>'
       : '<span style="color:' + (diff > 0 ? 'var(--success)' : 'var(--danger)') + ';font-weight:800">' +
-        (diff > 0 ? '将 +' + diff : '将 ' + diff) + ' 分</span>';
+        (diff > 0 ? '将 +' + fmtPts(diff) : '将 ' + fmtPts(diff)) + ' 分</span>';
     return '<div class="ss-row"><div class="ss-info"><b>' + label + '</b><span class="muted">' + hint +
-      '<br>当前：' + now + ' 分</span></div>' +
-      '<input class="ss-input" type="number" id="ssv_' + k + '" data-ssv="' + k + '" value="' + want + '">' +
+      '<br>当前：' + fmtPts(now) + ' 分</span></div>' +
+      '<input class="ss-input" type="number" step="0.1" id="ssv_' + k + '" data-ssv="' + k + '" value="' + fmtPts(want) + '">' +
       '<div class="ss-diff">' + diffTxt + '</div></div>';
   };
   openModal('手动设定「' + esc(s.name) + '」的分数',
     '<div class="notice" style="margin-bottom:18px">' + svg(I.keypad) + '<div>' +
-      '直接把每个分数<b>改成你要的数字</b>，保存后系统会自动补写一条差额记录（差值）来达成。' +
+      '直接把每个分数<b>改成你要的数字</b>（支持 1 位小数），保存后系统会自动补写一条差额记录（差值）来达成。' +
       '比如金币原来是 12，你填 20，就会自动加 8 个；填 5 就会自动减 7 个。<br>' +
       '<b>原始记录全部保留</b>，明细里能看到这条调整。</div></div>' +
     '<div class="ss-wrap">' +
@@ -2437,11 +2450,11 @@ function saveSetScore(){
   const note = (ss.note || '').trim();
   const batch = uid(); let n = 0;
   ['personal','honor'].forEach(dim => {
-    const want = Math.max(-9999, Math.min(99999, parseInt(ss.vals[dim], 10) || 0));
-    const diff = want - cur[dim];
+    const want = r1(Math.max(-9999, Math.min(99999, parsePts(ss.vals[dim]) || 0)));
+    const diff = r1(want - cur[dim]);
     if(!diff) return;
     const r = {id:uid(), ts:Date.now(), kind:'score', dim:dim, delta:diff,
-      reason:(note || '手动设定分数') + '（' + cur[dim] + ' → ' + want + '）',
+      reason:(note || '手动设定分数') + '（' + fmtPts(cur[dim]) + ' → ' + fmtPts(want) + '）',
       sid:ss.sid, gid:'', roundId:(dim === 'personal' || dim === 'cycle') ? rid : '', batch:batch,
       operator:'teacher', manualSet:true};
     data.records.push(r); queuePut('records', r);
@@ -2461,9 +2474,9 @@ function gridChanges(){
   $$('.grid-input').forEach(el => {
     const sid = el.dataset.sid, dim = el.dataset.grid;
     const cur = dim === 'honor' ? honorOf(sid) : personalOf(sid);
-    const want = parseInt(el.value, 10);
-    if(isNaN(want)) return;
-    if(want !== cur) out.push({sid:sid, dim:dim, from:cur, to:want, delta:want - cur,
+    const want = parsePts(el.value);
+    if(!isFinite(want) || isNaN(want)) return;
+    if(want !== cur) out.push({sid:sid, dim:dim, from:cur, to:want, delta:r1(want - cur),
       roundId:(dim === 'personal' || dim === 'cycle') ? rid : ''});
   });
   return out;
@@ -2474,8 +2487,8 @@ function markGridDirty(){
   $$('.grid-input').forEach(i => {
     const sid = i.dataset.sid, dim = i.dataset.grid;
     const cur = dim === 'honor' ? honorOf(sid) : personalOf(sid);
-    const want = parseInt(i.value, 10);
-    i.classList.toggle('dirty', !isNaN(want) && want !== cur);
+    const want = parsePts(i.value);
+    i.classList.toggle('dirty', isFinite(want) && !isNaN(want) && want !== cur);
   });
   if(el) el.innerHTML = n ? '有 <b style="color:var(--brand)">' + n + '</b> 处改动尚未保存' : '';
   return n;
@@ -2488,7 +2501,7 @@ function saveGrid(){
   chs.forEach(c => {
     const s = stud(c.sid); if(!s) return;
     const r = {id:uid(), ts:Date.now(), kind:'score', dim:c.dim, delta:c.delta,
-      reason:'表格设定分数（' + c.from + ' → ' + c.to + '）',
+      reason:'表格设定分数（' + fmtPts(c.from) + ' → ' + fmtPts(c.to) + '）',
       sid:c.sid, gid:'', roundId:c.roundId, batch:batch, operator:'teacher', manualSet:true};
     data.records.push(r); queuePut('records', r);
   });
@@ -2518,7 +2531,7 @@ function zeroOutStudents(sids, dims, label){
     dims.forEach(dim => {
       const bal = dimBalance(sid, dim, rid);
       if(!bal) return;                                   // 本来就是 0，不必写空记录
-      const r = {id:uid(), ts:Date.now(), kind:'score', dim:dim, delta:-bal,
+      const r = {id:uid(), ts:Date.now(), kind:'score', dim:dim, delta:r1(-bal),
         reason:label || '清零', sid:sid, gid:'', roundId:(dim === 'personal' || dim === 'cycle') ? rid : '',
         batch:batch, operator:'teacher', zeroMark:true};
       data.records.push(r); queuePut('records', r);
@@ -2533,7 +2546,7 @@ async function zeroStudent(sid){
   const s = stud(sid); if(!s) return;
   const bal = ZERO_DIMS.map(d => {
     const v = dimBalance(sid, d[0]);
-    return '<tr><td>' + d[1] + '</td><td class="num" style="font-weight:800">' + v + '</td>' +
+    return '<tr><td>' + d[1] + '</td><td class="num" style="font-weight:800">' + fmtPts(v) + '</td>' +
       '<td class="num" style="color:var(--danger);font-weight:800">→ 0</td></tr>';
   }).join('');
   const hasAny = ZERO_DIMS.some(d => dimBalance(sid, d[0]) !== 0);
@@ -2555,7 +2568,7 @@ async function zeroAllStudents(){
   if(READONLY){ toast('这是一份只读离线副本，不能修改数据', 'warn'); return; }
   const rows = ZERO_DIMS.map(d => {
     const total = sum(data.students, s => dimBalance(s.sid, d[0]));
-    return '<tr><td>' + d[1] + '</td><td class="num" style="font-weight:800">' + total + '</td>' +
+    return '<tr><td>' + d[1] + '</td><td class="num" style="font-weight:800">' + fmtPts(total) + '</td>' +
       '<td class="num" style="color:var(--danger);font-weight:800">→ 0</td></tr>';
   }).join('');
   const ok1 = await askConfirm('把全班所有学生的积分清零',
@@ -2625,7 +2638,7 @@ function parseGrid(text){
     /* ③ 否则按空白切（含全角空格） */
     const bySpace = l.split(/[ \u3000]+/).filter(Boolean);
     if(bySpace.length >= 2) return bySpace;
-    /* ④ 连不上任何分隔符的单行，按「中文姓名 + 数字」拆，例如「钟佳雯5」「钟佳雯 5分」 */
+    /* ④ 连不上任何分隔符的单行，按「中文姓名 + 数字」拆，例如「钟佳雯5」「钟佳雯 5分」「薛媛 4.5」 */
     const m = l.match(/^(.+?)[\s]*([+\-]?\d+(?:\.\d+)?)[\s]*分?$/);
     if(m) return [m[1].trim(), m[2]];
     return [l];
@@ -2705,6 +2718,7 @@ async function xlsxToTsv(file){
 }
 function parseScoreItems(text, defAmount){
   const rows = parseGrid(text), items = [];
+  const def = r1(defAmount == null ? 2 : defAmount);
   if(!rows.length) return items;
   let iN = 0, iS = 1, iR = 2, start = 0;
   const H = rows[0].map(x => String(x == null ? '' : x).trim());
@@ -2716,14 +2730,14 @@ function parseScoreItems(text, defAmount){
     const nm = String(r[iN] == null ? '' : r[iN]).trim();
     if(!nm) return;
     const sv = (iS >= 0 && r[iS] != null) ? String(r[iS]).trim() : '';
-    let d = sv === '' ? defAmount : parseInt(sv.replace(/[^\d\-+]/g, ''), 10);
-    if(!isFinite(d) || isNaN(d) || !d) d = defAmount;
+    let d = sv === '' ? def : parsePts(sv);
+    if(!isFinite(d) || isNaN(d) || !d) d = def;
     const reason = (iR >= 0 && r[iR] != null) ? String(r[iR]).trim() : '';
     const s = data.students.filter(x => x.name === nm)[0];
     const g = data.groups.filter(x => !x.archived && (x.name === nm || x.name.replace(' · 独立小队','') === nm))[0];
-    if(s) items.push({target:'student', id:s.sid, name:s.name, delta:d, reason:reason, ok:true});
-    else if(g) items.push({target:'group', id:g.id, name:g.name, delta:d, reason:reason, ok:true});
-    else items.push({target:'student', id:'', name:nm, delta:d, reason:reason, ok:false});
+    if(s) items.push({target:'student', id:s.sid, name:s.name, delta:r1(d), reason:reason, ok:true});
+    else if(g) items.push({target:'group', id:g.id, name:g.name, delta:r1(d), reason:reason, ok:true});
+    else items.push({target:'student', id:'', name:nm, delta:r1(d), reason:reason, ok:false});
   });
   return items;
 }
@@ -2758,7 +2772,7 @@ function impPreviewHTML(){
       (it.ok ? (it.target === 'group' ? '<span class="tag t-gold">小组/小队</span>' : '<span class="tag t-blue">学生</span>')
              : '<span class="tag t-gray">—</span>') +
       '</td><td class="num" style="font-weight:800;color:' + (it.delta >= 0 ? 'var(--success)' : 'var(--danger)') + '">' +
-      (it.delta > 0 ? '+' : '') + it.delta + '</td><td>' + esc(it.reason || '（改用下方默认事由）') + '</td><td>' +
+      (it.delta > 0 ? '+' : '') + fmtPts(it.delta) + '</td><td>' + esc(it.reason || '（改用下方默认事由）') + '</td><td>' +
       (it.ok ? '<span class="good">已匹配</span>' : '<span class="bad">未找到</span>') + '</td></tr>').join('');
     return '<div style="margin-top:18px"><b>解析结果：共 ' + imp.items.length + ' 行，匹配成功 ' + okN + ' 行' +
       (badN ? '，<span class="bad">' + badN + ' 行没找到对应学生（会被跳过）</span>' : '') + '</b>' +
@@ -2779,15 +2793,15 @@ function renderImportModal(){
   const opts = isScore
     ? '<div class="field" style="margin-top:16px"><label>写入哪几套积分（可多选，三套互相独立）</label>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' + dims + '</div></div>' +
-      '<div class="field" style="margin-top:16px"><label>表格里没写分值时的默认分值</label>' +
-      '<input id="impAmt" type="number" min="1" max="999" value="' + imp.amount + '" style="width:130px;height:48px"></div>'
+      '<div class="field" style="margin-top:16px"><label>表格里没写分值时的默认分值（支持 1 位小数）</label>' +
+      '<input id="impAmt" type="number" min="0.1" step="0.1" max="999" value="' + fmtPts(imp.amount) + '" style="width:130px;height:48px"></div>'
     : '<div class="field" style="margin-top:16px"><label>没写小组时，每组人数</label>' +
       '<input id="impSize" type="number" min="2" max="10" value="' + imp.size + '" style="width:130px;height:48px"></div>';
   openModal(isScore ? '上传表格批量加分' : '上传花名册',
     tabs +
     '<div class="impact">支持 <b>.xlsx / .csv / .tsv / .txt</b>；最省事的做法是在 Excel 里直接框选两列 ' +
     '（如「姓名、分值」或「小组、姓名」）按 Ctrl+C，然后点进下面的文本框按 Ctrl+V。<br>' +
-    '导入前会先自动导出一份当前备份；导入的每一笔都带独立批次号，导入后可在「快速加分台」一键撤回。</div>' +
+    '导入前会先自动导出一份当前备份；导入的每一笔都带独立批次号，导入后可在「快速加分台」一键撤回。分值支持 1 位小数。</div>' +
     '<div class="drop" data-act="impPick" style="margin-top:16px">' + svg(I.upload) + ' 点击选择文件</div>' +
     '<input type="file" id="impFile" accept=".xlsx,.csv,.tsv,.txt" class="hidden">' +
     '<div class="field" style="margin-top:16px"><label>' + (isScore
@@ -2873,7 +2887,7 @@ async function doImport(){
   let n = 0;
   okItems.forEach(it => {
     dims.forEach(dim => {
-      const mk = o => { const r = Object.assign({id:uid(), ts:ts, kind:'score', dim:dim, delta:it.delta,
+      const mk = o => { const r = Object.assign({id:uid(), ts:ts, kind:'score', dim:dim, delta:r1(it.delta),
         reason:it.reason || '表格批量导入', batch:batch, operator:'teacher', src:'import'}, o);
         r.roundId = (r.dim === 'personal' || r.dim === 'cycle') ? rid : '';
         data.records.push(r); queuePut('records', r); n += 1; };
@@ -2888,7 +2902,7 @@ async function doImport(){
     });
   });
   if(!n){ toast('没有写入任何记录', 'warn'); return; }
-  markQkLast({batch:batch, ts:ts, delta:mixed ? null : deltas[0], dims:dims, reason:'表格批量导入', n:n},
+  markQkLast({batch:batch, ts:ts, delta:mixed ? null : r1(deltas[0]), dims:dims, reason:'表格批量导入', n:n},
     '表格导入 ' + okItems.length + ' 条');
   closeModal();
   if(currentView !== 'quick') switchView('quick'); else render();
@@ -2921,7 +2935,7 @@ function exportRecordsCSV(){
     const who = r.sid ? ((stud(r.sid) || {}).name || '') : (r.gid ? ((grp(r.gid) || {}).name || '') : '');
     const rn = r.roundId ? ((data.rounds.find(x => x.id === r.roundId) || {}).name || '') : '';
     return [fmtTime(r.ts), r.kind === 'score' ? '加减分' : r.kind === 'redeem' ? '商品兑换' : '转盘抽奖',
-      who, r.kind === 'score' ? dimName(r.dim) : '累计消耗', r.delta, r.reason, rn];
+      who, r.kind === 'score' ? dimName(r.dim) : '累计消耗', fmtPts(r.delta), r.reason, rn];
   });
   csvDownload('魔法奖励学院-存档记录-' + new Date().toISOString().slice(0,10) + '.csv',
     ['时间','类型','对象','积分体系','分值','事由','轮次'], rows);
@@ -2936,10 +2950,10 @@ function exportStatsCSV(){
     const allRoundPts = data.rounds.reduce((a,r) => {
       if(r.status === 'active') return a + cyclePts(g.id, r.id);
       const snap = (r.snapshot || []).find(x => x.gid === g.id);
-      return a + (snap ? snap.pts : 0);
+      return a + (snap ? r1(snap.pts) : 0);
     }, 0);
-    lines.push([g.name, typeName(g.type) + (g.archived ? '(已解散)' : ''), ms.length, cyclePts(g.id), allRoundPts,
-      ms.reduce((a,m) => a + honorOf(m.sid), 0),
+    lines.push([g.name, typeName(g.type) + (g.archived ? '(已解散)' : ''), ms.length, fmtPts(cyclePts(g.id)), fmtPts(allRoundPts),
+      fmtPts(sum(ms, m => honorOf(m.sid))),
       data.draws.filter(d => d.gid === g.id).length,
       data.redeems.filter(x => ms.some(m => m.sid === x.sid)).length].join(','));
   });
@@ -2948,8 +2962,8 @@ function exportStatsCSV(){
   lines.push(['学号','姓名','所在小组','本轮个人分','金币余额','金币累计获得','个人分累计','兑换次数','参与中奖','提交愿望','心愿被抽中','心愿已兑现'].join(','));
   data.students.forEach(s => {
     const myWish = data.wishes.filter(x => x.sid === s.sid);
-    lines.push(['"' + s.sid + '"', s.name, groupName(s.sid), cycleOfStudent(s.sid), honorOf(s.sid), honorEarned(s.sid),
-      personalOf(s.sid), data.redeems.filter(x => x.sid === s.sid).length,
+    lines.push(['"' + s.sid + '"', s.name, groupName(s.sid), fmtPts(cycleOfStudent(s.sid)), fmtPts(honorOf(s.sid)), fmtPts(honorEarned(s.sid)),
+      fmtPts(personalOf(s.sid)), data.redeems.filter(x => x.sid === s.sid).length,
       data.draws.filter(d => members(d.gid).some(m => m.sid === s.sid)).length,
       myWish.length, myWish.filter(x => x.drawn).length, myWish.filter(x => x.status === 'done').length].join(','));
   });
@@ -3119,7 +3133,7 @@ document.addEventListener('click', e => {
     case 'openScore': openScoreModal(d.tt, d.tid, parseInt(d.sign, 10)); break;
     case 'sign': sc.sign = parseInt(d.v, 10); sc.reason = ''; renderScoreModal(); break;
     case 'dim': sc.dims[d.k] = !sc.dims[d.k]; renderScoreModal(); break;
-    case 'amount': sc.amount = parseInt(d.v, 10); renderScoreModal(); break;
+    case 'amount': sc.amount = parsePts(d.v) || 1; renderScoreModal(); break;
     case 'reason': sc.reason = (sc.reason === d.v ? '' : d.v); renderScoreModal(); break;
     case 'doScore': applyScore(); break;
     case 'stuDetail': studentDetail(d.sid); break;
@@ -3144,13 +3158,13 @@ document.addEventListener('click', e => {
     case 'qfilldim': cycleFillDim(); break;
     case 'qfillzero': fillAllZero(); break;
     case 'qdim': qk.dims[d.k] = !qk.dims[d.k]; render(); break;
-    case 'qamt': qk.amount = parseInt(d.v, 10); qk.sign = 1; render(); break;
+    case 'qamt': qk.amount = r1(parsePts(d.v) || 1); qk.sign = 1; render(); break;
     case 'qamtstep': {
-      const v = (qk.amount || 1) + parseInt(d.v, 10);
-      qk.amount = Math.max(1, Math.min(999, v));
-      const inp = document.getElementById('qAmt'); if(inp) inp.value = qk.amount;
+      const v = r1((qk.amount || 1) + (parsePts(d.v) || 0));
+      qk.amount = Math.max(0.1, Math.min(999, v));
+      const inp = document.getElementById('qAmt'); if(inp) inp.value = fmtPts(qk.amount);
       $$('.quick-bar .qbtn.sm[data-act="qamt"]').forEach(b => b.classList.toggle('on',
-        parseInt(b.dataset.v, 10) === qk.amount));
+        parsePts(b.dataset.v) === qk.amount));
       syncQDock(); break;
     }
     case 'qsenior': qk.senior = !qk.senior; render(); break;
@@ -3186,7 +3200,7 @@ document.addEventListener('click', e => {
       $$('#qGrid .qcard.picked').forEach(c => { c.classList.remove('picked'); const pk = c.querySelector('.qpick'); if(pk){ pk.classList.remove('on'); pk.innerHTML = ''; } });
       markQkLast(r, names.length > 4 ? names.slice(0,4).join('、') + ' 等 ' + names.length + ' 人' : names.join('、'));
       refreshQUndo(); syncQDock();
-      toast('已给 ' + names.length + ' 名学生各' + (r.delta > 0 ? '加 ' : '减 ') + Math.abs(r.delta) + ' 分',
+      toast('已给 ' + names.length + ' 名学生各' + (r.delta > 0 ? '加 ' : '减 ') + fmtPts(Math.abs(r.delta)) + ' 分',
         r.delta > 0 ? 'gold' : 'warn');
       break;
     }
@@ -3237,7 +3251,7 @@ document.addEventListener('click', e => {
       break;
     }
     case 'shotAsText': {
-      const t = shot.items.map(i => (i.name || i.raw || '') + ' ' + (i.delta == null ? '' : i.delta) +
+      const t = shot.items.map(i => (i.name || i.raw || '') + ' ' + (i.delta == null ? '' : fmtPts(i.delta)) +
         (i.reason ? ' ' + i.reason : '')).filter(x => x.trim()).join('\n');
       shot.text = t; shot.items = null; renderShotModal();
       toast('已转成文本，可继续手动修改后点「解析预览」');
@@ -3258,7 +3272,7 @@ document.addEventListener('click', e => {
     case 'shotTab': {
       shot.tab = d.v === 'text' ? 'text' : 'photo';
       if(d.v === 'text' && shot.items){
-        shot.text = shot.items.map(i => (i.name || i.raw || '') + ' ' + (i.delta == null ? '' : i.delta) +
+        shot.text = shot.items.map(i => (i.name || i.raw || '') + ' ' + (i.delta == null ? '' : fmtPts(i.delta)) +
           (i.reason ? ' ' + i.reason : '')).filter(x => x.trim()).join('\n');
         shot.items = null;
       }else if(d.v === 'photo' && !shot.items){
@@ -3331,15 +3345,15 @@ document.addEventListener('click', e => {
     case 'saveItem': {
       const nm = (($('#itName') || {}).value || '').trim();
       if(!nm){ toast('请填写商品名称', 'warn'); break; }
-      const cost = Math.max(1, parseInt(($('#itCost') || {}).value || '1', 10));
+      const cost = Math.max(0.1, parsePts(($('#itCost') || {}).value) || 1);
       const stock = parseInt(($('#itStock') || {}).value || '-1', 10);
       const desc = (($('#itDesc') || {}).value || '').trim();
       if(editingItemId){
         const it = data.shop.find(x => x.id === editingItemId);
-        Object.assign(it, {name:nm, cost:cost, stock:stock, desc:desc, img:itemImg});
+        Object.assign(it, {name:nm, cost:r1(cost), stock:stock, desc:desc, img:itemImg});
         upsert('shop', it);
       }else{
-        const it = {id:uid(), name:nm, cost:cost, stock:stock, desc:desc, img:itemImg, enabled:true};
+        const it = {id:uid(), name:nm, cost:r1(cost), stock:stock, desc:desc, img:itemImg, enabled:true};
         data.shop.push(it); queuePut('shop', it);
       }
       toast('商品已保存'); closeModal(); render(); break;
@@ -3370,15 +3384,15 @@ document.addEventListener('click', e => {
     case 'savePrize': {
       const nm = (($('#pzName') || {}).value || '').trim();
       if(!nm){ toast('请填写奖项名称', 'warn'); break; }
-      const cost = Math.max(0, parseInt(($('#pzCost') || {}).value || '0', 10));
-      const honor = Math.max(0, parseInt(($('#pzHonor') || {}).value || '0', 10));
+      const cost = Math.max(0, parsePts(($('#pzCost') || {}).value) || 0);
+      const honor = Math.max(0, parsePts(($('#pzHonor') || {}).value) || 0);
       const scope = ($('#pzScope') || {}).value || 'all';
       if(editingPrizeId){
         const p = data.prizes.find(x => x.id === editingPrizeId);
-        Object.assign(p, {name:nm, cost:cost, honor:honor, scope:scope});
+        Object.assign(p, {name:nm, cost:r1(cost), honor:r1(honor), scope:scope});
         upsert('prizes', p);
       }else{
-        const p = {id:uid(), name:nm, cost:cost, honor:honor, scope:scope, enabled:true};
+        const p = {id:uid(), name:nm, cost:r1(cost), honor:r1(honor), scope:scope, enabled:true};
         data.prizes.push(p); queuePut('prizes', p);
       }
       toast('奖项已保存'); closeModal(); render(); break;
@@ -3542,10 +3556,12 @@ document.addEventListener('input', e => {
     const em = $('#searchEmpty'); if(em) em.classList.toggle('hidden', shown > 0);
   }else if(el.id === 'scReason'){
     if(sc) sc.reason = el.value;
-    }else if(el.id === 'scAmount'){
-    if(sc) sc.amount = Math.max(1, Math.min(999, parseInt(el.value || '1', 10) || 1));
+  }else if(el.id === 'scAmount'){
+    const v = parsePts(el.value);
+    if(sc) sc.amount = isFinite(v) ? Math.max(0.1, Math.min(999, v)) : 0.1;
   }else if(el.id === 'qAmt'){
-    qk.amount = Math.max(1, Math.min(999, parseInt(el.value || '1', 10) || 1));
+    const v = parsePts(el.value);
+    qk.amount = isFinite(v) ? Math.max(0.1, Math.min(999, v)) : 0.1;
     syncQDock();
   }else if(el.id === 'qReasonC'){
     qk.reason = el.value;
@@ -3556,7 +3572,8 @@ document.addEventListener('input', e => {
   }else if(el.id === 'qSearch'){
     qk.kw = el.value; applyQFilter();
   }else if(el.id === 'impAmt'){
-    imp.amount = Math.max(1, Math.min(999, parseInt(el.value || '1', 10) || 1));
+    const v = parsePts(el.value);
+    imp.amount = isFinite(v) ? Math.max(0.1, Math.min(999, v)) : 0.1;
   }else if(el.id === 'impSize'){
     imp.size = Math.max(2, Math.min(10, parseInt(el.value || '5', 10) || 5));
   }else if(el.id === 'impText'){
@@ -3564,7 +3581,8 @@ document.addEventListener('input', e => {
   }else if(el.id === 'shotText'){
     if(shot) shot.text = el.value;
   }else if(el.id === 'shotAmt'){
-    if(shot) shot.amount = Math.max(1, Math.min(999, parseInt(el.value || '1', 10) || 1));
+    const v = parsePts(el.value);
+    if(shot) shot.amount = isFinite(v) ? Math.max(0.1, Math.min(999, v)) : 0.1;
   }else if(el.dataset && el.dataset.qfill){
     /* 卡片「直接填最终分数」：实时标出「有改动 / 已一致」，并切换「改」按钮可用状态 */
     fillDirty(el);
@@ -3572,13 +3590,14 @@ document.addEventListener('input', e => {
     /* 手动设定分数：实时存档输入值并刷新「将 +X / 将 -X」提示 */
     if(ss){
       const k = el.dataset.ssv;
-      ss.vals[k] = parseInt(el.value || '0', 10) || 0;
+      const v = parsePts(el.value);
+      ss.vals[k] = isFinite(v) ? r1(v) : 0;
       const cur = {cycle:cycleOfStudent(ss.sid), honor:honorOf(ss.sid), personal:personalOf(ss.sid)}[k];
-      const diff = ss.vals[k] - cur;
+      const diff = r1(ss.vals[k] - cur);
       const cell = el.closest('.ss-row') ? el.closest('.ss-row').querySelector('.ss-diff') : null;
       if(cell) cell.innerHTML = diff === 0 ? '<span class="muted">不变</span>'
         : '<span style="color:' + (diff > 0 ? 'var(--success)' : 'var(--danger)') + ';font-weight:800">' +
-          (diff > 0 ? '将 +' + diff : '将 ' + diff) + ' 分</span>';
+          (diff > 0 ? '将 +' + fmtPts(diff) : '将 ' + fmtPts(diff)) + ' 分</span>';
     }
   }else if(el.id === 'ssNote'){
     if(ss) ss.note = el.value;
@@ -3614,8 +3633,8 @@ document.addEventListener('input', e => {
         const tgt = $('#shotOkCount');
         if(tgt) tgt.textContent = shot.items.filter(x => x.ok && x.id).length;
       }else if(el.dataset.f === 'delta'){
-        const v = parseInt(el.value, 10);
-        it.delta = isFinite(v) && v !== 0 ? v : (shot.amount || 2);
+        const v = parsePts(el.value);
+        it.delta = isFinite(v) && v !== 0 ? r1(v) : r1(shot.amount || 2);
       }else if(el.dataset.f === 'reason'){
         it.reason = el.value;
       }
@@ -3687,9 +3706,9 @@ function bindChrome(){
     /* 方向键上下微调「填分」框，改完回车生效 */
     if(el && el.dataset && el.dataset.qfill && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){
       const d = e.key === 'ArrowUp' ? 1 : -1;
-      const cur = parseInt(el.value, 10);
-      const base = isNaN(cur) ? (FILL_DIMS[qk.fillDim] || FILL_DIMS.personal).get(el.dataset.qfill) : cur;
-      el.value = Math.max(-9999, base + d);
+      const cur = parsePts(el.value);
+      const base = isFinite(cur) ? cur : (FILL_DIMS[qk.fillDim] || FILL_DIMS.personal).get(el.dataset.qfill);
+      el.value = fmtPts(r1(Math.max(-9999, Math.min(99999, base + d))));
       fillDirty(el);
       return;
     }
@@ -3750,4 +3769,3 @@ async function init(){
 }
 /* 首次装载完成的可等待句柄（供本机自检 / 自动化检查使用，不参与业务逻辑） */
 window.__INIT__ = init();
-
