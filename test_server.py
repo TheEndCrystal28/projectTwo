@@ -17,6 +17,12 @@ def main():
             assert len(state["students"]) == 34
             assert len(state["groups"]) == 10
             assert len(state["rounds"]) == 1
+            assert "pin" not in state["meta"][0]
+
+            encoded = server.hash_password("test-password-123")
+            assert encoded != "test-password-123"
+            assert server.verify_password("test-password-123", encoded)
+            assert not server.verify_password("wrong-password", encoded)
 
             rec = {
                 "id":"test-record", "ts":1, "kind":"score", "dim":"personal",
