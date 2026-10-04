@@ -581,7 +581,7 @@ def seed_defaults(con):
         ],
         "rounds": [{"id":"R1","seq":1,"name":"第 1 轮 PK","startAt":ts,"status":"active","snapshot":None}],
         "meta": [{
-            "id":"settings","className":"初中班级","termName":"2026 秋季学期","pin":"2026",
+            "id":"settings","className":"初中班级","termName":"2026 秋季学期","pin":"legacy-disabled",
             "cycleWeeks":2,"dataState":"real",
             "plusReasons":["课堂积极发言","作业优秀","课堂展示","遵守纪律","主动助人","卫生优秀"],
             "minusReasons":["上课讲话","作业迟交","课堂走神","扰乱纪律","卫生不合格"],
