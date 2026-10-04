@@ -113,7 +113,7 @@ function setStatus(state){
 }
 function queuePut(store, value){
   if(READONLY) return;
-  pending.set(store + ':' + (value.sid || value.id), {store, value, del:false});
+  pending.set(store + ':' + (value.id || value.sid), {store, value, del:false});
   scheduleFlush();
 }
 function queueDel(store, key){
