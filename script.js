@@ -285,10 +285,26 @@ function openModal(title, html, size){
   box.scrollTop = 0;
 }
 function closeModal(){ $('#mask').classList.add('hidden'); $('#modalBody').innerHTML = ''; }
+/* 错误提示统一附带可检索的错误代码；成功/普通信息提示不加代码。 */
+function toastErrorCode(msg){
+  const s = String(msg || '').toLowerCase();
+  if(/只读离线副本|readonly|read-only/.test(s)) return 'E-READONLY-001';
+  if(/登录失败|密码|班主任模式|teacher authentication|teacher password|invalid teacher password|current password|too many failed login/.test(s)) return 'E-AUTH-001';
+  if(/服务器|sqlite|python 服务|api 请求失败|network|fetch|failed to fetch|service unavailable|未保存本次修改/.test(s)) return 'E-SERVER-001';
+  if(/愿望|心愿/.test(s)) return 'E-WISH-001';
+  if(/兑换|金币不足|已兑完|库存/.test(s)) return 'E-REDEEM-001';
+  if(/照片|识别|解析|匹配|拍照|分值|积分体系|每行|文字/.test(s)) return 'E-IMPORT-001';
+  if(/周期|轮次|小组分|个人分|积分|分数|记录|撤回|归零/.test(s)) return 'E-SCORE-001';
+  if(/学生|小组|独立小队|分组|组名|参与对象/.test(s)) return 'E-CLASS-001';
+  if(/请|先|不能|没有|不足|不能为空|无效|至少|需要|未填写|未选择/.test(s)) return 'E-VALIDATION-001';
+  return 'E-UNKNOWN-001';
+}
 function toast(msg, type, dur){
   const el = document.createElement('div');
   el.className = 'toast ' + (type || '');
-  el.textContent = msg;
+  const text = String(msg == null ? '' : msg);
+  const code = (type === 'err' || type === 'warn') ? toastErrorCode(text) : '';
+  el.textContent = code && !/\\[E-[A-Z]+-\\d+\\]/.test(text) ? '[' + code + '] ' + text : text;
   $('#toastWrap').appendChild(el);
   const hold = Math.max(1200, dur || 2200);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, hold);
