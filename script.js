@@ -115,6 +115,18 @@ function setStatus(state){
   if(!el) return;
   el.className = 'save-status ' + (state === 'unsaved' ? 's-unsaved' : state === 'saving' ? 's-saving' : 's-saved');
   t.textContent = state === 'unsaved' ? '修改未保存' : state === 'saving' ? '保存中…' : '修改已保存';
+  if(!el.dataset.retryBound){
+    el.dataset.retryBound = '1';
+    el.title = '点击此处重试保存未保存的修改';
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => {
+      if(pending.size){
+        clearTimeout(saveTimer);
+        saveError = null;
+        scheduleFlush();
+      }
+    });
+  }
 }
 function queuePut(store, value){
   if(READONLY) return;
@@ -139,6 +151,7 @@ function flush(){
     ? {op:'delete', store:it.store, key:it.key}
     : {op:'put', store:it.store, value:it.value});
   apiWritePromise = apiWritePromise.then(async () => {
+    let failed = false;
     setStatus('saving');
     try{
       await apiJSON('/api/batch', {method:'POST', body:JSON.stringify({operations})});
@@ -146,6 +159,7 @@ function flush(){
       setStatus('saved');
       try{ localStorage.setItem('twb:' + WORKBENCH_ID + ':lastSaved', new Date().toISOString()); }catch(e){}
     }catch(e){
+      failed = true;
       saveError = e;
       setStatus('unsaved');
       /* 放回队列，避免网络瞬断造成静默丢数据 */
@@ -172,7 +186,8 @@ function flush(){
         toast('[E-SERVER-002] 无法连接保存 API，修改尚未保存。请检查网络和 Python 服务是否运行，再点击重试或重新操作。', 'err', 5000);
       }
     }
-    if(pending.size) scheduleFlush();
+    /* Do not hammer the server after a failure. Keep queued edits and retry on click or next edit. */
+    if(pending.size && !failed) scheduleFlush();
   });
   return apiWritePromise;
 }
