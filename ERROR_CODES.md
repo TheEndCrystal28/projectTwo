@@ -1,8 +1,8 @@
 # Error Code Reference
 
-This document lists every error code currently added to the app's warning and error toast popups.
+This document lists the recognized error codes added to the app's warning and error toast popups.
 
-Codes are added automatically by the shared `toast()` function in `script.js`. Warning (`warn`) and error (`err`) popups receive a code; successful actions and ordinary informational popups do not. Multiple messages can share a category code.
+Codes are added by the shared `toast()` function in `script.js` only when a message matches a known category. Successful actions and ordinary informational popups do not receive codes. Unclassified warnings remain visible without being mislabeled as `E-UNKNOWN-001`.
 
 ## Codes
 
@@ -23,7 +23,6 @@ Codes are added automatically by the shared `toast()` function in `script.js`. W
 | `E-SCORE-001` | Scores and rounds | Invalid score operation, missing score/round state, or an operation involving score records/undo/reset. | Check the selected scoring dimension, value, active round, and the affected records. |
 | `E-CLASS-001` | Students and groups | Missing student/group selection, invalid group membership, or a solo-group capacity issue. | Check the selected student/group and membership rules. |
 | `E-VALIDATION-001` | General input validation | Required input missing, empty field, invalid selection, or a value that fails a general validation check. | Follow the popup's message and provide the required valid input. |
-| `E-UNKNOWN-001` | Unclassified warning/error | A warning or error message did not match a more specific category. | Record the complete message and code, then report both when debugging. |
 
 ## How to report a problem
 
@@ -35,5 +34,5 @@ Codes are added automatically by the shared `toast()` function in `script.js`. W
 ## Implementation notes
 
 - Codes identify broad failure categories, not individual occurrences. Several messages intentionally share a code.
-- Code assignment is centralized in `toastErrorCode()` in `script.js`, so popup text and its code stay together.
-- Only warning/error toasts are coded; success and informational toasts remain unchanged.
+- Code assignment is centralized in `toastErrorCode()` in `script.js`; only recognized warning/error categories receive a code.
+- Successful score deductions are normal action confirmations, not warning/error popups, so they do not receive error codes.
