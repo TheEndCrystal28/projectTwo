@@ -338,7 +338,7 @@ function toastErrorCode(msg){
   if(/周期|轮次|小组分|个人分|积分|分数|记录|撤回|归零/.test(s)) return 'E-SCORE-001';
   if(/学生|小组|独立小队|分组|组名|参与对象/.test(s)) return 'E-CLASS-001';
   if(/请|先|不能|没有|不足|不能为空|无效|至少|需要|未填写|未选择/.test(s)) return 'E-VALIDATION-001';
-  return 'E-UNKNOWN-001';
+  return '';
 }
 function toast(msg, type, dur){
   const el = document.createElement('div');
@@ -849,7 +849,7 @@ function qHit(sid){
   markQkLast(r, s.name);
   refreshQUndo();
   toast((r.delta > 0 ? '已给 ' : '已给 ') + s.name + (r.delta > 0 ? ' 加 ' : ' 减 ') + fmtPts(Math.abs(r.delta)) + ' 分（' +
-    r.dims.map(d => QK_SHORT[d]).join('、') + '）', r.delta > 0 ? 'gold' : 'warn');
+    r.dims.map(d => QK_SHORT[d]).join('、') + '）', r.delta > 0 ? 'gold' : '');
 }
 function qGroup(gid){
   const g = grp(gid); if(!g) return;
@@ -860,7 +860,7 @@ function qGroup(gid){
   markQkLast(r, g.name + ' 全组 ' + ms.length + ' 人');
   refreshQUndo();
   toast('已给 ' + g.name + ' 全组 ' + ms.length + ' 人各' + (r.delta > 0 ? '加 ' : '减 ') + fmtPts(Math.abs(r.delta)) + ' 分',
-    r.delta > 0 ? 'gold' : 'warn');
+    r.delta > 0 ? 'gold' : '');
 }
 
 /* ═══════════════ ③ 积分操作台 ═══════════════ */
@@ -3326,7 +3326,7 @@ document.addEventListener('click', e => {
       markQkLast(r, names.length > 4 ? names.slice(0,4).join('、') + ' 等 ' + names.length + ' 人' : names.join('、'));
       refreshQUndo(); syncQDock();
       toast('已给 ' + names.length + ' 名学生各' + (r.delta > 0 ? '加 ' : '减 ') + fmtPts(Math.abs(r.delta)) + ' 分',
-        r.delta > 0 ? 'gold' : 'warn');
+        r.delta > 0 ? 'gold' : '');
       break;
     }
     case 'qundo': {
