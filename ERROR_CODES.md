@@ -9,8 +9,14 @@ Codes are added automatically by the shared `toast()` function in `script.js`. W
 | Code | Category | Typical causes | What to check |
 | --- | --- | --- | --- |
 | `E-READONLY-001` | Read-only copy | Attempting to change data in a read-only offline copy. | Open the live application instead of an exported read-only copy. |
-| `E-AUTH-001` | Teacher authentication | Empty/incorrect teacher password, incorrect current password, unconfigured password, or too many failed login attempts. | Check the password and server-side teacher-password configuration. If login attempts are rate-limited, wait before retrying. |
-| `E-SERVER-001` | Server or persistence | SQLite/Python API unavailable, network/fetch failure, API HTTP error, or a save batch that failed. | Check connectivity, the `magic-rewards.service` status and logs, and whether the API is reachable. Do not edit the SQLite database manually. |
+| `E-AUTH-001` | Teacher authentication | Empty/incorrect password, unconfigured password, or a general login/password problem. | Check the password; for setup problems, ask the administrator to configure the server-side password. |
+| `E-AUTH-002` | Expired/missing teacher session during save | Save endpoint returned HTTP 401 because the teacher session expired or is missing. | **Log in to teacher mode again**, then retry the save. Pending changes remain queued in the current page while it stays open. |
+| `E-AUTH-003` | Permission/session authorization | Save endpoint returned HTTP 403 or the session lacks permission. | Log out and back in. If it continues, ask the administrator to check server permissions. |
+| `E-AUTH-004` | Rate limiting | Too many requests or failed login attempts. | Wait briefly before trying again. |
+| `E-SERVER-002` | API connection failure | Browser cannot reach the save API, often due to network, proxy, or stopped Python service. | Check the network and `magic-rewards.service`; then retry. |
+| `E-SERVER-003` | Server internal error | API returned HTTP 5xx. | Retry after a short wait. If it persists, ask the administrator to inspect the Python service logs. |
+| `E-SERVER-004` | Request too large | API returned HTTP 413. | Reduce the amount of data changed in one operation and retry. |
+| `E-SERVER-005` | Rejected save request | API returned HTTP 400 or 409, often invalid data or a record conflict. | Check the detailed error text and the input. If it looks valid, report the code and exact message. |
 | `E-WISH-001` | Wishes | Missing/invalid wish input or a wish submission/action problem. | Check the wish text, selected student, and the message details. |
 | `E-REDEEM-001` | Shop redemption | Insufficient honor coins, exhausted stock, or a redemption request that failed. | Check the student's honor balance, item stock, and the server response. |
 | `E-IMPORT-001` | Photo/text score import | Missing photo/text, invalid score format, parse failure, or no student match. The photo workflow uses text extracted by another app; this app does not run OCR itself. | Paste extracted text in the expected format, check each name and score, and resolve unmatched rows before committing. |
