@@ -40,7 +40,12 @@ async function apiJSON(path, options){
   const res = await fetch(path, opts);
   let body = null;
   try{ body = await res.json(); }catch(e){}
-  if(!res.ok || !body || body.ok === false) throw new Error((body && body.error) || ('API 请求失败：' + res.status));
+  if(!res.ok || !body || body.ok === false){
+    const err = new Error((body && body.error) || ('API 请求失败：' + res.status));
+    err.status = res.status;
+    err.path = path;
+    throw err;
+  }
   return body;
 }
 function normalizeTables(tables){
@@ -150,7 +155,22 @@ function flush(){
           ? {store:op.store, key:op.key, del:true}
           : {store:op.store, value:op.value, del:false});
       });
-      toast('服务器未保存本次修改，请检查本地 Python 服务后重试', 'err', 3500);
+      const status = Number(e && e.status) || 0;
+      if(status === 401){
+        toast('[E-AUTH-002] 保存失败：班主任登录已过期或尚未登录。请重新登录班主任模式，再重试保存。', 'err', 5000);
+      }else if(status === 403){
+        toast('[E-AUTH-003] 保存失败：当前会话没有操作权限。请退出后重新登录；若仍失败，请联系管理员检查权限。', 'err', 5000);
+      }else if(status === 413){
+        toast('[E-SERVER-004] 保存请求太大，服务器拒绝了这批修改。请减少一次操作的记录数量后重试。', 'err', 5000);
+      }else if(status >= 500){
+        toast('[E-SERVER-003] 服务器内部错误，修改尚未保存。请稍后重试；若持续发生，请联系管理员检查 Python 服务日志。', 'err', 5000);
+      }else if(status === 400 || status === 409){
+        toast('[E-SERVER-005] 服务器拒绝了这批修改：' + (e.message || '数据格式或记录冲突') + '。请检查输入；若输入无误，请报告此错误代码。', 'err', 5000);
+      }else if(status === 429){
+        toast('[E-AUTH-004] 请求过于频繁。请稍等片刻再试。', 'err', 5000);
+      }else{
+        toast('[E-SERVER-002] 无法连接保存 API，修改尚未保存。请检查网络和 Python 服务是否运行，再点击重试或重新操作。', 'err', 5000);
+      }
     }
     if(pending.size) scheduleFlush();
   });
@@ -289,8 +309,14 @@ function closeModal(){ $('#mask').classList.add('hidden'); $('#modalBody').inner
 function toastErrorCode(msg){
   const s = String(msg || '').toLowerCase();
   if(/只读离线副本|readonly|read-only/.test(s)) return 'E-READONLY-001';
-  if(/登录失败|密码|班主任模式|teacher authentication|teacher password|invalid teacher password|current password|too many failed login/.test(s)) return 'E-AUTH-001';
-  if(/服务器|sqlite|python 服务|api 请求失败|network|fetch|failed to fetch|service unavailable|未保存本次修改/.test(s)) return 'E-SERVER-001';
+  if(/登录已过期|重新登录|teacher authentication|teacher password|invalid teacher password|current password/.test(s)) return 'E-AUTH-002';
+  if(/没有操作权限|权限/.test(s)) return 'E-AUTH-003';
+  if(/请求过于频繁|too many failed login/.test(s)) return 'E-AUTH-004';
+  if(/登录失败|密码|班主任模式/.test(s)) return 'E-AUTH-001';
+  if(/请求太大|payload|too large/.test(s)) return 'E-SERVER-004';
+  if(/服务器内部错误|internal server error/.test(s)) return 'E-SERVER-003';
+  if(/服务器拒绝|数据格式|记录冲突/.test(s)) return 'E-SERVER-005';
+  if(/无法连接保存 api|服务器|sqlite|python 服务|api 请求失败|network|fetch|failed to fetch|service unavailable|未保存本次修改/.test(s)) return 'E-SERVER-002';
   if(/愿望|心愿/.test(s)) return 'E-WISH-001';
   if(/兑换|金币不足|已兑完|库存/.test(s)) return 'E-REDEEM-001';
   if(/照片|识别|解析|匹配|拍照|每行/.test(s)) return 'E-IMPORT-001';
