@@ -304,7 +304,7 @@ function toast(msg, type, dur){
   el.className = 'toast ' + (type || '');
   const text = String(msg == null ? '' : msg);
   const code = (type === 'err' || type === 'warn') ? toastErrorCode(text) : '';
-  el.textContent = code && !/\\[E-[A-Z]+-\\d+\\]/.test(text) ? '[' + code + '] ' + text : text;
+  el.textContent = code && !/\[E-[A-Z]+-\d+\]/.test(text) ? '[' + code + '] ' + text : text;
   $('#toastWrap').appendChild(el);
   const hold = Math.max(1200, dur || 2200);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; }, hold);
