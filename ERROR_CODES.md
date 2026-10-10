@@ -1,0 +1,33 @@
+# Error Code Reference
+
+This document lists every error code currently added to the app's warning and error toast popups.
+
+Codes are added automatically by the shared `toast()` function in `script.js`. Warning (`warn`) and error (`err`) popups receive a code; successful actions and ordinary informational popups do not. Multiple messages can share a category code.
+
+## Codes
+
+| Code | Category | Typical causes | What to check |
+| --- | --- | --- | --- |
+| `E-READONLY-001` | Read-only copy | Attempting to change data in a read-only offline copy. | Open the live application instead of an exported read-only copy. |
+| `E-AUTH-001` | Teacher authentication | Empty/incorrect teacher password, incorrect current password, unconfigured password, or too many failed login attempts. | Check the password and server-side teacher-password configuration. If login attempts are rate-limited, wait before retrying. |
+| `E-SERVER-001` | Server or persistence | SQLite/Python API unavailable, network/fetch failure, API HTTP error, or a save batch that failed. | Check connectivity, the `magic-rewards.service` status and logs, and whether the API is reachable. Do not edit the SQLite database manually. |
+| `E-WISH-001` | Wishes | Missing/invalid wish input or a wish submission/action problem. | Check the wish text, selected student, and the message details. |
+| `E-REDEEM-001` | Shop redemption | Insufficient honor coins, exhausted stock, or a redemption request that failed. | Check the student's honor balance, item stock, and the server response. |
+| `E-IMPORT-001` | Photo/text score import | Missing photo/text, invalid score format, parse failure, or no student match. The photo workflow uses text extracted by another app; this app does not run OCR itself. | Paste extracted text in the expected format, check each name and score, and resolve unmatched rows before committing. |
+| `E-SCORE-001` | Scores and rounds | Invalid score operation, missing score/round state, or an operation involving score records/undo/reset. | Check the selected scoring dimension, value, active round, and the affected records. |
+| `E-CLASS-001` | Students and groups | Missing student/group selection, invalid group membership, or a solo-group capacity issue. | Check the selected student/group and membership rules. |
+| `E-VALIDATION-001` | General input validation | Required input missing, empty field, invalid selection, or a value that fails a general validation check. | Follow the popup's message and provide the required valid input. |
+| `E-UNKNOWN-001` | Unclassified warning/error | A warning or error message did not match a more specific category. | Record the complete message and code, then report both when debugging. |
+
+## How to report a problem
+
+1. Copy the complete popup text, including its `E-...` code.
+2. Note what you clicked immediately before it appeared.
+3. If the problem concerns saving or login, include the approximate time and whether other users see it too.
+4. Never include the teacher password, session cookie, or other secrets in a bug report.
+
+## Implementation notes
+
+- Codes identify broad failure categories, not individual occurrences. Several messages intentionally share a code.
+- Code assignment is centralized in `toastErrorCode()` in `script.js`, so popup text and its code stay together.
+- Only warning/error toasts are coded; success and informational toasts remain unchanged.
