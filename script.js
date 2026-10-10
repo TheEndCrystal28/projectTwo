@@ -293,7 +293,7 @@ function toastErrorCode(msg){
   if(/服务器|sqlite|python 服务|api 请求失败|network|fetch|failed to fetch|service unavailable|未保存本次修改/.test(s)) return 'E-SERVER-001';
   if(/愿望|心愿/.test(s)) return 'E-WISH-001';
   if(/兑换|金币不足|已兑完|库存/.test(s)) return 'E-REDEEM-001';
-  if(/照片|识别|解析|匹配|拍照|分值|积分体系|每行|文字/.test(s)) return 'E-IMPORT-001';
+  if(/照片|识别|解析|匹配|拍照|每行/.test(s)) return 'E-IMPORT-001';
   if(/周期|轮次|小组分|个人分|积分|分数|记录|撤回|归零/.test(s)) return 'E-SCORE-001';
   if(/学生|小组|独立小队|分组|组名|参与对象/.test(s)) return 'E-CLASS-001';
   if(/请|先|不能|没有|不足|不能为空|无效|至少|需要|未填写|未选择/.test(s)) return 'E-VALIDATION-001';
