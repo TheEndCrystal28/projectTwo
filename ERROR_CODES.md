@@ -10,11 +10,11 @@ Codes are added automatically by the shared `toast()` function in `script.js`. W
 | --- | --- | --- | --- |
 | `E-READONLY-001` | Read-only copy | Attempting to change data in a read-only offline copy. | Open the live application instead of an exported read-only copy. |
 | `E-AUTH-001` | Teacher authentication | Empty/incorrect password, unconfigured password, or a general login/password problem. | Check the password; for setup problems, ask the administrator to configure the server-side password. |
-| `E-AUTH-002` | Expired/missing teacher session during save | Save endpoint returned HTTP 401 because the teacher session expired or is missing. | **Log in to teacher mode again**, then retry the save. Pending changes remain queued in the current page while it stays open. |
+| `E-AUTH-002` | Expired/missing teacher session during save | Save endpoint returned HTTP 401 because the teacher session expired or is missing. | **Log in to teacher mode again**, then click the save-status indicator (`修改未保存`) to retry. Pending changes remain queued in the current page while it stays open. |
 | `E-AUTH-003` | Permission/session authorization | Save endpoint returned HTTP 403 or the session lacks permission. | Log out and back in. If it continues, ask the administrator to check server permissions. |
 | `E-AUTH-004` | Rate limiting | Too many requests or failed login attempts. | Wait briefly before trying again. |
-| `E-SERVER-002` | API connection failure | Browser cannot reach the save API, often due to network, proxy, or stopped Python service. | Check the network and `magic-rewards.service`; then retry. |
-| `E-SERVER-003` | Server internal error | API returned HTTP 5xx. | Retry after a short wait. If it persists, ask the administrator to inspect the Python service logs. |
+| `E-SERVER-002` | API connection failure | Browser cannot reach the save API, often due to network, proxy, or stopped Python service. | Check the network and `magic-rewards.service`; then click the save-status indicator to retry. |
+| `E-SERVER-003` | Server internal error | API returned HTTP 5xx. | Wait briefly, then click the save-status indicator to retry. If it persists, ask the administrator to inspect the Python service logs. |
 | `E-SERVER-004` | Request too large | API returned HTTP 413. | Reduce the amount of data changed in one operation and retry. |
 | `E-SERVER-005` | Rejected save request | API returned HTTP 400 or 409, often invalid data or a record conflict. | Check the detailed error text and the input. If it looks valid, report the code and exact message. |
 | `E-WISH-001` | Wishes | Missing/invalid wish input or a wish submission/action problem. | Check the wish text, selected student, and the message details. |
