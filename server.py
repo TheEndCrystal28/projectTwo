@@ -699,7 +699,7 @@ class Handler(SimpleHTTPRequestHandler):
                     return
                 token = secrets.token_urlsafe(32)
                 SESSIONS[token] = {"created": time.time(), "expires": time.time() + SESSION_TTL}
-                cookie = "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d%s" % (SESSION_COOKIE, token, SESSION_TTL, "; Secure" if self.headers.get("X-Forwarded-Proto", "http").lower() == "https" else "")
+                cookie = "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d; Secure" % (SESSION_COOKIE, token, SESSION_TTL)
                 con.close()
                 json_response(self, 200, {"ok": True, "authenticated": True}, [("Set-Cookie", cookie)])
                 return
