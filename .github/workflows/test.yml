@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: python3 -m py_compile server.py test_server.py
-      - run: python3 test_server.py
+      - run: python3 -m py_compile backend/server.py backend/test_server.py
+      - run: python3 backend/test_server.py
