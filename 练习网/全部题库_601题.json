@@ -1,0 +1,9017 @@
+[
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "intelligence 的中文意思是?",
+  "opts": [
+   "勤奋",
+   "想象力",
+   "独立",
+   "智力；才智"
+  ],
+  "a": 3,
+  "exp": "n. 智力；才智",
+  "id": "q1w001"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "talent 的中文意思是?",
+  "opts": [
+   "天赋；才能",
+   "习惯",
+   "兴趣",
+   "努力"
+  ],
+  "a": 0,
+  "exp": "n. 天赋；才能",
+  "id": "q1w002"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "artistic 的中文意思是?",
+  "opts": [
+   "有艺术天赋的",
+   "艺术的；美术的",
+   "有音乐天赋的",
+   "心灵手巧的"
+  ],
+  "a": 0,
+  "exp": "adj. 有艺术天赋的（art n. 艺术）",
+  "id": "q1w003"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "artist 的中文意思是?",
+  "opts": [
+   "艺术性的",
+   "美术馆",
+   "艺术家",
+   "艺术作品"
+  ],
+  "a": 2,
+  "exp": "n. 艺术家",
+  "id": "q1w004"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "historic 的中文意思是?",
+  "opts": [
+   "历史上著名的",
+   "历史学家的",
+   "史前的",
+   "历史的；有历史意义的"
+  ],
+  "a": 3,
+  "exp": "adj. 历史的（history n. 历史）",
+  "id": "q1w005"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "prehistoric 的中文意思是?",
+  "opts": [
+   "未来的",
+   "历史上的",
+   "史前的",
+   "古代文学的"
+  ],
+  "a": 2,
+  "exp": "adj. 史前的（pre- 前缀“在…之前”）",
+  "id": "q1w006"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "completion 的中文意思是?",
+  "opts": [
+   "praise",
+   "完全的",
+   "完成；结束",
+   "复杂"
+  ],
+  "a": 2,
+  "exp": "n. 完成（complete v. 完成）",
+  "id": "q1w007"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "original 的中文意思是?",
+  "opts": [
+   "原来的；最初的",
+   "有创意的人",
+   "起源",
+   "起初"
+  ],
+  "a": 0,
+  "exp": "adj. 原来的（origin n. 起源）",
+  "id": "q1w008"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "editor 的中文意思是?",
+  "opts": [
+   "版本",
+   "编辑；主编",
+   "编辑的行为",
+   "出版社"
+  ],
+  "a": 1,
+  "exp": "n. 编辑（edit v. 编辑）",
+  "id": "q1w009"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "edition 的中文意思是?",
+  "opts": [
+   "文章",
+   "编辑",
+   "版本",
+   "报刊亭"
+  ],
+  "a": 2,
+  "exp": "n. 版本（如 the first edition 第一版）",
+  "id": "q1w010"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "organization 的中文意思是?",
+  "opts": [
+   "协调者",
+   "组织；机构",
+   "有条理的",
+   "器官"
+  ],
+  "a": 1,
+  "exp": "n. 组织（organize v. 组织）",
+  "id": "q1w011"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "disorder 的中文意思是?",
+  "opts": [
+   "不服从",
+   "顺序",
+   "混乱；紊乱",
+   "无序的"
+  ],
+  "a": 2,
+  "exp": "n. 混乱（dis- 否定前缀 + order 顺序）",
+  "id": "q1w012"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "relation 的中文意思是?",
+  "opts": [
+   "关系；联系",
+   "亲戚寄来的",
+   "相关的",
+   "放松"
+  ],
+  "a": 0,
+  "exp": "n. 关系（relate v. 联系）",
+  "id": "q1w013"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "educational 的中文意思是?",
+  "opts": [
+   "教导的口吻",
+   "学历",
+   "教育学家",
+   "教育的；有教育意义的"
+  ],
+  "a": 3,
+  "exp": "adj. 教育的（educate v. 教育）",
+  "id": "q1w014"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "similarity 的中文意思是?",
+  "opts": [
+   "单一",
+   "类似地",
+   "简单的",
+   "相似性"
+  ],
+  "a": 3,
+  "exp": "n. 相似性（similar adj. 相似的）",
+  "id": "q1w015"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "alphabetical 的中文意思是?",
+  "opts": [
+   "按字母顺序的",
+   "字母表的",
+   "语音的",
+   "语言学的"
+  ],
+  "a": 0,
+  "exp": "adj. 按字母顺序的（alphabet n. 字母表）",
+  "id": "q1w016"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "importance 的中文意思是?",
+  "opts": [
+   "重要性",
+   "重要的",
+   "不重要的",
+   "exports"
+  ],
+  "a": 0,
+  "exp": "n. 重要性（important adj. 重要的）",
+  "id": "q1w017"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "unimportant 的中文意思是?",
+  "opts": [
+   "重要的",
+   "非官方的",
+   "重要性",
+   "不重要的"
+  ],
+  "a": 3,
+  "exp": "adj. 不重要的（un- 否定前缀）",
+  "id": "q1w018"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "genius 的中文意思是?",
+  "opts": [
+   "天才儿童学校",
+   "绅士",
+   "天才；天赋",
+   "基因"
+  ],
+  "a": 2,
+  "exp": "n. 天才（课本词：Da Vinci was a true genius）",
+  "id": "q1w019"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "encyclopaedia 的中文意思是?",
+  "opts": [
+   "杂志",
+   "百科全书",
+   "字典",
+   "地图册"
+  ],
+  "a": 1,
+  "exp": "n. 百科全书（本单元核心词）",
+  "id": "q1w020"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "dinosaur 的中文意思是?",
+  "opts": [
+   "蜥蜴",
+   "鳄鱼",
+   "恐龙",
+   "大象"
+  ],
+  "a": 2,
+  "exp": "n. 恐龙（希腊语“可怕的蜥蜴”）",
+  "id": "q1w021"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "fossil 的中文意思是?",
+  "opts": [
+   "化石",
+   "石头",
+   "骨头",
+   "燃料"
+  ],
+  "a": 0,
+  "exp": "n. 化石（科学家通过化石研究恐龙）",
+  "id": "q1w022"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "ancestor 的中文意思是?",
+  "opts": [
+   "祖先；原始种型",
+   "后裔",
+   "继承人",
+   "古代"
+  ],
+  "a": 0,
+  "exp": "n. 祖先（恐龙是鸟类的祖先）",
+  "id": "q1w023"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·单词释义",
+  "unit": 1,
+  "q": "sudden 的中文意思是?",
+  "opts": [
+   "突然的",
+   "迅速的",
+   "猛烈的",
+   "安静的"
+  ],
+  "a": 0,
+  "exp": "adj. 突然的（suddenly adv. 突然地）",
+  "id": "q1w024"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "intelligence adj._________",
+  "opts": [
+   "intelligent",
+   "intelligently",
+   "intelligence 的复数",
+   "independent"
+  ],
+  "a": 0,
+  "exp": "intelligence n. 智力 → intelligent adj. 有才智的",
+  "id": "q1w025"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "intelligent adv._________",
+  "opts": [
+   "intelligent",
+   "intelligently",
+   "independence",
+   "illigently"
+  ],
+  "a": 1,
+  "exp": "intelligent adj. → intelligently adv. 聪明地",
+  "id": "q1w026"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "talent adj._________",
+  "opts": [
+   "talent 的复数",
+   "talently",
+   "talentless",
+   "talented"
+  ],
+  "a": 3,
+  "exp": "talent n. 天赋 → talented adj. 有才能的",
+  "id": "q1w027"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "art adj._________",
+  "opts": [
+   "artist",
+   "artful",
+   "artwork",
+   "artistic"
+  ],
+  "a": 3,
+  "exp": "art n. 艺术 → artistic adj. 有艺术天赋的",
+  "id": "q1w028"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "art n. 人_________",
+  "opts": [
+   "artistic",
+   "artwork",
+   "artful",
+   "artist"
+  ],
+  "a": 3,
+  "exp": "art n. 艺术 → artist n. 艺术家（-ist 表“人”）",
+  "id": "q1w029"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "history adj._________",
+  "opts": [
+   "historian",
+   "historic",
+   "historically",
+   "prehistoric"
+  ],
+  "a": 1,
+  "exp": "history n. 历史 → historic adj. 历史的",
+  "id": "q1w030"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "history adj. 史前的_________",
+  "opts": [
+   "historic",
+   "prehistoric",
+   "historical",
+   "prehistorically"
+  ],
+  "a": 1,
+  "exp": "pre-(之前)+historic → prehistoric adj. 史前的",
+  "id": "q1w031"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "complete adv._________",
+  "opts": [
+   "completeness",
+   "completely",
+   "complex",
+   "completion"
+  ],
+  "a": 1,
+  "exp": "complete adj./v. → completely adv. 完全地",
+  "id": "q1w032"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "complete n._________",
+  "opts": [
+   "complement",
+   "completing",
+   "completion",
+   "completely"
+  ],
+  "a": 2,
+  "exp": "complete v. 完成 → completion n. 完成",
+  "id": "q1w033"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "origin adj._________",
+  "opts": [
+   "original",
+   "organized",
+   "originally",
+   "ordinary"
+  ],
+  "a": 0,
+  "exp": "origin n. 起源 → original adj. 原来的",
+  "id": "q1w034"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "origin adv._________",
+  "opts": [
+   "ordinary",
+   "original",
+   "originally",
+   "organization"
+  ],
+  "a": 2,
+  "exp": "origin → original adj. → originally adv. 起初",
+  "id": "q1w035"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "bear 过去分词_________",
+  "opts": [
+   "birth",
+   "bore",
+   "born",
+   "bearing"
+  ],
+  "a": 2,
+  "exp": "bear v. 出生：bore-born（be born in 出生于）",
+  "id": "q1w036"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "bear n._________",
+  "opts": [
+   "birth",
+   "bore",
+   "birthday",
+   "born"
+  ],
+  "a": 0,
+  "exp": "bear v. 出生 → birth n. 出生",
+  "id": "q1w037"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "die n._________",
+  "opts": [
+   "death",
+   "dying",
+   "dead",
+   "died"
+  ],
+  "a": 0,
+  "exp": "die v. 死 → dead adj. → death n. 死亡",
+  "id": "q1w038"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "die 现在分词_________",
+  "opts": [
+   "death",
+   "dead",
+   "dying",
+   "dieing"
+  ],
+  "a": 2,
+  "exp": "die v. → 现在分词 dying（去 ie 加 ying）",
+  "id": "q1w039"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "edit n. 人_________",
+  "opts": [
+   "editorial",
+   "editor",
+   "edition",
+   "editress"
+  ],
+  "a": 1,
+  "exp": "edit v. 编辑 → editor n. 编辑",
+  "id": "q1w040"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "edit n. 版本_________",
+  "opts": [
+   "editor",
+   "edition 的动词",
+   "edition",
+   "editorial"
+  ],
+  "a": 2,
+  "exp": "edit v. → edition n. 版本",
+  "id": "q1w041"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "organize n._________",
+  "opts": [
+   "organizer",
+   "organic",
+   "organization",
+   "organized"
+  ],
+  "a": 2,
+  "exp": "organize v. → organization n. 组织",
+  "id": "q1w042"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "organize adj._________",
+  "opts": [
+   "organized",
+   "organization",
+   "organic",
+   "origin"
+  ],
+  "a": 0,
+  "exp": "organize v. → organized adj. 有条理的",
+  "id": "q1w043"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "order adj._________",
+  "opts": [
+   "orderly",
+   "ordered",
+   "disorder",
+   "ordering"
+  ],
+  "a": 1,
+  "exp": "order n./v. → ordered adj. 有序的",
+  "id": "q1w044"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "order n. 混乱_________",
+  "opts": [
+   "disordered",
+   "orderly",
+   "ordered",
+   "disorder"
+  ],
+  "a": 3,
+  "exp": "dis-(否定)+order → disorder n. 混乱",
+  "id": "q1w045"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "relate adj._________",
+  "opts": [
+   "relation",
+   "related",
+   "relative 亲戚",
+   "relative"
+  ],
+  "a": 1,
+  "exp": "relate v. → related adj. 相关的（be related to）",
+  "id": "q1w046"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "relate n._________",
+  "opts": [
+   "relationship",
+   "related",
+   "relative",
+   "relation"
+  ],
+  "a": 3,
+  "exp": "relate v. → relation n. 关系",
+  "id": "q1w047"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "educate n._________",
+  "opts": [
+   "education",
+   "educated",
+   "educator",
+   "educational"
+  ],
+  "a": 0,
+  "exp": "educate v. → education n. 教育",
+  "id": "q1w048"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "educate adj._________",
+  "opts": [
+   "education",
+   "educational",
+   "educated",
+   "educator"
+  ],
+  "a": 1,
+  "exp": "educate v. → educational adj. 教育的",
+  "id": "q1w049"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "similar n._________",
+  "opts": [
+   "simplicity",
+   "single",
+   "similarly",
+   "similarity"
+  ],
+  "a": 3,
+  "exp": "similar adj. → similarity n. 相似性",
+  "id": "q1w050"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "similar adv._________",
+  "opts": [
+   "similarity",
+   "similar",
+   "similarly",
+   "single"
+  ],
+  "a": 2,
+  "exp": "similar adj. → similarly adv. 相似地",
+  "id": "q1w051"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "alphabet adj._________",
+  "opts": [
+   "alphabetically",
+   "alphabetic",
+   "alphabet",
+   "alphabetical"
+  ],
+  "a": 3,
+  "exp": "alphabet n. 字母表 → alphabetical adj. 按字母顺序的",
+  "id": "q1w052"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "important n._________",
+  "opts": [
+   "import",
+   "importantly",
+   "unimportant",
+   "importance"
+  ],
+  "a": 3,
+  "exp": "important adj. → importance n. 重要性",
+  "id": "q1w053"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "important adj. 反义词_________",
+  "opts": [
+   "importance",
+   "unimportant",
+   "informal",
+   "unusually"
+  ],
+  "a": 1,
+  "exp": "un-(否定)+important → unimportant adj. 不重要的",
+  "id": "q1w054"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "type adj._________",
+  "opts": [
+   "typist 的名词",
+   "typical",
+   "typist",
+   "typically"
+  ],
+  "a": 1,
+  "exp": "type n. 类型 → typical adj. 典型的",
+  "id": "q1w055"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "general adv._________",
+  "opts": [
+   "generalize",
+   "generally",
+   "generation",
+   "general"
+  ],
+  "a": 1,
+  "exp": "general adj. → generally adv. 普遍地",
+  "id": "q1w056"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·词性转换",
+  "unit": 1,
+  "q": "role v. 同音词_________",
+  "opts": [
+   "roll call",
+   "role 的复数",
+   "role",
+   "roll"
+  ],
+  "a": 3,
+  "exp": "同音易混：role n. 角色 / roll v. 滚动",
+  "id": "q1w057"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「be talented in」的中文意思是?",
+  "opts": [
+   "在某地旅行",
+   "对…感兴趣",
+   "在某方面有天赋",
+   "擅长做某事"
+  ],
+  "a": 2,
+  "exp": "be talented in = be gifted in",
+  "id": "q1w058"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「die out」的中文意思是?",
+  "opts": [
+   "死胡同",
+   "熄灭后复燃",
+   "渐渐入睡",
+   "灭绝；消失"
+  ],
+  "a": 3,
+  "exp": "die out = disappear completely 灭绝",
+  "id": "q1w059"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「be related to」的中文意思是?",
+  "opts": [
+   "与…相似",
+   "与…无关",
+   "与…相关",
+   "与…有关联的人"
+  ],
+  "a": 2,
+  "exp": "be related to = have something to do with",
+  "id": "q1w060"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「from an early age」的中文意思是?",
+  "opts": [
+   "从很小的时候起",
+   "在早期时代",
+   "在早上的早些时候",
+   "早在去年"
+  ],
+  "a": 0,
+  "exp": "from an early age = from childhood",
+  "id": "q1w061"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「play an important role」的中文意思是?",
+  "opts": [
+   "滚重要的一球",
+   "玩重要的游戏",
+   "扮演重要角色（影视）",
+   "起重要的作用"
+  ],
+  "a": 3,
+  "exp": "play an important role in 在…中起重要作用",
+  "id": "q1w062"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「in alphabetical order」的中文意思是?",
+  "opts": [
+   "按字母顺序",
+   "按数字大小",
+   "按重要程度",
+   "按时间顺序"
+  ],
+  "a": 0,
+  "exp": "alphabetical 按字母顺序的",
+  "id": "q1w063"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「be similar to」的中文意思是?",
+  "opts": [
+   "与…相关",
+   "与…相似",
+   "与…相同",
+   "与…不同"
+  ],
+  "a": 1,
+  "exp": "be similar to = be like",
+  "id": "q1w064"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「general education」的中文意思是?",
+  "opts": [
+   "通识教育",
+   "将军的教育",
+   "总体上的考试",
+   "普遍的通知"
+  ],
+  "a": 0,
+  "exp": "general adj. 普遍的；通识的",
+  "id": "q1w065"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「go back a long way」的中文意思是?",
+  "opts": [
+   "历史悠久",
+   "倒退很远",
+   "走很远的路返回",
+   "回到过去生活"
+  ],
+  "a": 0,
+  "exp": "go back a long way = have a long history",
+  "id": "q1w066"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「a type of」的中文意思是?",
+  "opts": [
+   "典型的",
+   "类型打字",
+   "打字稿",
+   "一种"
+  ],
+  "a": 3,
+  "exp": "a type of = a kind of / a sort of",
+  "id": "q1w067"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「spend one's whole life doing sth」的中文意思是?",
+  "opts": [
+   "终生学习一门课",
+   "度过完整的一生",
+   "花光一生的积蓄",
+   "一生致力于做某事"
+  ],
+  "a": 3,
+  "exp": "= devote one's whole life to doing sth",
+  "id": "q1w068"
+ },
+ {
+  "mod": "w",
+  "tag": "U1·重点短语",
+  "unit": 1,
+  "q": "「receive honours」的中文意思是?",
+  "opts": [
+   "收到礼物",
+   "获得荣誉",
+   "获得学位",
+   "尊敬长辈"
+  ],
+  "a": 1,
+  "exp": "receive honours = get prizes / win awards",
+  "id": "q1w069"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Leonardo da Vinci was an Italian _____ (paint), inventor and scientist.",
+  "opts": [
+   "paint",
+   "painted",
+   "painting",
+   "painter"
+  ],
+  "a": 3,
+  "exp": "职业名词：paint v. 刷油漆 → painter n. 画家（-er 表人）",
+  "id": "q1g001"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Da Vinci was extremely _____ (intelligence).",
+  "opts": [
+   "intelligent",
+   "intellectual",
+   "intelligently",
+   "intelligence"
+  ],
+  "a": 0,
+  "exp": "be 动词后用形容词：intelligence n. → intelligent adj.",
+  "id": "q1g002"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "He was unusually _____ (talent) in many different fields.",
+  "opts": [
+   "talented",
+   "talent",
+   "talents",
+   "talently"
+  ],
+  "a": 0,
+  "exp": "be talented in 在某方面有天赋：talent n. → talented adj.",
+  "id": "q1g003"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "He showed great _____ (intelligent) from an early age.",
+  "opts": [
+   "intelligences",
+   "intelligently",
+   "intelligence",
+   "intelligent"
+  ],
+  "a": 2,
+  "exp": "形容词 great 后接名词：intelligent → intelligence n.",
+  "id": "q1g004"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "His paintings changed the way we think about _____ and science.",
+  "opts": [
+   "artistic",
+   "artificial",
+   "artist",
+   "art"
+  ],
+  "a": 3,
+  "exp": "介词 about 后并列名词：art 与 science 并列",
+  "id": "q1g005"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Dinosaurs are a type of _____ animal.",
+  "opts": [
+   "historical",
+   "historic",
+   "prehistoric",
+   "history"
+  ],
+  "a": 2,
+  "exp": "恐龙是史前动物：pre-(之前)+historic → prehistoric",
+  "id": "q1g006"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Dinosaurs are the _____ (ancestor) of today's birds.",
+  "opts": [
+   "ancestry",
+   "ancestor",
+   "ancestors",
+   "ancestors'"
+  ],
+  "a": 2,
+  "exp": "today's birds 是复数，祖先用复数 ancestors",
+  "id": "q1g007"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "The word \"dinosaur\" _____ (come) from two Greek words.",
+  "opts": [
+   "comes",
+   "coming",
+   "come",
+   "came"
+  ],
+  "a": 0,
+  "exp": "主语 The word 是单数，一般现在时动词加 s",
+  "id": "q1g008"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Dinosaurs _____ (appear) around 245 million years ago.",
+  "opts": [
+   "first appear",
+   "first appeared",
+   "first appearing",
+   "first appears"
+  ],
+  "a": 1,
+  "exp": "ago 标志过去时：appear → appeared",
+  "id": "q1g009"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Many dinosaurs _____ (eat) plants, but some ate meat.",
+  "opts": [
+   "eating",
+   "eat",
+   "ate",
+   "eaten"
+  ],
+  "a": 2,
+  "exp": "ate 是 eat 的过去式，前后时态一致",
+  "id": "q1g010"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Some were as small as _____ (chicken).",
+  "opts": [
+   "a chicken",
+   "chickens",
+   "chicken",
+   "chicken's"
+  ],
+  "a": 1,
+  "exp": "as small as chickens 和小鸡一样小（复数泛指）",
+  "id": "q1g011"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Dinosaurs ruled the Earth for more than 180 _____ (million) years.",
+  "opts": [
+   "million's",
+   "millions",
+   "million",
+   "millionth"
+  ],
+  "a": 2,
+  "exp": "具体数字 + hundred/thousand/million 用单数",
+  "id": "q1g012"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "About 66 million years ago, dinosaurs _____ (sudden) died out.",
+  "opts": [
+   "suddenly",
+   "more sudden",
+   "sudden",
+   "suddenness"
+  ],
+  "a": 0,
+  "exp": "修饰动词短语 died out 用副词：sudden → suddenly",
+  "id": "q1g013"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Scientists are not _____ (complete) sure why dinosaurs died out.",
+  "opts": [
+   "completing",
+   "completion",
+   "complete",
+   "completely"
+  ],
+  "a": 3,
+  "exp": "修饰形容词 sure 用副词：complete → completely",
+  "id": "q1g014"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "They are learning more and more about dinosaurs by _____ (study) their fossils.",
+  "opts": [
+   "studies",
+   "studied",
+   "study",
+   "studying"
+  ],
+  "a": 3,
+  "exp": "介词 by 后接动名词：study → studying",
+  "id": "q1g015"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "He was a true _____ (genius) and his paintings are very famous.",
+  "opts": [
+   "genius",
+   "geniuses",
+   "genuine",
+   "gentle"
+  ],
+  "a": 0,
+  "exp": "a true genius 一个真正的天才（单数）",
+  "id": "q1g016"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Da Vinci was born in the _____ in Italy.",
+  "opts": [
+   "countryside",
+   "country",
+   "countries",
+   "country's"
+  ],
+  "a": 0,
+  "exp": "in the countryside 在乡村（固定短语）",
+  "id": "q1g017"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "His notebooks include some interesting _____ (draw) of flying machines.",
+  "opts": [
+   "drawing",
+   "drawn",
+   "drew",
+   "drawings"
+  ],
+  "a": 3,
+  "exp": "some 后接可数名词复数：draw → drawings n. 图纸",
+  "id": "q1g018"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "Dinosaurs lived on land and walked on either two or four _____ (leg).",
+  "opts": [
+   "legs'",
+   "leg's",
+   "legs",
+   "leg"
+  ],
+  "a": 2,
+  "exp": "two or four 后接名词复数：legs",
+  "id": "q1g019"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "As he grew _____ (old), he learnt to do many different things.",
+  "opts": [
+   "oldest",
+   "older",
+   "old",
+   "elder"
+  ],
+  "a": 1,
+  "exp": "grew older 渐渐长大（连系动词+比较级表渐进）",
+  "id": "q1g020"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "The Mona Lisa is perhaps the _____ (famous) painting in the world.",
+  "opts": [
+   "famous",
+   "more famous",
+   "most famous",
+   "famer"
+  ],
+  "a": 2,
+  "exp": "in the world 范围用最高级：the most famous",
+  "id": "q1g021"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·单词变形",
+  "unit": 1,
+  "q": "From an early age, he showed great _____ (artistic) talent.",
+  "opts": [
+   "artistic",
+   "artist",
+   "art",
+   "artfully"
+  ],
+  "a": 0,
+  "exp": "修饰名词 talent 用形容词：artist → artistic",
+  "id": "q1g022"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Leonardo da Vinci was born _____ 1452.",
+  "opts": [
+   "in",
+   "on",
+   "for",
+   "at"
+  ],
+  "a": 0,
+  "exp": "具体年份前用介词 in",
+  "id": "q1g023"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Da Vinci was born in the countryside _____ Italy.",
+  "opts": [
+   "in",
+   "on",
+   "to",
+   "at"
+  ],
+  "a": 0,
+  "exp": "in Italy 在意大利（大地点用 in）",
+  "id": "q1g024"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "_____ an early age, he showed great intelligence.",
+  "opts": [
+   "In",
+   "From",
+   "At",
+   "With"
+  ],
+  "a": 1,
+  "exp": "from an early age 从很小的时候起（固定搭配）",
+  "id": "q1g025"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Dinosaurs are related _____ crocodiles, snakes and lizards.",
+  "opts": [
+   "for",
+   "to",
+   "with",
+   "of"
+  ],
+  "a": 1,
+  "exp": "be related to 与…相关（固定搭配）",
+  "id": "q1g026"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "They are also the ancestors _____ today's birds.",
+  "opts": [
+   "to",
+   "for",
+   "with",
+   "of"
+  ],
+  "a": 3,
+  "exp": "the ancestors of …的祖先",
+  "id": "q1g027"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "The word \"dinosaur\" means _____ \"terrible lizard\".",
+  "opts": [
+   "for",
+   "/",
+   "to",
+   "with"
+  ],
+  "a": 1,
+  "exp": "mean 直接接宾语，不加介词：means \"terrible lizard\"",
+  "id": "q1g028"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Dinosaurs lived _____ land and walked on two or four legs.",
+  "opts": [
+   "on",
+   "in",
+   "by",
+   "at"
+  ],
+  "a": 0,
+  "exp": "live on land 在陆地上生活",
+  "id": "q1g029"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Some were as small _____ chickens.",
+  "opts": [
+   "as",
+   "than",
+   "like",
+   "so"
+  ],
+  "a": 0,
+  "exp": "as...as 同级比较：as small as",
+  "id": "q1g030"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Others were as big _____ ten elephants.",
+  "opts": [
+   "than",
+   "as",
+   "so",
+   "like"
+  ],
+  "a": 1,
+  "exp": "as big as 和…一样大",
+  "id": "q1g031"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Dinosaurs ruled the Earth _____ more than 180 million years.",
+  "opts": [
+   "for",
+   "during",
+   "in",
+   "since"
+  ],
+  "a": 0,
+  "exp": "for + 时间段：持续多久",
+  "id": "q1g032"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "About 66 million years ago, dinosaurs died _____.",
+  "opts": [
+   "down",
+   "away",
+   "off",
+   "out"
+  ],
+  "a": 3,
+  "exp": "die out 灭绝（固定短语）",
+  "id": "q1g033"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "He was talented _____ many different fields.",
+  "opts": [
+   "at",
+   "on",
+   "in",
+   "for"
+  ],
+  "a": 2,
+  "exp": "be talented in 在某方面有天赋",
+  "id": "q1g034"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "_____ knew much about dinosaurs before scientists studied their fossils.",
+  "opts": [
+   "Everybody",
+   "Somebody",
+   "Nobody",
+   "Anything"
+  ],
+  "a": 2,
+  "exp": "句意否定：在研究化石之前没人了解恐龙 → Nobody",
+  "id": "q1g035"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Is there _____ interesting in the new encyclopaedia?",
+  "opts": [
+   "nothing",
+   "anything",
+   "something",
+   "everything"
+  ],
+  "a": 1,
+  "exp": "疑问句用 anything；anything interesting 形容词后置",
+  "id": "q1g036"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "I have _____ important to tell you about the dinosaurs.",
+  "opts": [
+   "something",
+   "anybody",
+   "nothing",
+   "anything"
+  ],
+  "a": 0,
+  "exp": "肯定句用 something；something important 形容词后置",
+  "id": "q1g037"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "_____ is here. Let's start the lesson about encyclopaedias.",
+  "opts": [
+   "No one",
+   "Everyone",
+   "Everything",
+   "Anyone"
+  ],
+  "a": 1,
+  "exp": "复合不定代词作主语谓语用单数；语境=所有人都到了",
+  "id": "q1g038"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "_____ of us knows the exact number of dinosaur species.",
+  "opts": [
+   "Both",
+   "All",
+   "Nobody",
+   "None"
+  ],
+  "a": 3,
+  "exp": "None of + 名词，谓语用单数（knows）；句意=我们中没人知道",
+  "id": "q1g039"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Did you go _____ interesting last weekend?",
+  "opts": [
+   "somewhere",
+   "everywhere",
+   "nowhere",
+   "anywhere"
+  ],
+  "a": 3,
+  "exp": "疑问句用 anywhere；anywhere interesting 形容词后置",
+  "id": "q1g040"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "Could you tell me _____ about her past?",
+  "opts": [
+   "nobody",
+   "nothing",
+   "something",
+   "anything"
+  ],
+  "a": 2,
+  "exp": "希望得到肯定答复的请求句用 something",
+  "id": "q1g041"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "_____ is possible if you keep learning.",
+  "opts": [
+   "Anything",
+   "Something",
+   "Nobody",
+   "Nothing"
+  ],
+  "a": 0,
+  "exp": "any- 系列用于肯定句表“任何”：Anything is possible",
+  "id": "q1g042"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "_____ can find information in an online encyclopaedia nowadays.",
+  "opts": [
+   "No one",
+   "Anything",
+   "Anyone",
+   "Someone"
+  ],
+  "a": 2,
+  "exp": "anyone 表“任何人”泛指；指人不能用 Anything",
+  "id": "q1g043"
+ },
+ {
+  "mod": "g",
+  "tag": "U1·虚词填空",
+  "unit": 1,
+  "q": "The encyclopaedia has entries about dinosaurs _____ about Leonardo da Vinci.",
+  "opts": [
+   "but",
+   "and",
+   "or",
+   "so"
+  ],
+  "a": 1,
+  "exp": "并列两个词条用 and",
+  "id": "q1g044"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Leonardo da Vinci (1452–1519) was an _____ painter, inventor, musician, engineer and scientist.",
+  "opts": [
+   "French",
+   "American",
+   "English",
+   "Italian"
+  ],
+  "a": 3,
+  "exp": "达·芬奇是意大利人",
+  "id": "q1r001"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Da Vinci was extremely _____, and he was unusually talented in many different fields.",
+  "opts": [
+   "intelligent",
+   "brave",
+   "handsome",
+   "hard-working"
+  ],
+  "a": 0,
+  "exp": "extremely intelligent 极其聪明",
+  "id": "q1r002"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "He was unusually talented in many different _____.",
+  "opts": [
+   "fields",
+   "subjects",
+   "schools",
+   "books"
+  ],
+  "a": 0,
+  "exp": "原文：in many different fields 在许多不同领域",
+  "id": "q1r003"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "He was a true _____, and his paintings and inventions changed the way we think.",
+  "opts": [
+   "learner",
+   "pioneer",
+   "genius",
+   "master"
+  ],
+  "a": 2,
+  "exp": "a true genius 一个真正的天才",
+  "id": "q1r004"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "His paintings and inventions changed the way we think about art and _____.",
+  "opts": [
+   "maths",
+   "music",
+   "history",
+   "science"
+  ],
+  "a": 3,
+  "exp": "原文：art and science",
+  "id": "q1r005"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Leonardo da Vinci was born in the _____ in Italy.",
+  "opts": [
+   "village",
+   "capital",
+   "countryside",
+   "city"
+  ],
+  "a": 2,
+  "exp": "原文：in the countryside 在乡村",
+  "id": "q1r006"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "From an early age, he showed great _____ and artistic talent.",
+  "opts": [
+   "kindness",
+   "patience",
+   "intelligence",
+   "courage"
+  ],
+  "a": 2,
+  "exp": "showed great intelligence 展现极高的智慧",
+  "id": "q1r007"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "As he grew older, he learnt to do many _____ things.",
+  "opts": [
+   "different",
+   "boring",
+   "similar",
+   "difficult"
+  ],
+  "a": 0,
+  "exp": "原文：many different things",
+  "id": "q1r008"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "His paintings are very famous, and one, the _____, is perhaps the most famous painting in the world.",
+  "opts": [
+   "Sunflowers",
+   "Mona Lisa",
+   "Impression, Sunrise",
+   "The Last Supper"
+  ],
+  "a": 1,
+  "exp": "《蒙娜丽莎》",
+  "id": "q1r009"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "He also had many inventions. For example, his notebooks include some interesting _____ of flying machines.",
+  "opts": [
+   "models",
+   "letters",
+   "drawings",
+   "photos"
+  ],
+  "a": 2,
+  "exp": "原文：drawings of flying machines 飞行器的图纸",
+  "id": "q1r010"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs are a type of _____ animal.",
+  "opts": [
+   "huge",
+   "prehistoric",
+   "modern",
+   "wild"
+  ],
+  "a": 1,
+  "exp": "原文：a type of prehistoric animal 史前动物",
+  "id": "q1r011"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs are related to crocodiles, snakes and _____.",
+  "opts": [
+   "fish",
+   "elephants",
+   "lizards",
+   "eagles"
+  ],
+  "a": 2,
+  "exp": "原文：crocodiles, snakes and lizards",
+  "id": "q1r012"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs are also the ancestors of today's _____.",
+  "opts": [
+   "birds",
+   "horses",
+   "snakes",
+   "cats"
+  ],
+  "a": 0,
+  "exp": "恐龙是今天鸟类的祖先",
+  "id": "q1r013"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs first appeared around 245 _____ years ago.",
+  "opts": [
+   "hundred",
+   "billion",
+   "thousand",
+   "million"
+  ],
+  "a": 3,
+  "exp": "原文：245 million years ago",
+  "id": "q1r014"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "The word \"dinosaur\" comes from two Greek words, and it means \"terrible _____\".",
+  "opts": [
+   "beast",
+   "dragon",
+   "lion",
+   "lizard"
+  ],
+  "a": 3,
+  "exp": "dinosaur 希腊语意为“可怕的蜥蜴”",
+  "id": "q1r015"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs lived on land and walked on either _____ or four legs.",
+  "opts": [
+   "two",
+   "three",
+   "five",
+   "six"
+  ],
+  "a": 0,
+  "exp": "原文：two or four legs",
+  "id": "q1r016"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Many dinosaurs ate plants, but some ate _____.",
+  "opts": [
+   "meat",
+   "fish",
+   "fruit",
+   "leaves"
+  ],
+  "a": 0,
+  "exp": "原文：some ate meat",
+  "id": "q1r017"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs came in different _____.",
+  "opts": [
+   "colors",
+   "names",
+   "shapes",
+   "sizes"
+  ],
+  "a": 3,
+  "exp": "原文：came in different sizes",
+  "id": "q1r018"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Some were as small as _____, and others were as big as ten elephants.",
+  "opts": [
+   "sheep",
+   "dogs",
+   "chickens",
+   "cats"
+  ],
+  "a": 2,
+  "exp": "原文：as small as chickens",
+  "id": "q1r019"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs ruled the Earth for more than 180 _____ years.",
+  "opts": [
+   "billion",
+   "million",
+   "thousand",
+   "hundred"
+  ],
+  "a": 1,
+  "exp": "原文：more than 180 million years",
+  "id": "q1r020"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "About 66 million years ago, dinosaurs suddenly _____ out.",
+  "opts": [
+   "went",
+   "ran",
+   "died",
+   "put"
+  ],
+  "a": 2,
+  "exp": "die out 灭绝",
+  "id": "q1r021"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Scientists are not completely _____ why dinosaurs died out.",
+  "opts": [
+   "sure",
+   "clear",
+   "happy",
+   "ready"
+  ],
+  "a": 0,
+  "exp": "not completely sure 不完全确定",
+  "id": "q1r022"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "However, they are learning more and more about dinosaurs by studying their _____.",
+  "opts": [
+   "fossils",
+   "eggs",
+   "footprints",
+   "bones"
+  ],
+  "a": 0,
+  "exp": "原文：by studying their fossils 化石",
+  "id": "q1r023"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Da Vinci was an Italian painter, inventor, musician, _____ and scientist.",
+  "opts": [
+   "engineer",
+   "teacher",
+   "writer",
+   "doctor"
+  ],
+  "a": 0,
+  "exp": "原文：engineer 工程师",
+  "id": "q1r024"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "One of his paintings is perhaps the most famous painting in the _____.",
+  "opts": [
+   "country",
+   "world",
+   "museum",
+   "history"
+  ],
+  "a": 1,
+  "exp": "the most famous painting in the world",
+  "id": "q1r025"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "The word \"dinosaur\" comes from two _____ words.",
+  "opts": [
+   "English",
+   "Greek",
+   "Latin",
+   "Roman"
+  ],
+  "a": 1,
+  "exp": "原文：two Greek words",
+  "id": "q1r026"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Dinosaurs lived on _____ and walked on legs.",
+  "opts": [
+   "water",
+   "trees",
+   "clouds",
+   "land"
+  ],
+  "a": 3,
+  "exp": "原文：lived on land",
+  "id": "q1r027"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "As he grew older, he learnt to do many different things. His paintings are very _____.",
+  "opts": [
+   "expensive",
+   "famous",
+   "beautiful",
+   "colourful"
+  ],
+  "a": 1,
+  "exp": "原文：very famous",
+  "id": "q1r028"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Da Vinci was born in the countryside in _____.",
+  "opts": [
+   "Italy",
+   "France",
+   "Greece",
+   "Spain"
+  ],
+  "a": 0,
+  "exp": "出生于意大利",
+  "id": "q1r029"
+ },
+ {
+  "mod": "r",
+  "tag": "U1·课文挖空",
+  "unit": 1,
+  "q": "Scientists are learning _____ about dinosaurs.",
+  "opts": [
+   "more and more",
+   "less and less",
+   "bigger and bigger",
+   "harder and harder"
+  ],
+  "a": 0,
+  "exp": "more and more 越来越多",
+  "id": "q1r030"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "flight 的中文意思是?",
+  "opts": [
+   "飞翔",
+   "航班时刻表的人",
+   "飞行器",
+   "航班；航程"
+  ],
+  "a": 3,
+  "exp": "n. 航班（fly v. 飞 → flight）",
+  "id": "q2w001"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "schedule 的中文意思是?",
+  "opts": [
+   "日程安排；时刻表",
+   "阴影",
+   "计划表的人",
+   "学校"
+  ],
+  "a": 0,
+  "exp": "n. 日程安排（flight schedule 航班时刻表）",
+  "id": "q2w002"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "challenge 的中文意思是?",
+  "opts": [
+   "挑战",
+   "变化",
+   "机会",
+   "冠军"
+  ],
+  "a": 0,
+  "exp": "n./v. 挑战（challenge sb to sth 向某人挑战某事）",
+  "id": "q2w003"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "promising 的中文意思是?",
+  "opts": [
+   "发音的",
+   "允许的",
+   "有前途的",
+   "承诺的"
+  ],
+  "a": 2,
+  "exp": "adj. 有前途的（promise n./v. 承诺）",
+  "id": "q2w004"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "hesitate 的中文意思是?",
+  "opts": [
+   "隐藏",
+   "匆忙",
+   "停止",
+   "犹豫"
+  ],
+  "a": 3,
+  "exp": "v. 犹豫（without hesitation 毫不犹豫）",
+  "id": "q2w005"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "hesitation 的中文意思是?",
+  "opts": [
+   "热切的",
+   "犹豫的",
+   "犹豫（名词）",
+   "决定"
+  ],
+  "a": 2,
+  "exp": "n. 犹豫（without hesitation 毫不犹豫）",
+  "id": "q2w006"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "wonderful 的中文意思是?",
+  "opts": [
+   "到处走的",
+   "好奇的",
+   "极好的；精彩的",
+   "奇迹般的药物"
+  ],
+  "a": 2,
+  "exp": "adj. 极好的（wonder n./v. 奇迹）",
+  "id": "q2w007"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "agreement 的中文意思是?",
+  "opts": [
+   "同意；协议",
+   "协议书的动词",
+   "不同意",
+   "一致地"
+  ],
+  "a": 0,
+  "exp": "n. 同意（agree v. → agreement）",
+  "id": "q2w008"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "disagree 的中文意思是?",
+  "opts": [
+   "不同意 见",
+   "不同意",
+   "消失",
+   "不服从"
+  ],
+  "a": 1,
+  "exp": "v. 不同意（dis- 否定前缀 + agree）",
+  "id": "q2w009"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "percentage 的中文意思是?",
+  "opts": [
+   "部分",
+   "百分之…的数",
+   "百分比；百分率",
+   "百分比的人"
+  ],
+  "a": 2,
+  "exp": "n. 百分比（percent n. 百分之…）",
+  "id": "q2w010"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "current 的中文意思是?",
+  "opts": [
+   "货币",
+   "当前的",
+   "电流计",
+   "curiously"
+  ],
+  "a": 1,
+  "exp": "adj. 当前的（currently adv. 目前）",
+  "id": "q2w011"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "sharply 的中文意思是?",
+  "opts": [
+   "突然地",
+   "锋利地",
+   "急剧地；猛烈地",
+   "高兴地"
+  ],
+  "a": 2,
+  "exp": "adv. 急剧地（rise sharply 急剧上升）",
+  "id": "q2w012"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "counter 的中文意思是?",
+  "opts": [
+   "计数器；柜台",
+   "对比",
+   "计算",
+   "可数的"
+  ],
+  "a": 0,
+  "exp": "n. 计数器（count v. 计算 → counter）",
+  "id": "q2w013"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "countable 的中文意思是?",
+  "opts": [
+   "数不清的",
+   "无数的",
+   "不可数的",
+   "可数的"
+  ],
+  "a": 3,
+  "exp": "adj. 可数的（count v. 计算 → countable）",
+  "id": "q2w014"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "systematic 的中文意思是?",
+  "opts": [
+   "症状的",
+   "太阳系的",
+   "系统",
+   "系统的；有条理的"
+  ],
+  "a": 3,
+  "exp": "adj. 系统的（system n. 系统）",
+  "id": "q2w015"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "symbol 的中文意思是?",
+  "opts": [
+   "符号；象征",
+   "症状",
+   "交响乐",
+   "系统的"
+  ],
+  "a": 0,
+  "exp": "n. 符号；象征（symbolize v. 象征）",
+  "id": "q2w016"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "symbolic 的中文意思是?",
+  "opts": [
+   "象征性的",
+   "符号的集合",
+   "症状的",
+   "同时的"
+  ],
+  "a": 0,
+  "exp": "adj. 象征性的（symbol → symbolic）",
+  "id": "q2w017"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "representative 的中文意思是?",
+  "opts": [
+   "代表（人）",
+   "现在",
+   "呈现",
+   "代表性的；典型的"
+  ],
+  "a": 3,
+  "exp": "adj. 代表性的（represent v. 代表）",
+  "id": "q2w018"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "exactly 的中文意思是?",
+  "opts": [
+   "excuse",
+   "例子",
+   "确切地；恰好",
+   "准确的"
+  ],
+  "a": 2,
+  "exp": "adv. 确切地（exact adj. 准确的）",
+  "id": "q2w019"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "chessboard 的中文意思是?",
+  "opts": [
+   "甲板",
+   "国际象棋棋盘",
+   "黑板",
+   "纸板"
+  ],
+  "a": 1,
+  "exp": "n. 棋盘（chess + board）",
+  "id": "q2w020"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "grain 的中文意思是?",
+  "opts": [
+   "草地",
+   "等级",
+   "谷物；颗粒",
+   "抓住"
+  ],
+  "a": 2,
+  "exp": "n. 谷粒（a grain of rice 一粒米）",
+  "id": "q2w021"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "palace 的中文意思是?",
+  "opts": [
+   "宫殿",
+   "地方",
+   "平原",
+   "面板"
+  ],
+  "a": 0,
+  "exp": "n. 宫殿（the king's palace）",
+  "id": "q2w022"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "silver 的中文意思是?",
+  "opts": [
+   "银；银色的",
+   "金子",
+   "银子色的工艺",
+   "丝绸"
+  ],
+  "a": 0,
+  "exp": "n./adj. 银（gold or silver 金或银）",
+  "id": "q2w023"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·单词释义",
+  "unit": 2,
+  "q": "prize 的中文意思是?",
+  "opts": [
+   "奖赏；奖品",
+   "价格",
+   "监狱",
+   "赞扬"
+  ],
+  "a": 0,
+  "exp": "n. 奖赏（win a prize 赢得奖品；price 价格是易混词）",
+  "id": "q2w024"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "fly n. 航程_________",
+  "opts": [
+   "flown",
+   "flight",
+   "flew",
+   "flight 的动词"
+  ],
+  "a": 1,
+  "exp": "fly v. 飞 → flew-flown → flight n. 航班/航程",
+  "id": "q2w025"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "fly 过去式_________",
+  "opts": [
+   "flied",
+   "flew",
+   "flown",
+   "flight"
+  ],
+  "a": 1,
+  "exp": "fly v. 飞 → 过去式 flew",
+  "id": "q2w026"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "fly 过去分词_________",
+  "opts": [
+   "flight",
+   "flew",
+   "flowed",
+   "flown"
+  ],
+  "a": 3,
+  "exp": "fly v. → 过去分词 flown（flow 的过去式 flowed 是易混词）",
+  "id": "q2w027"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "challenge adj._________",
+  "opts": [
+   "challenger",
+   "challenging",
+   "challenged",
+   "change"
+  ],
+  "a": 1,
+  "exp": "challenge n./v. → challenging adj. 挑战性的",
+  "id": "q2w028"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "promise adj._________",
+  "opts": [
+   "promising",
+   "promised",
+   "promote",
+   "promiser"
+  ],
+  "a": 0,
+  "exp": "promise n./v. 承诺 → promising adj. 有前途的",
+  "id": "q2w029"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "hesitate n._________",
+  "opts": [
+   "hesitation",
+   "hesitant",
+   "hesitating",
+   "hesitantly"
+  ],
+  "a": 0,
+  "exp": "hesitate v. 犹豫 → hesitation n. 犹豫",
+  "id": "q2w030"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "hesitate adj._________",
+  "opts": [
+   "hesitation",
+   "hesitant",
+   "hesitating",
+   "hesitantly"
+  ],
+  "a": 1,
+  "exp": "hesitate v. → hesitant adj. 犹豫的",
+  "id": "q2w031"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "wonder adj._________",
+  "opts": [
+   "wonderful",
+   "wonderland",
+   "wonderfully",
+   "wandering"
+  ],
+  "a": 0,
+  "exp": "wonder n./v. 奇迹 → wonderful adj. 极好的",
+  "id": "q2w032"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "wonder adv._________",
+  "opts": [
+   "wandering",
+   "wonderland",
+   "wonderful",
+   "wonderfully"
+  ],
+  "a": 3,
+  "exp": "wonder → wonderful adj. → wonderfully adv.",
+  "id": "q2w033"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "agree n._________",
+  "opts": [
+   "agreed",
+   "agreeable",
+   "agreement",
+   "greement"
+  ],
+  "a": 2,
+  "exp": "agree v. 同意 → agreement n. 同意/协议",
+  "id": "q2w034"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "agree v. 反义词_________",
+  "opts": [
+   "disagreement",
+   "agreement",
+   "disagree",
+   "disappear"
+  ],
+  "a": 2,
+  "exp": "dis-(否定)+agree → disagree v. 不同意",
+  "id": "q2w035"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "sharp adv._________",
+  "opts": [
+   "sharpen",
+   "sharply",
+   "sharp",
+   "sharpener"
+  ],
+  "a": 1,
+  "exp": "sharp adj. 急剧的 → sharply adv. 急剧地",
+  "id": "q2w036"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "count n. 计数器_________",
+  "opts": [
+   "counter",
+   "countdown",
+   "counting",
+   "countable"
+  ],
+  "a": 0,
+  "exp": "count v. 计算 → counter n. 计数器",
+  "id": "q2w037"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "count adj._________",
+  "opts": [
+   "uncounted",
+   "countable",
+   "countdown",
+   "counter"
+  ],
+  "a": 1,
+  "exp": "count v. → countable adj. 可数的",
+  "id": "q2w038"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "count adj. 不可数的_________",
+  "opts": [
+   "counter",
+   "countable",
+   "uncounted",
+   "uncountable"
+  ],
+  "a": 3,
+  "exp": "un-(否定)+countable → uncountable adj.",
+  "id": "q2w039"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "system adj._________",
+  "opts": [
+   "system",
+   "ecosystem",
+   "systematically",
+   "systematic"
+  ],
+  "a": 3,
+  "exp": "system n. 系统 → systematic adj. 系统的",
+  "id": "q2w040"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "symbol v._________",
+  "opts": [
+   "symbolism",
+   "symbol",
+   "symbolize",
+   "symbolic"
+  ],
+  "a": 2,
+  "exp": "symbol n. 符号 → symbolize v. 象征",
+  "id": "q2w041"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "symbol adj._________",
+  "opts": [
+   "symbolic",
+   "symbolize",
+   "symbolism",
+   "symbol"
+  ],
+  "a": 0,
+  "exp": "symbol n. → symbolic adj. 象征性的",
+  "id": "q2w042"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "represent n._________",
+  "opts": [
+   "present",
+   "representing",
+   "representation",
+   "representative"
+  ],
+  "a": 2,
+  "exp": "represent v. 代表 → representation n. 代表",
+  "id": "q2w043"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "represent adj._________",
+  "opts": [
+   "representation",
+   "representative",
+   "present",
+   "representing"
+  ],
+  "a": 1,
+  "exp": "represent v. → representative adj. 代表性的",
+  "id": "q2w044"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "exact adv._________",
+  "opts": [
+   "example",
+   "exactly",
+   "exacting",
+   "exact"
+  ],
+  "a": 1,
+  "exp": "exact adj. 准确的 → exactly adv. 确切地",
+  "id": "q2w045"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "percent n. 百分比_________",
+  "opts": [
+   "percently",
+   "percent",
+   "percentage",
+   "percent 的形容词"
+  ],
+  "a": 2,
+  "exp": "percent n. 百分之… → percentage n. 百分比",
+  "id": "q2w046"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "current adv._________",
+  "opts": [
+   "currency",
+   "currant",
+   "currently",
+   "current"
+  ],
+  "a": 2,
+  "exp": "current adj. 当前的 → currently adv. 目前",
+  "id": "q2w047"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "write 过去分词_________",
+  "opts": [
+   "writing",
+   "written",
+   "wrote",
+   "writed"
+  ],
+  "a": 1,
+  "exp": "write v. 写 → wrote-written（written 需双写 t）",
+  "id": "q2w048"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "write 过去式_________",
+  "opts": [
+   "writing",
+   "wrote",
+   "writed",
+   "written"
+  ],
+  "a": 1,
+  "exp": "write v. 写 → 过去式 wrote",
+  "id": "q2w049"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "reply 过去式/过去分词_________",
+  "opts": [
+   "replyed",
+   "replies",
+   "replied 的复数",
+   "replied"
+  ],
+  "a": 3,
+  "exp": "reply v. 回复 → 过去式/过去分词 replied（变 y 为 i 加 ed）",
+  "id": "q2w050"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "reply 复数形式_________",
+  "opts": [
+   "replyes",
+   "replied",
+   "replys",
+   "replies"
+  ],
+  "a": 3,
+  "exp": "reply n. → 复数 replies（变 y 为 i 加 es）",
+  "id": "q2w051"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·词性转换",
+  "unit": 2,
+  "q": "schedule 过去式/过去分词_________",
+  "opts": [
+   "schedualed",
+   "schedule 的复数",
+   "scheduling",
+   "scheduled"
+  ],
+  "a": 3,
+  "exp": "schedule n./v. 日程安排 → 过去式/过去分词 scheduled",
+  "id": "q2w052"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「flight schedule」的中文意思是?",
+  "opts": [
+   "航班时刻表",
+   "飞行技巧",
+   "机场大厅",
+   "航班价格"
+  ],
+  "a": 0,
+  "exp": "schedule n. 时刻表",
+  "id": "q2w053"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「without hesitation」的中文意思是?",
+  "opts": [
+   "毫不迟疑地跑开",
+   "毫不犹豫",
+   "毫不费力",
+   "毫不犹豫地拒绝帮助"
+  ],
+  "a": 1,
+  "exp": "hesitate v. 犹豫 → without hesitation",
+  "id": "q2w054"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「write down」的中文意思是?",
+  "opts": [
+   "注销账号",
+   "写下；记下",
+   "写下遗嘱",
+   "记下笔记的人"
+  ],
+  "a": 1,
+  "exp": "write down = note down",
+  "id": "q2w055"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「instead of」的中文意思是?",
+  "opts": [
+   "除…之外",
+   "代替；作为…的替换",
+   "宁愿",
+   "代替某人道歉"
+  ],
+  "a": 1,
+  "exp": "instead of + 名词/动名词",
+  "id": "q2w056"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「go up」的中文意思是?",
+  "opts": [
+   "上升",
+   "上去看看",
+   "上升后立刻下降",
+   "起床"
+  ],
+  "a": 0,
+  "exp": "反义词 go down 下降",
+  "id": "q2w057"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「all year round」的中文意思是?",
+  "opts": [
+   "一整天的环形",
+   "全年",
+   "每年一次",
+   "全年无休的"
+  ],
+  "a": 1,
+  "exp": "round 此处表“整个周期”",
+  "id": "q2w058"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「challenge sb to sth」的中文意思是?",
+  "opts": [
+   "向某人发出邀请",
+   "向某人请教难题",
+   "接受某人的挑战",
+   "向某人挑战某事"
+  ],
+  "a": 3,
+  "exp": "the king challenged him to a game 国王向他挑战下棋",
+  "id": "q2w059"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「promise to do sth」的中文意思是?",
+  "opts": [
+   "答应后反悔",
+   "承诺不再做某事",
+   "向某人许愿",
+   "承诺做某事"
+  ],
+  "a": 3,
+  "exp": "promise n./v. 承诺 → promising adj. 有前途的",
+  "id": "q2w060"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「order sb to do sth」的中文意思是?",
+  "opts": [
+   "为某人点餐",
+   "向某人订购",
+   "给某人下订单",
+   "命令某人做某事"
+  ],
+  "a": 3,
+  "exp": "= tell sb firmly to do sth",
+  "id": "q2w061"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「ask sb for advice」的中文意思是?",
+  "opts": [
+   "给某人提建议",
+   "向某人寻求建议",
+   "向某人道歉",
+   "向某人求助"
+  ],
+  "a": 1,
+  "exp": "= turn to sb for suggestions",
+  "id": "q2w062"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「be known as」的中文意思是?",
+  "opts": [
+   "知道真相",
+   "被称为…",
+   "认识某人",
+   "著名的景点"
+  ],
+  "a": 1,
+  "exp": "be known as + 身份/名称",
+  "id": "q2w063"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「make a budget」的中文意思是?",
+  "opts": [
+   "超支消费",
+   "做预算",
+   "存钱的习惯",
+   "赚一笔钱"
+  ],
+  "a": 1,
+  "exp": "budget n. 预算",
+  "id": "q2w064"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「think for a moment」的中文意思是?",
+  "opts": [
+   "考虑很久",
+   "短暂地走神",
+   "思考了一会儿",
+   "想了一整天"
+  ],
+  "a": 2,
+  "exp": "for a moment 片刻；一会儿",
+  "id": "q2w065"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「double the amount」的中文意思是?",
+  "opts": [
+   "数量翻倍",
+   "分成两份",
+   "数量减半",
+   "双倍的价格标签"
+  ],
+  "a": 0,
+  "exp": "double = make the number twice as big",
+  "id": "q2w066"
+ },
+ {
+  "mod": "w",
+  "tag": "U2·重点短语",
+  "unit": 2,
+  "q": "「follow one's advice」的中文意思是?",
+  "opts": [
+   "模仿某人说话",
+   "跟着某人走",
+   "听从某人的建议",
+   "反对某人的意见"
+  ],
+  "a": 2,
+  "exp": "= take one's suggestions",
+  "id": "q2w067"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "The king's favourite game _____ (be) chess.",
+  "opts": [
+   "were",
+   "are",
+   "is",
+   "was"
+  ],
+  "a": 3,
+  "exp": "A long time ago 表过去：was",
+  "id": "q2g001"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "A wise old man _____ (come) to the palace one day.",
+  "opts": [
+   "came",
+   "coming",
+   "come",
+   "comes"
+  ],
+  "a": 0,
+  "exp": "one day + 过去语境 → came",
+  "id": "q2g002"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "The king _____ (challenge) him to a game.",
+  "opts": [
+   "challenged",
+   "challenges",
+   "challenging",
+   "challenge"
+  ],
+  "a": 0,
+  "exp": "过去时：challenge → challenged",
+  "id": "q2g003"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "\"You can have any prize if you _____ (win) the game,\" the king promised.",
+  "opts": [
+   "will win",
+   "wins",
+   "won",
+   "win"
+  ],
+  "a": 2,
+  "exp": "if 条件句主句 can have，从句过去时 won",
+  "id": "q2g004"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "The old man _____ (think) for a moment and said slowly.",
+  "opts": [
+   "thinking",
+   "thinks",
+   "think",
+   "thought"
+  ],
+  "a": 3,
+  "exp": "think → thought（不规则过去式）",
+  "id": "q2g005"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "I'd like one _____ (grain) of rice for the first square.",
+  "opts": [
+   "grand",
+   "grains",
+   "grain",
+   "grainy"
+  ],
+  "a": 2,
+  "exp": "one grain of rice 一粒米（单数）",
+  "id": "q2g006"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "I'd like you _____ (double) the amount for each of the rest.",
+  "opts": [
+   "doubled",
+   "double",
+   "to double",
+   "doubling"
+  ],
+  "a": 2,
+  "exp": "would like sb to do sth 让某人做某事",
+  "id": "q2g007"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "\"Is that all?\" he asked _____ (surprise).",
+  "opts": [
+   "in surprise",
+   "surprisingly",
+   "surprised",
+   "surprising"
+  ],
+  "a": 0,
+  "exp": "in surprise 惊讶地（介词短语作状语）",
+  "id": "q2g008"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "\"No, just rice,\" the old man _____ (reply) without hesitation.",
+  "opts": [
+   "replies",
+   "replied",
+   "replying",
+   "replyed"
+  ],
+  "a": 1,
+  "exp": "reply → replied（变 y 为 i 加 ed）",
+  "id": "q2g009"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "After _____ (think) about it for a moment, the king agreed.",
+  "opts": [
+   "to think",
+   "thought",
+   "thinking",
+   "thinks"
+  ],
+  "a": 2,
+  "exp": "介词 after 后接动名词 thinking",
+  "id": "q2g010"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "Finally, the old man _____ (win), so the king ordered his men to collect rice.",
+  "opts": [
+   "winning",
+   "won",
+   "wins",
+   "winned"
+  ],
+  "a": 1,
+  "exp": "win → won（不规则过去式）",
+  "id": "q2g011"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "The king's men put one grain on the first square, two on the _____ (two).",
+  "opts": [
+   "secondly",
+   "two",
+   "second",
+   "twice"
+  ],
+  "a": 2,
+  "exp": "序数词：the second square 第二格",
+  "id": "q2g012"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "Even with all the rice in the country, he would still not have _____ (enough).",
+  "opts": [
+   "enough",
+   "many enough",
+   "more enough",
+   "enoughly"
+  ],
+  "a": 0,
+  "exp": "enough 修饰名词放在名词前：enough rice",
+  "id": "q2g013"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "Numbers are _____ (everywhere) in our daily life.",
+  "opts": [
+   "nowhere",
+   "anywhere",
+   "somewhere",
+   "everywhere"
+  ],
+  "a": 3,
+  "exp": "everywhere adv. 到处（副词，无需介词）",
+  "id": "q2g014"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "The number of the students in our school _____ (be) over 1,000.",
+  "opts": [
+   "be",
+   "were",
+   "are",
+   "is"
+  ],
+  "a": 3,
+  "exp": "the number of… 作主语谓语用单数",
+  "id": "q2g015"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "_____ of students in our school (be) over 1,000.",
+  "opts": [
+   "A number",
+   "The number",
+   "Number",
+   "Numbers"
+  ],
+  "a": 0,
+  "exp": "a number of + 复数名词表\"许多\"，谓语用复数 are",
+  "id": "q2g016"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "There are _____ (hundred) of species of dinosaurs.",
+  "opts": [
+   "hundreds",
+   "hundred",
+   "hundredth",
+   "hundred's"
+  ],
+  "a": 0,
+  "exp": "前无具体数字：hundreds of 数以百计",
+  "id": "q2g017"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "About two _____ (thousand) people visited the palace.",
+  "opts": [
+   "thousands",
+   "hundred",
+   "thousandth",
+   "thousand"
+  ],
+  "a": 3,
+  "exp": "前有具体数字 two：thousand 用单数",
+  "id": "q2g018"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "Our classroom is on the _____ (five) floor.",
+  "opts": [
+   "fifty",
+   "fiveth",
+   "fifth",
+   "five"
+  ],
+  "a": 2,
+  "exp": "楼层用序数词：the fifth floor 第五层",
+  "id": "q2g019"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "The score of the game was two _____ one.",
+  "opts": [
+   "with",
+   "to",
+   "and",
+   "by"
+  ],
+  "a": 1,
+  "exp": "比分 2:1 读 two to one",
+  "id": "q2g020"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·单词变形",
+  "unit": 2,
+  "q": "My grandfather is in his _____ (sixty).",
+  "opts": [
+   "sixty",
+   "sixtieth",
+   "sixties",
+   "sixteen"
+  ],
+  "a": 2,
+  "exp": "整十基数词变复数表“几十多岁”：in his sixties",
+  "id": "q2g021"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "A long time ago, there was a king _____ India.",
+  "opts": [
+   "in",
+   "on",
+   "at",
+   "to"
+  ],
+  "a": 0,
+  "exp": "in India 在印度",
+  "id": "q2g022"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "\"You can have any prize if you win the game,\" the king promised _____ old man.",
+  "opts": [
+   "the",
+   "a",
+   "an",
+   "/"
+  ],
+  "a": 0,
+  "exp": "特指对话中的老人：the old man",
+  "id": "q2g023"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "\"_____ I win the game, I'd like one grain of rice,\" said the old man.",
+  "opts": [
+   "If",
+   "When",
+   "Because",
+   "Though"
+  ],
+  "a": 0,
+  "exp": "if 引导条件状语从句",
+  "id": "q2g024"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "one grain for the first square, two _____ the second",
+  "opts": [
+   "on",
+   "for",
+   "to",
+   "with"
+  ],
+  "a": 1,
+  "exp": "for the first/second square 对应每一格的奖赏",
+  "id": "q2g025"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "The king wondered how many grains _____ rice this would be.",
+  "opts": [
+   "with",
+   "of",
+   "for",
+   "in"
+  ],
+  "a": 1,
+  "exp": "grains of rice 米粒（量词短语）",
+  "id": "q2g026"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "The king agreed _____ the old man's suggestion.",
+  "opts": [
+   "for",
+   "to",
+   "on",
+   "with"
+  ],
+  "a": 3,
+  "exp": "agree with sb 同意某人（agree to sth 同意某事）",
+  "id": "q2g027"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "The king ordered his men _____ collect a bag of rice.",
+  "opts": [
+   "collecting",
+   "to",
+   "for",
+   "with"
+  ],
+  "a": 1,
+  "exp": "order sb to do sth 命令某人做某事",
+  "id": "q2g028"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "After a few squares, the king realized _____ problem.",
+  "opts": [
+   "the",
+   "a",
+   "an",
+   "/"
+  ],
+  "a": 0,
+  "exp": "特指翻倍带来的那个问题：the problem",
+  "id": "q2g029"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "He would not have enough rice to put _____ the chessboard!",
+  "opts": [
+   "on",
+   "in",
+   "at",
+   "to"
+  ],
+  "a": 0,
+  "exp": "put on the chessboard 放在棋盘上",
+  "id": "q2g030"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "Numbers are everywhere, such as _____ a clock face, a calendar.",
+  "opts": [
+   "in",
+   "on",
+   "at",
+   "for"
+  ],
+  "a": 1,
+  "exp": "on a clock face 在钟面上",
+  "id": "q2g031"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "There are 64 squares _____ the chessboard.",
+  "opts": [
+   "on",
+   "of",
+   "in",
+   "at"
+  ],
+  "a": 0,
+  "exp": "on the chessboard 在棋盘上",
+  "id": "q2g032"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "The old man replied without _____.",
+  "opts": [
+   "hesitantly",
+   "hesitating",
+   "hesitant",
+   "hesitation"
+  ],
+  "a": 3,
+  "exp": "without hesitation 毫不犹豫（名词短语）",
+  "id": "q2g033"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": " Wouldn't you like gold _____ silver instead?",
+  "opts": [
+   "but",
+   "and",
+   "or",
+   "nor"
+  ],
+  "a": 2,
+  "exp": "疑问句中并列选择用 or",
+  "id": "q2g034"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "_____ February, the price went up sharply.",
+  "opts": [
+   "At",
+   "On",
+   "In",
+   "To"
+  ],
+  "a": 2,
+  "exp": "月份前用 in",
+  "id": "q2g035"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "The store opens _____ 8:00 a.m. every day.",
+  "opts": [
+   "on",
+   "at",
+   "in",
+   "for"
+  ],
+  "a": 1,
+  "exp": "具体时刻用 at",
+  "id": "q2g036"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "This shop sells hundreds _____ toys.",
+  "opts": [
+   "of",
+   "for",
+   "in",
+   "with"
+  ],
+  "a": 0,
+  "exp": "hundreds of 数以百计（固定搭配）",
+  "id": "q2g037"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "One fifth _____ the students come from Class 2.",
+  "opts": [
+   "at",
+   "of",
+   "for",
+   "in"
+  ],
+  "a": 1,
+  "exp": "分数 + of + 名词：五分之一的学生",
+  "id": "q2g038"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "_____ eight-year-old boy won the chess game.",
+  "opts": [
+   "The",
+   "A",
+   "/",
+   "An"
+  ],
+  "a": 3,
+  "exp": "eight 以元音音素开头：an eight-year-old boy",
+  "id": "q2g039"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "The king challenged the old man _____ a game of chess.",
+  "opts": [
+   "in",
+   "on",
+   "for",
+   "to"
+  ],
+  "a": 3,
+  "exp": "challenge sb to sth 向某人挑战某事",
+  "id": "q2g040"
+ },
+ {
+  "mod": "g",
+  "tag": "U2·虚词填空",
+  "unit": 2,
+  "q": "I can't find my pen _____. I looked for it everywhere.",
+  "opts": [
+   "everywhere",
+   "nowhere",
+   "anywhere",
+   "somewhere"
+  ],
+  "a": 2,
+  "exp": "否定句用 anywhere",
+  "id": "q2g041"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "A long time ago, there was a _____ in India.",
+  "opts": [
+   "wise man",
+   "teacher",
+   "farmer",
+   "king"
+  ],
+  "a": 3,
+  "exp": "原文：there was a king in India",
+  "id": "q2r001"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king's favourite _____ was chess.",
+  "opts": [
+   "game",
+   "hobby",
+   "sport",
+   "food"
+  ],
+  "a": 0,
+  "exp": "原文：The king's favourite game was chess",
+  "id": "q2r002"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "One day, a wise old man came to the _____ and the king challenged him to a game.",
+  "opts": [
+   "palace",
+   "park",
+   "square",
+   "market"
+  ],
+  "a": 0,
+  "exp": "原文：came to the palace 来到宫殿",
+  "id": "q2r003"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"You can have any _____ if you win the game,\" the king promised.",
+  "opts": [
+   "medal",
+   "money",
+   "prize",
+   "present"
+  ],
+  "a": 2,
+  "exp": "原文：any prize 任何奖品",
+  "id": "q2r004"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king _____ the old man to a game of chess.",
+  "opts": [
+   "ordered",
+   "allowed",
+   "asked",
+   "challenged"
+  ],
+  "a": 3,
+  "exp": "challenge sb to a game 向某人挑战比赛",
+  "id": "q2r005"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The old man _____ for a moment and said slowly.",
+  "opts": [
+   "looked",
+   "waited",
+   "thought",
+   "listened"
+  ],
+  "a": 2,
+  "exp": "thought for a moment 思考了一会儿",
+  "id": "q2r006"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"If I win the game, I'd like one _____ of rice for the first square.\"",
+  "opts": [
+   "basket",
+   "bag",
+   "grain",
+   "bowl"
+  ],
+  "a": 2,
+  "exp": "one grain of rice 一粒米",
+  "id": "q2r007"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "I'd like one grain of rice for the _____ square of the chessboard.",
+  "opts": [
+   "first",
+   "next",
+   "second",
+   "last"
+  ],
+  "a": 0,
+  "exp": "the first square 第一格",
+  "id": "q2r008"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"I'd like you to _____ the amount for each of the rest of the squares.\"",
+  "opts": [
+   "triple",
+   "double",
+   "count",
+   "add"
+  ],
+  "a": 1,
+  "exp": "double the amount 数量翻倍",
+  "id": "q2r009"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king was very surprised. \"Is that all?\" he _____.",
+  "opts": [
+   "thought",
+   "said",
+   "asked",
+   "cried"
+  ],
+  "a": 2,
+  "exp": "原文：he asked",
+  "id": "q2r010"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"Wouldn't you like gold or _____ instead?\"",
+  "opts": [
+   "land",
+   "silver",
+   "rice",
+   "money"
+  ],
+  "a": 1,
+  "exp": "gold or silver 金或银",
+  "id": "q2r011"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"No, just rice,\" the old man replied without _____.",
+  "opts": [
+   "worrying",
+   "thinking",
+   "hesitation",
+   "stopping"
+  ],
+  "a": 2,
+  "exp": "without hesitation 毫不犹豫",
+  "id": "q2r012"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"How many grains of rice will this be?\" the king _____.",
+  "opts": [
+   "wondered",
+   "laughed",
+   "answered",
+   "shouted"
+  ],
+  "a": 0,
+  "exp": "the king wondered 国王想知道",
+  "id": "q2r013"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "There are 64 _____ on the chessboard.",
+  "opts": [
+   "games",
+   "lines",
+   "grains",
+   "squares"
+  ],
+  "a": 3,
+  "exp": "64 squares on the chessboard 棋盘64格",
+  "id": "q2r014"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"There will be one, two, four, eight, sixteen, ...\" the king counted in his _____.",
+  "opts": [
+   "heart",
+   "game",
+   "dream",
+   "mind"
+  ],
+  "a": 3,
+  "exp": "in his mind 在心里（语境推断计数）",
+  "id": "q2r015"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "\"Perhaps a _____ of rice is enough.\" After thinking for a moment, the king agreed.",
+  "opts": [
+   "bag",
+   "bowl",
+   "box",
+   "room"
+  ],
+  "a": 0,
+  "exp": "a bag of rice 一袋米",
+  "id": "q2r016"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king and the old man played the game for a long _____.",
+  "opts": [
+   "time",
+   "day",
+   "match",
+   "moment"
+  ],
+  "a": 0,
+  "exp": "for a long time 很长时间",
+  "id": "q2r017"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "Finally, the old man _____, so the king ordered his men to collect a bag of rice.",
+  "opts": [
+   "lost",
+   "stopped",
+   "left",
+   "won"
+  ],
+  "a": 3,
+  "exp": "the old man won 老人赢了",
+  "id": "q2r018"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king ordered his men to _____ a bag of rice.",
+  "opts": [
+   "plant",
+   "borrow",
+   "collect",
+   "buy"
+  ],
+  "a": 2,
+  "exp": "collect a bag of rice 收集一袋米",
+  "id": "q2r019"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king's men put one grain on the first square, _____ on the second.",
+  "opts": [
+   "four",
+   "two",
+   "three",
+   "one"
+  ],
+  "a": 1,
+  "exp": "two on the second 第二格放两粒",
+  "id": "q2r020"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "After a few squares, the king _____ the problem.",
+  "opts": [
+   "solved",
+   "forgot",
+   "realized",
+   "doubted"
+  ],
+  "a": 2,
+  "exp": "realized the problem 意识到问题",
+  "id": "q2r021"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "Even with all the rice in the country, he would still not have _____ rice.",
+  "opts": [
+   "enough",
+   "much",
+   "any",
+   "more"
+  ],
+  "a": 0,
+  "exp": "not have enough rice 不够米",
+  "id": "q2r022"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "Numbers are everywhere, such as on a clock _____, a calendar.",
+  "opts": [
+   "face",
+   "hand",
+   "wall",
+   "tower"
+  ],
+  "a": 0,
+  "exp": "a clock face 钟面",
+  "id": "q2r023"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "Numbers are everywhere. Look at the pictures and discuss where you can see numbers in your _____ life.",
+  "opts": [
+   "daily",
+   "school",
+   "future",
+   "past"
+  ],
+  "a": 0,
+  "exp": "daily life 日常生活",
+  "id": "q2r024"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The old man used numbers to _____ the king.",
+  "opts": [
+   "please",
+   "outwit",
+   "help",
+   "teach"
+  ],
+  "a": 1,
+  "exp": "outwit 智胜（used numbers to outwit the king）",
+  "id": "q2r025"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The wise old man came to the palace one _____.",
+  "opts": [
+   "night",
+   "day",
+   "morning",
+   "evening"
+  ],
+  "a": 1,
+  "exp": "原文：One day",
+  "id": "q2r026"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king promised the old man any prize _____ he won the game.",
+  "opts": [
+   "though",
+   "when",
+   "because",
+   "if"
+  ],
+  "a": 3,
+  "exp": "if you win the game 条件句",
+  "id": "q2r027"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The old man replied \"No, just rice\" _____ hesitation.",
+  "opts": [
+   "beyond",
+   "without",
+   "with",
+   "against"
+  ],
+  "a": 1,
+  "exp": "without hesitation 毫不犹豫",
+  "id": "q2r028"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "Even with all the rice _____ the country, the king would not have enough.",
+  "opts": [
+   "in",
+   "of",
+   "from",
+   "around"
+  ],
+  "a": 0,
+  "exp": "in the country 在全国",
+  "id": "q2r029"
+ },
+ {
+  "mod": "r",
+  "tag": "U2·课文挖空",
+  "unit": 2,
+  "q": "The king would still not have enough rice to put on the _____.",
+  "opts": [
+   "chessboard",
+   "table",
+   "palace",
+   "ground"
+  ],
+  "a": 0,
+  "exp": "put on the chessboard 放在棋盘上",
+  "id": "q2r030"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "network 的中文意思是?",
+  "opts": [
+   "上网卡",
+   "网络工程师",
+   "网状物",
+   "网络"
+  ],
+  "a": 3,
+  "exp": "n. 网络（net + work）",
+  "id": "q3w001"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "multimedia 的中文意思是?",
+  "opts": [
+   "多媒体",
+   "媒体人",
+   "自媒体人",
+   "多种媒介的调查"
+  ],
+  "a": 0,
+  "exp": "n. 多媒体（media 复数 + multi-）",
+  "id": "q3w002"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "payment 的中文意思是?",
+  "opts": [
+   "付款；支付",
+   "薪水",
+   "未付的",
+   "付款人"
+  ],
+  "a": 0,
+  "exp": "n. 付款（pay v. 支付 → payment；mobile payment 移动支付）",
+  "id": "q3w003"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "unpaid 的中文意思是?",
+  "opts": [
+   "预付的",
+   "免费的",
+   "未付的",
+   "付不起的"
+  ],
+  "a": 2,
+  "exp": "adj. 未付的（un- 否定 + paid）",
+  "id": "q3w004"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "warning 的中文意思是?",
+  "opts": [
+   "warm",
+   "保证",
+   "警惕的人",
+   "警告；警示"
+  ],
+  "a": 3,
+  "exp": "n. 警告（warn v. 警告 → warning）",
+  "id": "q3w005"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "treatment 的中文意思是?",
+  "opts": [
+   "可治疗的",
+   "治疗师",
+   "治疗；处理",
+   "款待"
+  ],
+  "a": 2,
+  "exp": "n. 治疗（treat v. 治疗 → treatment）",
+  "id": "q3w006"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "treatable 的中文意思是?",
+  "opts": [
+   "温柔可亲的",
+   "难以治疗的",
+   "可治疗的",
+   "治愈的"
+  ],
+  "a": 2,
+  "exp": "adj. 可治疗的（treat → treatable）",
+  "id": "q3w007"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "database 的中文意思是?",
+  "opts": [
+   "数据库",
+   "数据分析师",
+   "日期表",
+   "数据线"
+  ],
+  "a": 0,
+  "exp": "n. 数据库（data + base）",
+  "id": "q3w008"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "weight 的中文意思是?",
+  "opts": [
+   "称重",
+   "重量",
+   "超重的",
+   "高度"
+  ],
+  "a": 1,
+  "exp": "n. 重量（weigh v. 称重 → weight；注意 gh 不发音）",
+  "id": "q3w009"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "overweight 的中文意思是?",
+  "opts": [
+   "增重",
+   "重量级拳击",
+   "超重的",
+   "体重不足"
+  ],
+  "a": 2,
+  "exp": "adj. 超重的（over- 超过 + weight）",
+  "id": "q3w010"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "underweight 的中文意思是?",
+  "opts": [
+   "标准体重",
+   "体重不足的",
+   "低估重量",
+   "超重的"
+  ],
+  "a": 1,
+  "exp": "adj. 体重不足的（under- 不足）",
+  "id": "q3w011"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "socially 的中文意思是?",
+  "opts": [
+   "沉默地",
+   "社交的",
+   "社交上；在社会层面",
+   "socialism"
+  ],
+  "a": 2,
+  "exp": "adv. 社交地（society → social → socially）",
+  "id": "q3w012"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "interviewer 的中文意思是?",
+  "opts": [
+   "采访者；面试官",
+   "采访稿",
+   "被采访者",
+   "采访"
+  ],
+  "a": 0,
+  "exp": "n. 采访者（-er 表主动一方）",
+  "id": "q3w013"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "interviewee 的中文意思是?",
+  "opts": [
+   "面试官",
+   "采访",
+   "采访者",
+   "被采访者"
+  ],
+  "a": 3,
+  "exp": "n. 被采访者（-ee 表被动一方）",
+  "id": "q3w014"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "negative 的中文意思是?",
+  "opts": [
+   "否定的回答方式",
+   "中立的",
+   "积极的",
+   "消极的；负面的"
+  ],
+  "a": 3,
+  "exp": "adj. 消极的（↔ positive 积极的）",
+  "id": "q3w015"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "effective 的中文意思是?",
+  "opts": [
+   "有效的",
+   "效率",
+   "影响",
+   "效果显著的人"
+  ],
+  "a": 0,
+  "exp": "adj. 有效的（affect/effect → effective）",
+  "id": "q3w016"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "majority 的中文意思是?",
+  "opts": [
+   "大多数",
+   "主要的",
+   "少数",
+   "主修课"
+  ],
+  "a": 0,
+  "exp": "n. 大多数（major adj. 主要的 → majority；↔ minority 少数）",
+  "id": "q3w017"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "minor 的中文意思是?",
+  "opts": [
+   "大多数",
+   "小调音乐",
+   "少数群体",
+   "次要的"
+  ],
+  "a": 3,
+  "exp": "adj. 次要的（↔ major 主要的）",
+  "id": "q3w018"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "electrical 的中文意思是?",
+  "opts": [
+   "电学家",
+   "电子的",
+   "与电有关的",
+   "电的（直接用电）"
+  ],
+  "a": 2,
+  "exp": "adj. 与电有关的（electricity → electric → electrical → electronic 四兄弟）",
+  "id": "q3w019"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "electronic 的中文意思是?",
+  "opts": [
+   "与电有关的",
+   "电子的",
+   "电的",
+   "电力公司"
+  ],
+  "a": 1,
+  "exp": "adj. 电子的（如 electronic devices 电子设备）",
+  "id": "q3w020"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "applicant 的中文意思是?",
+  "opts": [
+   "应用程序",
+   "应用",
+   "申请人",
+   "申请的"
+  ],
+  "a": 2,
+  "exp": "n. 申请人（apply → application → applicant）",
+  "id": "q3w021"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "connection 的中文意思是?",
+  "opts": [
+   "连接；联系",
+   "连接的",
+   "断开",
+   "集合"
+  ],
+  "a": 0,
+  "exp": "n. 连接（connect v. → connection）",
+  "id": "q3w022"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "disconnect 的中文意思是?",
+  "opts": [
+   "断开连接",
+   "连接",
+   "分离的",
+   "不诚实"
+  ],
+  "a": 0,
+  "exp": "v. 断开（dis- 否定 + connect）",
+  "id": "q3w023"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·单词释义",
+  "unit": 3,
+  "q": "route 的中文意思是?",
+  "opts": [
+   "路线",
+   "例行公事",
+   "常规",
+   "路由器"
+  ],
+  "a": 0,
+  "exp": "n. 路线（collection routes 收集路线）",
+  "id": "q3w024"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "net n. 网络_________",
+  "opts": [
+   "networking",
+   "network",
+   "net",
+   "internet cafe"
+  ],
+  "a": 1,
+  "exp": "net n. 网 → network n. 网络",
+  "id": "q3w025"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "medium n. 媒介（复数）_________",
+  "opts": [
+   "immediate",
+   "media",
+   "mediums",
+   "media 的单数"
+  ],
+  "a": 1,
+  "exp": "medium 单数 → media 复数（不规则变化）",
+  "id": "q3w026"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "medium n. 多媒体_________",
+  "opts": [
+   "medium",
+   "media",
+   "multitude",
+   "multimedia"
+  ],
+  "a": 3,
+  "exp": "multi-(多) + media → multimedia n. 多媒体",
+  "id": "q3w027"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "pay 过去式/过去分词_________",
+  "opts": [
+   "paying",
+   "paid",
+   "payed",
+   "payment"
+  ],
+  "a": 1,
+  "exp": "pay v. 支付 → paid-paid（不规则）",
+  "id": "q3w028"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "pay n. 付款_________",
+  "opts": [
+   "payment",
+   "paid",
+   "pays",
+   "unpaid"
+  ],
+  "a": 0,
+  "exp": "pay v. → payment n. 付款",
+  "id": "q3w029"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "pay adj. 未付的_________",
+  "opts": [
+   "unpaid",
+   "paid",
+   "payment",
+   "repaid"
+  ],
+  "a": 0,
+  "exp": "un-(否定)+paid → unpaid adj. 未付的",
+  "id": "q3w030"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "warn n._________",
+  "opts": [
+   "warned",
+   "warning",
+   "warming",
+   "warrant"
+  ],
+  "a": 1,
+  "exp": "warn v. 警告 → warning n. 警告",
+  "id": "q3w031"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "treat n. 治疗_________",
+  "opts": [
+   "treatment",
+   "treaty",
+   "treatable",
+   "treating"
+  ],
+  "a": 0,
+  "exp": "treat v. 治疗 → treatment n. 治疗",
+  "id": "q3w032"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "treat adj. 可治疗的_________",
+  "opts": [
+   "untreated",
+   "treated",
+   "treatment",
+   "treatable"
+  ],
+  "a": 3,
+  "exp": "treat v. → treatable adj. 可治疗的",
+  "id": "q3w033"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "data n. 数据库_________",
+  "opts": [
+   "dates",
+   "data",
+   "database",
+   "dataset"
+  ],
+  "a": 2,
+  "exp": "data + base → database n. 数据库",
+  "id": "q3w034"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "weigh n. 重量_________",
+  "opts": [
+   "weighing",
+   "weigh",
+   "weight",
+   "height"
+  ],
+  "a": 2,
+  "exp": "weigh v. 称重 → weight n. 重量（ei 拼写易混）",
+  "id": "q3w035"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "weigh adj. 超重的_________",
+  "opts": [
+   "underweight",
+   "overweight",
+   "weight",
+   "overweight 的反义"
+  ],
+  "a": 1,
+  "exp": "over-(超过)+weight → overweight adj.",
+  "id": "q3w036"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "weigh adj. 体重不足的_________",
+  "opts": [
+   "underweight",
+   "underweight 的反义",
+   "overweight",
+   "weight"
+  ],
+  "a": 0,
+  "exp": "under-(不足)+weight → underweight adj.",
+  "id": "q3w037"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "society adj._________",
+  "opts": [
+   "sociable",
+   "social",
+   "socialist",
+   "socially"
+  ],
+  "a": 1,
+  "exp": "society n. 社会 → social adj. 社交的",
+  "id": "q3w038"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "society adv._________",
+  "opts": [
+   "sociable",
+   "social",
+   "society",
+   "socially"
+  ],
+  "a": 3,
+  "exp": "society → social adj. → socially adv.",
+  "id": "q3w039"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "message n. 信使_________",
+  "opts": [
+   "message",
+   "passenger",
+   "messaging",
+   "messenger"
+  ],
+  "a": 3,
+  "exp": "message n. 信息 → messenger n. 信使（-nger 拼写易混）",
+  "id": "q3w040"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "interview n. 采访者_________",
+  "opts": [
+   "interview",
+   "interviewing",
+   "interviewer",
+   "interviewee"
+  ],
+  "a": 2,
+  "exp": "-er 主动 = 采访者；-ee 被动 = 被采访者",
+  "id": "q3w041"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "interview n. 被采访者_________",
+  "opts": [
+   "interviewee",
+   "interviewer",
+   "interview",
+   "interviewing"
+  ],
+  "a": 0,
+  "exp": "-ee 表动作承受者 → interviewee",
+  "id": "q3w042"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "positive adj. 反义词_________",
+  "opts": [
+   "positivity",
+   "neutral",
+   "negative",
+   "positively"
+  ],
+  "a": 2,
+  "exp": "positive adj. 积极的 ↔ negative adj. 消极的",
+  "id": "q3w043"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "affect n._________",
+  "opts": [
+   "effective",
+   "effect",
+   "affection",
+   "effort"
+  ],
+  "a": 1,
+  "exp": "affect v. 影响 → effect n. 影响（spelling 易混）",
+  "id": "q3w044"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "affect adj. 有效的_________",
+  "opts": [
+   "efficient",
+   "effective",
+   "effective 的副词",
+   "effect"
+  ],
+  "a": 1,
+  "exp": "affect/effect → effective adj. 有效的",
+  "id": "q3w045"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "major n. 大多数_________",
+  "opts": [
+   "majorly",
+   "major",
+   "majority",
+   "minor"
+  ],
+  "a": 2,
+  "exp": "major adj. 主要的 → majority n. 大多数",
+  "id": "q3w046"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "major adj. 次要的_________",
+  "opts": [
+   "majority",
+   "mineral",
+   "minor",
+   "minority"
+  ],
+  "a": 2,
+  "exp": "major adj. ↔ minor adj. 次要的",
+  "id": "q3w047"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "electricity adj. 电的_________",
+  "opts": [
+   "electronic",
+   "electric",
+   "electrical",
+   "electrician"
+  ],
+  "a": 1,
+  "exp": "electricity n. 电 → electric adj. 电的",
+  "id": "q3w048"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "electricity adj. 与电有关的_________",
+  "opts": [
+   "electronic",
+   "electrical",
+   "electrician",
+   "electric"
+  ],
+  "a": 1,
+  "exp": "electrical adj. 与电有关的（更抽象）",
+  "id": "q3w049"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "electricity adj. 电子的_________",
+  "opts": [
+   "electrical",
+   "electron",
+   "electric",
+   "electronic"
+  ],
+  "a": 3,
+  "exp": "electronic adj. 电子的",
+  "id": "q3w050"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "apply n. 应用程序_________",
+  "opts": [
+   "applying",
+   "applied",
+   "applicant",
+   "application"
+  ],
+  "a": 3,
+  "exp": "apply v. 应用 → application n. 应用程序（缩写 app）",
+  "id": "q3w051"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "apply n. 申请人_________",
+  "opts": [
+   "applied",
+   "application",
+   "applicable",
+   "applicant"
+  ],
+  "a": 3,
+  "exp": "apply v. → applicant n. 申请人（-ant 表人）",
+  "id": "q3w052"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "connect n._________",
+  "opts": [
+   "connection",
+   "connected",
+   "collection",
+   "connecting"
+  ],
+  "a": 0,
+  "exp": "connect v. 连接 → connection n. 连接",
+  "id": "q3w053"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "connect v. 断开_________",
+  "opts": [
+   "connected",
+   "disconnect",
+   "connection",
+   "discontent"
+  ],
+  "a": 1,
+  "exp": "dis-(否定)+connect → disconnect v. 断开",
+  "id": "q3w054"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "bring 过去式/过去分词_________",
+  "opts": [
+   "brung",
+   "brought",
+   "bringed",
+   "bought"
+  ],
+  "a": 1,
+  "exp": "bring v. 带来 → brought-brought（bought 是 buy 的过去式，易混）",
+  "id": "q3w055"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "change adj. 易变的_________",
+  "opts": [
+   "exchange",
+   "changeable",
+   "changing",
+   "changed"
+  ],
+  "a": 1,
+  "exp": "change n./v. → changeable adj. 易变的",
+  "id": "q3w056"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·词性转换",
+  "unit": 3,
+  "q": "public adj. 反义词_________",
+  "opts": [
+   "private",
+   "publicly",
+   "publication",
+   "personal"
+  ],
+  "a": 0,
+  "exp": "public adj. 公众的 ↔ private adj. 私人的",
+  "id": "q3w057"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「mobile payment」的中文意思是?",
+  "opts": [
+   "手机话费",
+   "移动支付",
+   "移动的付费方式",
+   "现金支付"
+  ],
+  "a": 1,
+  "exp": "e-learning and mobile payment 网课与移动支付",
+  "id": "q3w058"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「social media」的中文意思是?",
+  "opts": [
+   "社团",
+   "社会新闻",
+   "社交活动",
+   "社交媒体"
+  ],
+  "a": 3,
+  "exp": "media 是 medium 的复数",
+  "id": "q3w059"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「share ... with ...」的中文意思是?",
+  "opts": [
+   "跟某人共用一把伞",
+   "把某物送给某人",
+   "与某人比较",
+   "与…分享…"
+  ],
+  "a": 3,
+  "exp": "share sth with sb",
+  "id": "q3w060"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「according to」的中文意思是?",
+  "opts": [
+   "按照顺序",
+   "对应关系",
+   "如约而至",
+   "根据"
+  ],
+  "a": 3,
+  "exp": "according to the number of cars 根据路上汽车数量",
+  "id": "q3w061"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「the number of」的中文意思是?",
+  "opts": [
+   "许多（修饰复数）",
+   "…的数量",
+   "数字本身",
+   "数以计的"
+  ],
+  "a": 1,
+  "exp": "the number of… 作主语谓语用单数",
+  "id": "q3w062"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「run out of」的中文意思是?",
+  "opts": [
+   "跑出去",
+   "用光；用完",
+   "耗尽精力",
+   "逃离"
+  ],
+  "a": 1,
+  "exp": "主语是人用 run out of；物作主语用 run out",
+  "id": "q3w063"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「thanks to」的中文意思是?",
+  "opts": [
+   "感激不尽",
+   "多亏了；由于",
+   "感谢某人",
+   "向某人道谢"
+  ],
+  "a": 1,
+  "exp": "thanks to + 原因",
+  "id": "q3w064"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「allow sb to do sth」的中文意思是?",
+  "opts": [
+   "给某人让路",
+   "允许某人离开房间",
+   "允许某人做某事",
+   "让某人帮忙"
+  ],
+  "a": 2,
+  "exp": "allow sb to do sth",
+  "id": "q3w065"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「in person」的中文意思是?",
+  "opts": [
+   "当面；亲自",
+   "本人出镜",
+   "面对面坐着",
+   "亲身经历的事"
+  ],
+  "a": 0,
+  "exp": "in person = face to face",
+  "id": "q3w066"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「in other words」的中文意思是?",
+  "opts": [
+   "反悔食言",
+   "用别的语言",
+   "换句话说",
+   "话中有话"
+  ],
+  "a": 2,
+  "exp": "in other words = that is to say",
+  "id": "q3w067"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「lead to」的中文意思是?",
+  "opts": [
+   "为某人引荐",
+   "带路",
+   "导致",
+   "导向成功之路"
+  ],
+  "a": 2,
+  "exp": "lead to = cause / result in（to 是介词，后接名词/动名词）",
+  "id": "q3w068"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「be connected to」的中文意思是?",
+  "opts": [
+   "被连接到",
+   "被联想到",
+   "联系某人",
+   "与某人有关联"
+  ],
+  "a": 0,
+  "exp": "be connected to = link to",
+  "id": "q3w069"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「smart city」的中文意思是?",
+  "opts": [
+   "智慧城市",
+   "时髦的城市",
+   "聪明的人",
+   "智能化手机"
+  ],
+  "a": 0,
+  "exp": "smart cities will be more eco-friendly 智慧城市更环保",
+  "id": "q3w070"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「take ... for example」的中文意思是?",
+  "opts": [
+   "为某人举例",
+   "拿走样品",
+   "以…为例",
+   "举个例子说明自己"
+  ],
+  "a": 2,
+  "exp": "Take health for example 以健康为例",
+  "id": "q3w071"
+ },
+ {
+  "mod": "w",
+  "tag": "U3·重点短语",
+  "unit": 3,
+  "q": "「further change our lives」的中文意思是?",
+  "opts": [
+   "改变主意",
+   "进一步改变我们的生活",
+   "彻底改变命运",
+   "改变天气预报"
+  ],
+  "a": 1,
+  "exp": "further adv. 进一步地",
+  "id": "q3w072"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "The internet has brought big _____ (change) to everyday life.",
+  "opts": [
+   "changing",
+   "changed",
+   "change",
+   "changes"
+  ],
+  "a": 3,
+  "exp": "big 后接复数名词：changes",
+  "id": "q3g001"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "In the future, even _____ (many) things will be connected to the internet.",
+  "opts": [
+   "more",
+   "many",
+   "most",
+   "much"
+  ],
+  "a": 0,
+  "exp": "even 修饰比较级：even more",
+  "id": "q3g002"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "We'll probably wear small devices all the time, and they'll check our health and warn us about health _____ (problem).",
+  "opts": [
+   "problems",
+   "problem",
+   "problem's",
+   "problematic"
+  ],
+  "a": 0,
+  "exp": "all the time 各种健康问题 → 复数 problems",
+  "id": "q3g003"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "With this information, doctors can provide better _____ (treat).",
+  "opts": [
+   "treating",
+   "treatable",
+   "treatment",
+   "treat"
+  ],
+  "a": 2,
+  "exp": "better 修饰名词：treat → treatment n. 治疗",
+  "id": "q3g004"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Smart cities will be _____ (eco-friendly) than cities today.",
+  "opts": [
+   "most eco-friendly",
+   "eco-friendliest",
+   "eco-friendlier",
+   "more eco-friendly"
+  ],
+  "a": 3,
+  "exp": "多音节/复合形容词比较级用 more",
+  "id": "q3g005"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "One of the most important _____ (change) will come in energy use.",
+  "opts": [
+   "changed",
+   "change",
+   "changes",
+   "changing"
+  ],
+  "a": 2,
+  "exp": "one of the + 最高级 + 复数名词",
+  "id": "q3g006"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Different devices will communicate and _____ (share) data with each other.",
+  "opts": [
+   "shares",
+   "sharing",
+   "share",
+   "shared"
+  ],
+  "a": 2,
+  "exp": "will 后接动词原形",
+  "id": "q3g007"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Smart rubbish bins will _____ (automatic) tell the network when they are full.",
+  "opts": [
+   "automatically",
+   "automation",
+   "automatic",
+   "automate"
+  ],
+  "a": 0,
+  "exp": "修饰动词 tell 用副词：automatic → automatically",
+  "id": "q3g008"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "This data will allow the company to plan better collection _____ (route).",
+  "opts": [
+   "route",
+   "routes",
+   "route's",
+   "root"
+  ],
+  "a": 1,
+  "exp": "better collection routes 更好的收集路线（复数）",
+  "id": "q3g009"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Our roads will be much _____ (safe) in the future.",
+  "opts": [
+   "more safe",
+   "safe",
+   "safer",
+   "safest"
+  ],
+  "a": 2,
+  "exp": "much 修饰比较级：much safer",
+  "id": "q3g010"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Traffic will flow _____ (smooth) than before.",
+  "opts": [
+   "most smoothly",
+   "more smoothly",
+   "smoother",
+   "smoothly"
+  ],
+  "a": 1,
+  "exp": "修饰动词 flow 用副词比较级：more smoothly",
+  "id": "q3g011"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "There will be _____ (few) accidents because cars will drive themselves.",
+  "opts": [
+   "less",
+   "few",
+   "fewer",
+   "fewest"
+  ],
+  "a": 2,
+  "exp": "fewer accidents 更少的事故（可数名词用 fewer）",
+  "id": "q3g012"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Traffic lights can change the timing according to the number of _____ (car) on the road.",
+  "opts": [
+   "cars",
+   "carried",
+   "car",
+   "car's"
+  ],
+  "a": 0,
+  "exp": "the number of + 复数名词",
+  "id": "q3g013"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "The internet of Things means the network of _____ (interconnect) smart devices.",
+  "opts": [
+   "interconnection",
+   "interconnects",
+   "interconnecting",
+   "interconnected"
+  ],
+  "a": 3,
+  "exp": "过去分词作形容词：interconnected devices",
+  "id": "q3g014"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "E-learning and mobile payment have changed the way we study and _____ (shop).",
+  "opts": [
+   "shops",
+   "shopped",
+   "shopping",
+   "shop"
+  ],
+  "a": 3,
+  "exp": "并列结构：study and shop（原形）",
+  "id": "q3g015"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Life will continue _____ (change) in the future.",
+  "opts": [
+   "to change",
+   "changing",
+   "changed",
+   "changes"
+  ],
+  "a": 0,
+  "exp": "continue to do sth 继续做某事",
+  "id": "q3g016"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Computers are _____ (small) than before, but much faster.",
+  "opts": [
+   "smaller",
+   "small",
+   "smallest",
+   "more small"
+  ],
+  "a": 0,
+  "exp": "than 前用比较级：smaller",
+  "id": "q3g017"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Smartphones are _____ (convenient) than old phones.",
+  "opts": [
+   "convenienter",
+   "convenient",
+   "most convenient",
+   "more convenient"
+  ],
+  "a": 3,
+  "exp": "多音节形容词比较级 more convenient",
+  "id": "q3g018"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "This is one of _____ (useful) inventions of all.",
+  "opts": [
+   "the more useful",
+   "more useful",
+   "the most useful",
+   "most useful"
+  ],
+  "a": 2,
+  "exp": "one of the + 最高级",
+  "id": "q3g019"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "Rubbish bins will tell the network when they are full—this happens _____.",
+  "opts": [
+   "automation",
+   "automatically",
+   "automatic",
+   "more automatic"
+  ],
+  "a": 1,
+  "exp": "句意：自动地 → automatically",
+  "id": "q3g020"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·单词变形",
+  "unit": 3,
+  "q": "The number of internet users _____ (grow) sharply every year.",
+  "opts": [
+   "grow",
+   "grew",
+   "grows",
+   "grown"
+  ],
+  "a": 2,
+  "exp": "the number of 作主语谓语用单数；every year 一般现在时",
+  "id": "q3g021"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Jim is a bit older _____ Lucy.",
+  "opts": [
+   "than",
+   "then",
+   "as",
+   "so"
+  ],
+  "a": 0,
+  "exp": "比较级 + than",
+  "id": "q3g022"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "English is not so difficult _____ science.",
+  "opts": [
+   "as",
+   "than",
+   "like",
+   "so"
+  ],
+  "a": 0,
+  "exp": "not so/as + 原级 + as 不如…",
+  "id": "q3g023"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Art is as interesting _____ music.",
+  "opts": [
+   "as",
+   "than",
+   "like",
+   "so"
+  ],
+  "a": 0,
+  "exp": "as + 原级 + as 和…一样",
+  "id": "q3g024"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "He is growing taller and _____ every year.",
+  "opts": [
+   "tallest",
+   "taller",
+   "tall",
+   "more tall"
+  ],
+  "a": 1,
+  "exp": "比较级 + and + 比较级 越来越…",
+  "id": "q3g025"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "The more books she reads, the _____ she knows.",
+  "opts": [
+   "worse",
+   "better",
+   "good",
+   "best"
+  ],
+  "a": 1,
+  "exp": "the + 比较级, the + 比较级 越…越…",
+  "id": "q3g026"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Shanghai is larger than _____ other city in China.",
+  "opts": [
+   "many",
+   "some",
+   "no",
+   "any"
+  ],
+  "a": 3,
+  "exp": "比较级 + than any other + 单数名词（同一范围）",
+  "id": "q3g027"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "He is the tallest _____ the three.",
+  "opts": [
+   "at",
+   "of",
+   "in",
+   "on"
+  ],
+  "a": 1,
+  "exp": "the + 最高级 + of + 范围（of the three 三者中）",
+  "id": "q3g028"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Spring is the best season _____ the year.",
+  "opts": [
+   "of",
+   "at",
+   "to",
+   "on"
+  ],
+  "a": 0,
+  "exp": "最高级 + of/in + 范围：of the year",
+  "id": "q3g029"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "The pen is expensive. I want a _____ one.",
+  "opts": [
+   "cheaper",
+   "cheapest",
+   "more cheap",
+   "cheap"
+  ],
+  "a": 0,
+  "exp": "a + 比较级 + one 泛指“一个更…的”",
+  "id": "q3g030"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "_____ old are well taken care of in China.",
+  "opts": [
+   "A",
+   "The",
+   "An",
+   "/"
+  ],
+  "a": 1,
+  "exp": "the + 形容词原级指一类人，谓语用复数",
+  "id": "q3g031"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Your school is three times the size _____ ours.",
+  "opts": [
+   "of",
+   "to",
+   "than",
+   "as"
+  ],
+  "a": 0,
+  "exp": "倍数 + the size of 倍数表达",
+  "id": "q3g032"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "This house is twice as big _____ that one.",
+  "opts": [
+   "like",
+   "so",
+   "than",
+   "as"
+  ],
+  "a": 3,
+  "exp": "倍数 + as + 原级 + as",
+  "id": "q3g033"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "There were as _____ as 200 people at the lecture.",
+  "opts": [
+   "more",
+   "much",
+   "many",
+   "most"
+  ],
+  "a": 2,
+  "exp": "as many as + 数字 多达",
+  "id": "q3g034"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Some of these fish can weigh as _____ as 80kg.",
+  "opts": [
+   "more",
+   "many",
+   "much",
+   "most"
+  ],
+  "a": 2,
+  "exp": "as much as + 数量/重量",
+  "id": "q3g035"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "We'll call you as soon _____ we arrive at the airport.",
+  "opts": [
+   "than",
+   "as",
+   "so",
+   "like"
+  ],
+  "a": 1,
+  "exp": "as soon as 一…就…",
+  "id": "q3g036"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "We'll go as long _____ the weather is good.",
+  "opts": [
+   "as",
+   "well",
+   "than",
+   "so"
+  ],
+  "a": 0,
+  "exp": "as long as 只要（条件）",
+  "id": "q3g037"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "She doesn't play as _____ as her sister.",
+  "opts": [
+   "better",
+   "well",
+   "best",
+   "good"
+  ],
+  "a": 1,
+  "exp": "修饰动词 play 用副词原级 well",
+  "id": "q3g038"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "A tablet is _____ bigger screen than a phone.",
+  "opts": [
+   "the",
+   "an",
+   "/",
+   "a"
+  ],
+  "a": 3,
+  "exp": "a bigger screen 一个更大的屏幕（a + 比较级 + 名词）",
+  "id": "q3g039"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Tell him as little _____ possible.",
+  "opts": [
+   "so",
+   "like",
+   "than",
+   "as"
+  ],
+  "a": 3,
+  "exp": "as...as possible 尽可能…",
+  "id": "q3g040"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "In the future, even more things will be connected _____ the internet.",
+  "opts": [
+   "for",
+   "at",
+   "to",
+   "with"
+  ],
+  "a": 2,
+  "exp": "be connected to 被连接到",
+  "id": "q3g041"
+ },
+ {
+  "mod": "g",
+  "tag": "U3·虚词填空",
+  "unit": 3,
+  "q": "Smart rubbish bins will automatically tell the network when they are full, and the data will allow the company to plan _____ routes.",
+  "opts": [
+   "better",
+   "best",
+   "well",
+   "good"
+  ],
+  "a": 0,
+  "exp": "better routes 更好的路线（比较级作定语）",
+  "id": "q3g042"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Our guest today is Dr Li, a technology _____.",
+  "opts": [
+   "doctor",
+   "reporter",
+   "teacher",
+   "expert"
+  ],
+  "a": 3,
+  "exp": "a technology expert 科技专家",
+  "id": "q3r001"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Dr Li has studied how the internet will _____ change our lives in the future.",
+  "opts": [
+   "further",
+   "completely",
+   "seldom",
+   "quickly"
+  ],
+  "a": 0,
+  "exp": "further change 进一步改变",
+  "id": "q3r002"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "The internet has brought big _____ to everyday life.",
+  "opts": [
+   "changes",
+   "problems",
+   "money",
+   "devices"
+  ],
+  "a": 0,
+  "exp": "brought big changes to 给…带来重大变化",
+  "id": "q3r003"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "For example, e-learning and mobile _____ have changed the way we study and shop.",
+  "opts": [
+   "market",
+   "banking",
+   "payment",
+   "phone"
+  ],
+  "a": 2,
+  "exp": "mobile payment 移动支付",
+  "id": "q3r004"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "In the future, even more things will be _____ to the internet.",
+  "opts": [
+   "sent",
+   "moved",
+   "added",
+   "connected"
+  ],
+  "a": 3,
+  "exp": "be connected to the internet 连接到网络",
+  "id": "q3r005"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "So life will continue to _____ in the future.",
+  "opts": [
+   "move",
+   "grow",
+   "change",
+   "stay"
+  ],
+  "a": 2,
+  "exp": "continue to change 继续改变",
+  "id": "q3r006"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Take _____ for example. We'll probably wear small devices all the time.",
+  "opts": [
+   "sport",
+   "travel",
+   "health",
+   "study"
+  ],
+  "a": 2,
+  "exp": "Take health for example 以健康为例",
+  "id": "q3r007"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "We'll probably wear small _____ all the time, and they'll check our health.",
+  "opts": [
+   "devices",
+   "phones",
+   "watches",
+   "shoes"
+  ],
+  "a": 0,
+  "exp": "wear small devices 佩戴小型设备",
+  "id": "q3r008"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "They'll check our health and warn us about health _____.",
+  "opts": [
+   "checks",
+   "problems",
+   "tips",
+   "reports"
+  ],
+  "a": 1,
+  "exp": "warn us about health problems",
+  "id": "q3r009"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "With this information, doctors can provide better _____.",
+  "opts": [
+   "drugs",
+   "advice",
+   "treatment",
+   "service"
+  ],
+  "a": 2,
+  "exp": "provide better treatment 提供更好的治疗",
+  "id": "q3r010"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "As more things become connected to the internet, our cities will become _____ cities.",
+  "opts": [
+   "modern",
+   "smart",
+   "big",
+   "green"
+  ],
+  "a": 1,
+  "exp": "smart cities 智慧城市",
+  "id": "q3r011"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Smart cities will be more eco-_____ than cities today.",
+  "opts": [
+   "modern",
+   "clean",
+   "friendly",
+   "safe"
+  ],
+  "a": 2,
+  "exp": "eco-friendly 环保的",
+  "id": "q3r012"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "One of the most important changes will come in _____ use.",
+  "opts": [
+   "energy",
+   "money",
+   "water",
+   "land"
+  ],
+  "a": 0,
+  "exp": "energy use 能源使用",
+  "id": "q3r013"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Different devices will communicate and _____ data with each other.",
+  "opts": [
+   "lose",
+   "find",
+   "keep",
+   "share"
+  ],
+  "a": 3,
+  "exp": "share data with each other 互相分享数据",
+  "id": "q3r014"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "This will help them save _____.",
+  "opts": [
+   "space",
+   "money",
+   "time",
+   "energy"
+  ],
+  "a": 3,
+  "exp": "save energy 节约能源",
+  "id": "q3r015"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "For example, smart rubbish bins will automatically tell the smart city _____ when they are full.",
+  "opts": [
+   "network",
+   "company",
+   "hospital",
+   "market"
+  ],
+  "a": 0,
+  "exp": "the smart city network 智慧城市网络",
+  "id": "q3r016"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "This data will allow the rubbish collection company to plan better collection _____.",
+  "opts": [
+   "routes",
+   "times",
+   "roads",
+   "trucks"
+  ],
+  "a": 0,
+  "exp": "collection routes 收集路线",
+  "id": "q3r017"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "I think the biggest change will be in _____.",
+  "opts": [
+   "travel",
+   "teaching",
+   "shopping",
+   "transport"
+  ],
+  "a": 3,
+  "exp": "in transport 在交通方面",
+  "id": "q3r018"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Our roads will be much _____ in the future.",
+  "opts": [
+   "cleaner",
+   "longer",
+   "safer",
+   "busier"
+  ],
+  "a": 2,
+  "exp": "much safer 更安全（much 修饰比较级）",
+  "id": "q3r019"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Traffic will flow more _____ in the future.",
+  "opts": [
+   "quickly",
+   "smoothly",
+   "slowly",
+   "quietly"
+  ],
+  "a": 1,
+  "exp": "flow more smoothly 流动更顺畅",
+  "id": "q3r020"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "There will be fewer accidents because cars will drive _____.",
+  "opts": [
+   "fast",
+   "alone",
+   "themselves",
+   "anywhere"
+  ],
+  "a": 2,
+  "exp": "drive themselves 自动驾驶",
+  "id": "q3r021"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Cars will share data with the smart city _____.",
+  "opts": [
+   "network",
+   "driver",
+   "company",
+   "school"
+  ],
+  "a": 0,
+  "exp": "share data with the network",
+  "id": "q3r022"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "With this data, traffic lights can change the timing according to the number of _____ on the road.",
+  "opts": [
+   "cars",
+   "people",
+   "lights",
+   "buses"
+  ],
+  "a": 0,
+  "exp": "the number of cars 路上汽车的数量",
+  "id": "q3r023"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Will this really be _____? Yes, it will.",
+  "opts": [
+   "possible",
+   "important",
+   "easy",
+   "popular"
+  ],
+  "a": 0,
+  "exp": "really be possible 真的可行",
+  "id": "q3r024"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "We've already started _____ some of these things!",
+  "opts": [
+   "done",
+   "doing",
+   "do",
+   "make"
+  ],
+  "a": 1,
+  "exp": "start doing sth 开始做某事",
+  "id": "q3r025"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "In a smart home, a lot of devices are _____ to the internet.",
+  "opts": [
+   "open",
+   "connected",
+   "attached",
+   "close"
+  ],
+  "a": 1,
+  "exp": "be connected to the internet",
+  "id": "q3r026"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "You can control these devices even when you are not at _____.",
+  "opts": [
+   "work",
+   "school",
+   "first",
+   "home"
+  ],
+  "a": 3,
+  "exp": "原文：even when you are not at home",
+  "id": "q3r027"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "The network of interconnected smart devices is called the Internet of _____ (IoT).",
+  "opts": [
+   "Computers",
+   "Things",
+   "Machines",
+   "Tools"
+  ],
+  "a": 1,
+  "exp": "the Internet of Things 物联网",
+  "id": "q3r028"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "Nowadays, people use smartphones, smartwatches and smart home _____.",
+  "opts": [
+   "devices",
+   "robots",
+   "toys",
+   "tools"
+  ],
+  "a": 0,
+  "exp": "smart home devices 智能家居设备",
+  "id": "q3r029"
+ },
+ {
+  "mod": "r",
+  "tag": "U3·课文挖空",
+  "unit": 3,
+  "q": "E-learning has changed the way we _____ and shop.",
+  "opts": [
+   "study",
+   "play",
+   "work",
+   "travel"
+  ],
+  "a": 0,
+  "exp": "the way we study and shop",
+  "id": "q3r030"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "central 的中文意思是?",
+  "opts": [
+   "中枢神经",
+   "中心化",
+   "中心",
+   "中心的；中央的"
+  ],
+  "a": 3,
+  "exp": "adj. 在中心的（centre n. 中心 → central）",
+  "id": "q4w001"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "attachment 的中文意思是?",
+  "opts": [
+   "附件；附着物",
+   "固定安装",
+   "态度",
+   "附着"
+  ],
+  "a": 0,
+  "exp": "n. 附件（attach v. 固定 → attachment）",
+  "id": "q4w002"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "national 的中文意思是?",
+  "opts": [
+   "国家的",
+   "国家",
+   "国际的",
+   "民族主义"
+  ],
+  "a": 0,
+  "exp": "adj. 国家的（nation n. 国家 → national → international）",
+  "id": "q4w003"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "international 的中文意思是?",
+  "opts": [
+   "跨国公司的人",
+   "互联网",
+   "国际的",
+   "国家的"
+  ],
+  "a": 2,
+  "exp": "adj. 国际的（inter- 之间 + national）",
+  "id": "q4w004"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "technical 的中文意思是?",
+  "opts": [
+   "科技馆",
+   "技术员",
+   "技术",
+   "技术的"
+  ],
+  "a": 3,
+  "exp": "adj. 技术的（technique n. 技巧 → technical → technology）",
+  "id": "q4w005"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "technology 的中文意思是?",
+  "opts": [
+   "技术员",
+   "技巧",
+   "技术；科技",
+   "技术性的"
+  ],
+  "a": 2,
+  "exp": "n. 技术（technique n. 技巧 → technology）",
+  "id": "q4w006"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "dependent 的中文意思是?",
+  "opts": [
+   "悬挂的",
+   "独立的",
+   "依赖的；依靠的",
+   "依靠的对象"
+  ],
+  "a": 2,
+  "exp": "adj. 依赖的（depend v. → dependent；↔ independent）",
+  "id": "q4w007"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "independent 的中文意思是?",
+  "opts": [
+   "独立的",
+   "依靠",
+   "依赖的",
+   "独立宣言"
+  ],
+  "a": 0,
+  "exp": "adj. 独立的（in- 否定 + dependent）",
+  "id": "q4w008"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "dependence 的中文意思是?",
+  "opts": [
+   "依赖的",
+   "依赖；依靠",
+   "独立的",
+   "依赖者"
+  ],
+  "a": 1,
+  "exp": "n. 依赖（depend v. → dependence）",
+  "id": "q4w009"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "doubtful 的中文意思是?",
+  "opts": [
+   "双倍的",
+   "毫无疑问的",
+   "怀疑的；不确定的",
+   "怀疑的人"
+  ],
+  "a": 2,
+  "exp": "adj. 怀疑的（doubt n./v. 疑惑 → doubtful）",
+  "id": "q4w010"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "undoubtedly 的中文意思是?",
+  "opts": [
+   "不确定",
+   "毫无疑问地",
+   "怀疑地",
+   "无疑的"
+  ],
+  "a": 1,
+  "exp": "adv. 无疑地（without doubt 毫无疑问 = undoubtedly）",
+  "id": "q4w011"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "personal 的中文意思是?",
+  "opts": [
+   "员工",
+   "人",
+   "个人的",
+   "个性"
+  ],
+  "a": 2,
+  "exp": "adj. 个人的（person n. 人 → personal）",
+  "id": "q4w012"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "personally 的中文意思是?",
+  "opts": [
+   "就个人而言；亲自",
+   "人格",
+   "个人的",
+   "个性"
+  ],
+  "a": 0,
+  "exp": "adv. 就个人而言（person → personal → personally）",
+  "id": "q4w013"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "personality 的中文意思是?",
+  "opts": [
+   "人员",
+   "个人的",
+   "个人",
+   "个性；性格"
+  ],
+  "a": 3,
+  "exp": "n. 个性（person → personal → personality）",
+  "id": "q4w014"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "prediction 的中文意思是?",
+  "opts": [
+   "预测的行为",
+   "可预测的",
+   "预言家",
+   "预言；预测"
+  ],
+  "a": 3,
+  "exp": "n. 预言（predict v. → prediction）",
+  "id": "q4w015"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "statement 的中文意思是?",
+  "opts": [
+   "陈述；说明",
+   "州",
+   "站着的状态",
+   "声明者"
+  ],
+  "a": 0,
+  "exp": "n. 说明（state v. 陈述 → statement）",
+  "id": "q4w016"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "beneficial 的中文意思是?",
+  "opts": [
+   "有益的；有好处的",
+   "益处",
+   "福利",
+   "受益者"
+  ],
+  "a": 0,
+  "exp": "adj. 有益的（benefit n./v. 益处 → beneficial）",
+  "id": "q4w017"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "distant 的中文意思是?",
+  "opts": [
+   "距离",
+   "远处",
+   "远方的亲戚",
+   "遥远的"
+  ],
+  "a": 3,
+  "exp": "adj. 遥远的（distance n. 距离 → distant）",
+  "id": "q4w018"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "avoidable 的中文意思是?",
+  "opts": [
+   "躲避的人",
+   "回避",
+   "可避免的",
+   "不可避免的"
+  ],
+  "a": 2,
+  "exp": "adj. 可避免的（avoid v. → avoidable → unavoidable）",
+  "id": "q4w019"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "unavoidable 的中文意思是?",
+  "opts": [
+   "出乎意料",
+   "不可避免的",
+   "可避免的",
+   "无法阻挡的人"
+  ],
+  "a": 1,
+  "exp": "un-(否定)+avoidable → unavoidable",
+  "id": "q4w020"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "noticeable 的中文意思是?",
+  "opts": [
+   "不明显的",
+   "注意",
+   "显而易见的",
+   "通知"
+  ],
+  "a": 2,
+  "exp": "adj. 显而易见的（notice v./n. 注意 → noticeable）",
+  "id": "q4w021"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "unnoticeable 的中文意思是?",
+  "opts": [
+   "不明显的",
+   "显而易见的",
+   "没有注意到的人",
+   "无法察觉的气氛"
+  ],
+  "a": 0,
+  "exp": "un-(否定)+noticeable",
+  "id": "q4w022"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "mixture 的中文意思是?",
+  "opts": [
+   "混合物",
+   "混合",
+   "杂乱的",
+   "搅拌机"
+  ],
+  "a": 0,
+  "exp": "n. 混合物（mix v. 混合 → mixture）",
+  "id": "q4w023"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "pressure 的中文意思是?",
+  "opts": [
+   "压力",
+   "压",
+   "压碎",
+   "增压的"
+  ],
+  "a": 0,
+  "exp": "n. 压力（press v. 压 → pressure）",
+  "id": "q4w024"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "numerous 的中文意思是?",
+  "opts": [
+   "数不清的人流",
+   "众多的",
+   "数字",
+   "numbered"
+  ],
+  "a": 1,
+  "exp": "adj. 众多的（number n. 数字 → numerous）",
+  "id": "q4w025"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "trader 的中文意思是?",
+  "opts": [
+   "交易的",
+   "商人",
+   "贸易",
+   "贸易公司"
+  ],
+  "a": 1,
+  "exp": "n. 商人（trade n./v. 贸易 → trader）",
+  "id": "q4w026"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "printer 的中文意思是?",
+  "opts": [
+   "印刷品",
+   "打印",
+   "打印的",
+   "打印机"
+  ],
+  "a": 3,
+  "exp": "n. 打印机（print v. 打印 → printer）",
+  "id": "q4w027"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "pottery 的中文意思是?",
+  "opts": [
+   "土豆",
+   "陶器",
+   "陶瓷店",
+   "诗"
+  ],
+  "a": 1,
+  "exp": "n. 陶器（wheels 最初用来 make pottery）",
+  "id": "q4w028"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·单词释义",
+  "unit": 4,
+  "q": "windmill 的中文意思是?",
+  "opts": [
+   "风车",
+   "大风",
+   "窗户",
+   "磨坊主"
+  ],
+  "a": 0,
+  "exp": "n. 风车（wind + mill）",
+  "id": "q4w029"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "centre adj._________",
+  "opts": [
+   "central",
+   "centre",
+   "century",
+   "centralize"
+  ],
+  "a": 0,
+  "exp": "centre n. 中心 → central adj. 在中心的",
+  "id": "q4w030"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "attach n._________",
+  "opts": [
+   "attached",
+   "attachment",
+   "attaching",
+   "attack"
+  ],
+  "a": 1,
+  "exp": "attach v. 固定 → attachment n. 附件",
+  "id": "q4w031"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "nation adj._________",
+  "opts": [
+   "national",
+   "native",
+   "nationwide",
+   "nationally"
+  ],
+  "a": 0,
+  "exp": "nation n. 国家 → national adj. 国家的",
+  "id": "q4w032"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "national adj. 国际的_________",
+  "opts": [
+   "internally",
+   "nationwide",
+   "national",
+   "international"
+  ],
+  "a": 3,
+  "exp": "inter-(之间)+national → international adj.",
+  "id": "q4w033"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "technique adj._________",
+  "opts": [
+   "technological",
+   "technician",
+   "technical",
+   "technique"
+  ],
+  "a": 2,
+  "exp": "technique n. 技巧 → technical adj. 技术的",
+  "id": "q4w034"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "technique n. 技术_________",
+  "opts": [
+   "technician",
+   "technical",
+   "technology",
+   "technological"
+  ],
+  "a": 2,
+  "exp": "technique n. 技巧 → technology n. 技术",
+  "id": "q4w035"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "depend adj._________",
+  "opts": [
+   "independent",
+   "dependent",
+   "dependence",
+   "pending"
+  ],
+  "a": 1,
+  "exp": "depend v. 依靠 → dependent adj. 依赖的",
+  "id": "q4w036"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "dependent adj. 反义词_________",
+  "opts": [
+   "independent",
+   "independently",
+   "dependent",
+   "dependence"
+  ],
+  "a": 0,
+  "exp": "in-(否定)+dependent → independent adj. 独立的",
+  "id": "q4w037"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "depend n._________",
+  "opts": [
+   "independent",
+   "dependence",
+   "dependently",
+   "dependent"
+  ],
+  "a": 1,
+  "exp": "depend v. → dependence n. 依赖",
+  "id": "q4w038"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "doubt adj._________",
+  "opts": [
+   "doubtless",
+   "doubt",
+   "double",
+   "doubtful"
+  ],
+  "a": 3,
+  "exp": "doubt n./v. 疑惑 → doubtful adj. 怀疑的",
+  "id": "q4w039"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "doubt adv. 无疑地_________",
+  "opts": [
+   "doubtful",
+   "doubtless",
+   "undoubted",
+   "undoubtedly"
+  ],
+  "a": 3,
+  "exp": "un+doubt → undoubted adj. → undoubtedly adv.",
+  "id": "q4w040"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "person adj._________",
+  "opts": [
+   "personnel",
+   "personality",
+   "personal",
+   "personally"
+  ],
+  "a": 2,
+  "exp": "person n. 人 → personal adj. 个人的",
+  "id": "q4w041"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "person adv. 就个人而言_________",
+  "opts": [
+   "personally",
+   "personal",
+   "personnel",
+   "personality"
+  ],
+  "a": 0,
+  "exp": "person → personal → personally adv.",
+  "id": "q4w042"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "person n. 个性_________",
+  "opts": [
+   "personally",
+   "personnel",
+   "personality",
+   "personal"
+  ],
+  "a": 2,
+  "exp": "person → personal → personality n. 个性",
+  "id": "q4w043"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "predict n._________",
+  "opts": [
+   "predictable",
+   "prediction",
+   "predicting",
+   "predicate"
+  ],
+  "a": 1,
+  "exp": "predict v. 预言 → prediction n. 预言",
+  "id": "q4w044"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "state n. 说明_________",
+  "opts": [
+   "stating",
+   "statement",
+   "statesman",
+   "state"
+  ],
+  "a": 1,
+  "exp": "state v. 陈述 → statement n. 说明",
+  "id": "q4w045"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "benefit adj._________",
+  "opts": [
+   "beneficiary",
+   "benefit",
+   "beneficial",
+   "benefiting"
+  ],
+  "a": 2,
+  "exp": "benefit n./v. 益处 → beneficial adj. 有益的",
+  "id": "q4w046"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "distance adj._________",
+  "opts": [
+   "distanced",
+   "instance",
+   "distant",
+   "distance"
+  ],
+  "a": 2,
+  "exp": "distance n. 距离 → distant adj. 遥远的",
+  "id": "q4w047"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "avoid adj. 可避免的_________",
+  "opts": [
+   "avoiding",
+   "avoidable",
+   "avoided",
+   "unavoidable"
+  ],
+  "a": 1,
+  "exp": "avoid v. 避免 → avoidable adj. 可避免的",
+  "id": "q4w048"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "avoid adj. 不可避免的_________",
+  "opts": [
+   "avoided",
+   "unavoidable",
+   "avoidance",
+   "avoidable"
+  ],
+  "a": 1,
+  "exp": "un-(否定)+avoidable → unavoidable",
+  "id": "q4w049"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "notice adj. 显而易见的_________",
+  "opts": [
+   "notify",
+   "notice",
+   "noticed",
+   "noticeable"
+  ],
+  "a": 3,
+  "exp": "notice v./n. 注意 → noticeable adj. 显而易见的",
+  "id": "q4w050"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "notice adj. 不明显的_________",
+  "opts": [
+   "notifying",
+   "noticed",
+   "noticeable",
+   "unnoticeable"
+  ],
+  "a": 3,
+  "exp": "un-(否定)+noticeable → unnoticeable",
+  "id": "q4w051"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "mix n. 混合物_________",
+  "opts": [
+   "mixing",
+   "mixed",
+   "mixer",
+   "mixture"
+  ],
+  "a": 3,
+  "exp": "mix v. 混合 → mixture n. 混合物",
+  "id": "q4w052"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "press n. 压力_________",
+  "opts": [
+   "pressure",
+   "pressed",
+   "impress",
+   "pressing"
+  ],
+  "a": 0,
+  "exp": "press v. 压 → pressure n. 压力",
+  "id": "q4w053"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "foot 复数形式_________",
+  "opts": [
+   "footes",
+   "feet",
+   "foots",
+   "feets"
+  ],
+  "a": 1,
+  "exp": "foot n. 脚 → 复数 feet（不规则）",
+  "id": "q4w054"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "number adj. 众多的_________",
+  "opts": [
+   "numbered",
+   "numerous",
+   "number",
+   "numbering"
+  ],
+  "a": 1,
+  "exp": "number n. 数字 → numerous adj. 众多的",
+  "id": "q4w055"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "trade n. 商人_________",
+  "opts": [
+   "tradesman",
+   "trader",
+   "trademark",
+   "trading"
+  ],
+  "a": 1,
+  "exp": "trade n./v. 贸易 → trader n. 商人",
+  "id": "q4w056"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "print n. 打印机_________",
+  "opts": [
+   "printer",
+   "printing",
+   "printable",
+   "print"
+  ],
+  "a": 0,
+  "exp": "print v. 打印 → printer n. 打印机",
+  "id": "q4w057"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "heat adj. 热的_________",
+  "opts": [
+   "heated",
+   "hot",
+   "heating",
+   "hotly"
+  ],
+  "a": 1,
+  "exp": "heat n./v. 热 → hot adj. 热的",
+  "id": "q4w058"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "heat adj. 热烈的_________",
+  "opts": [
+   "hotly",
+   "hot",
+   "heating",
+   "heated"
+  ],
+  "a": 3,
+  "exp": "heat → heated adj. 热烈的（a heated discussion）",
+  "id": "q4w059"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·词性转换",
+  "unit": 4,
+  "q": "steam adj._________",
+  "opts": [
+   "steaming",
+   "steamer",
+   "steam",
+   "steamy"
+  ],
+  "a": 3,
+  "exp": "steam n. 蒸汽 → steamy adj. 蒸汽的",
+  "id": "q4w060"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「on foot」的中文意思是?",
+  "opts": [
+   "用脚站立",
+   "单脚站立",
+   "徒步后回到家",
+   "步行"
+  ],
+  "a": 3,
+  "exp": "over 100,000 years ago people did it on foot",
+  "id": "q4w061"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「take place」的中文意思是?",
+  "opts": [
+   "取代",
+   "发生；进行",
+   "带某人去某地",
+   "举行婚礼的人"
+  ],
+  "a": 1,
+  "exp": "a number of important changes took place",
+  "id": "q4w062"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「for instance」的中文意思是?",
+  "opts": [
+   "即时的",
+   "例如；比如",
+   "为了例子",
+   "站在例子上"
+  ],
+  "a": 1,
+  "exp": "for instance = for example",
+  "id": "q4w063"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「large amounts of」的中文意思是?",
+  "opts": [
+   "体量巨大",
+   "大量（修饰不可数名词）",
+   "一大笔钱",
+   "大量（修饰可数名词复数）"
+  ],
+  "a": 1,
+  "exp": "transporting large amounts of goods 运送大量货物",
+  "id": "q4w064"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「depend on」的中文意思是?",
+  "opts": [
+   "向下依靠",
+   "取决于人的意志",
+   "依靠；依赖",
+   "悬而未决"
+  ],
+  "a": 2,
+  "exp": "depend on = rely on",
+  "id": "q4w065"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「without doubt」的中文意思是?",
+  "opts": [
+   "毫无疑问",
+   "没有怀疑的人",
+   "毫无疑问是对的答案",
+   "不确定是否"
+  ],
+  "a": 0,
+  "exp": "without doubt = certainly / for sure",
+  "id": "q4w066"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「of all time」的中文意思是?",
+  "opts": [
+   "永远",
+   "所有时间都",
+   "有史以来",
+   "每次"
+  ],
+  "a": 2,
+  "exp": "one of the most important inventions of all time",
+  "id": "q4w067"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「make fun of」的中文意思是?",
+  "opts": [
+   "制造乐趣",
+   "取乐自己",
+   "取笑；拿…开玩笑",
+   "开玩笑的人"
+  ],
+  "a": 2,
+  "exp": "make fun of = laugh at",
+  "id": "q4w068"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「avoid traffic jams」的中文意思是?",
+  "opts": [
+   "避免交通阻塞",
+   "拥挤的交通",
+   "堵塞路口",
+   "阻挡交通"
+  ],
+  "a": 0,
+  "exp": "avoid v. 避免",
+  "id": "q4w069"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「in search of」的中文意思是?",
+  "opts": [
+   "寻找",
+   "搜身",
+   "搜索结果",
+   "搜寻队员"
+  ],
+  "a": 0,
+  "exp": "in search of new places to live 寻找新居住地",
+  "id": "q4w070"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「a number of」的中文意思是?",
+  "opts": [
+   "一些数字",
+   "…的数量",
+   "几个；若干",
+   "许多（谓语用单数）"
+  ],
+  "a": 2,
+  "exp": "a number of + 复数名词，谓语用复数；the number of 谓语用单数",
+  "id": "q4w071"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「fall asleep」的中文意思是?",
+  "opts": [
+   "困倦的",
+   "入睡",
+   "摔倒了",
+   "睡过头"
+  ],
+  "a": 1,
+  "exp": "fall asleep 入睡；wake up 醒来",
+  "id": "q4w072"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「make sure」的中文意思是?",
+  "opts": [
+   "做决定",
+   "肯定地回答",
+   "确保",
+   "确定的事"
+  ],
+  "a": 2,
+  "exp": "make sure = ensure",
+  "id": "q4w073"
+ },
+ {
+  "mod": "w",
+  "tag": "U4·重点短语",
+  "unit": 4,
+  "q": "「steam locomotive」的中文意思是?",
+  "opts": [
+   "蒸汽时代",
+   "蒸汽船",
+   "蒸汽机车",
+   "蒸汽机"
+  ],
+  "a": 2,
+  "exp": "locomotive 机车/火车头",
+  "id": "q4w074"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "When the first humans decided _____ (leave) their homes over 100,000 years ago...",
+  "opts": [
+   "left",
+   "leave",
+   "leaving",
+   "to leave"
+  ],
+  "a": 3,
+  "exp": "decide to do sth 决定做某事",
+  "id": "q4g001"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "They left their homes in search of better _____ (source) of food.",
+  "opts": [
+   "sources",
+   "sourcing",
+   "source's",
+   "source"
+  ],
+  "a": 0,
+  "exp": "better sources of food 更好的食物来源（复数）",
+  "id": "q4g002"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "Humans continued _____ (walk) across the globe for the next 94,000 years.",
+  "opts": [
+   "walking",
+   "to walk",
+   "walked",
+   "walks"
+  ],
+  "a": 0,
+  "exp": "continue doing sth 继续做某事（continue to do 亦可）",
+  "id": "q4g003"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "About 6,000 years ago, a number of important _____ (change) took place.",
+  "opts": [
+   "changing",
+   "changed",
+   "changes",
+   "change"
+  ],
+  "a": 2,
+  "exp": "a number of + 复数名词",
+  "id": "q4g004"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "In Kazakhstan, people started _____ (ride) horses.",
+  "opts": [
+   "rode",
+   "ridden",
+   "riding",
+   "to ride"
+  ],
+  "a": 3,
+  "exp": "start to do sth 开始做某事",
+  "id": "q4g005"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "This meant that people could travel _____ (far) and faster.",
+  "opts": [
+   "farthest",
+   "farther",
+   "further",
+   "more far"
+  ],
+  "a": 2,
+  "exp": "further and faster 并列比较级",
+  "id": "q4g006"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "_____ (transport) large amounts of goods was still a difficult job.",
+  "opts": [
+   "Transports",
+   "Transport",
+   "Transporting",
+   "Transported"
+  ],
+  "a": 2,
+  "exp": "动名词短语作主语：Transporting... was...",
+  "id": "q4g007"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "A few hundred years later, the _____ (invent) of the wheel changed everything.",
+  "opts": [
+   "invention",
+   "inventive",
+   "invent",
+   "inventor"
+  ],
+  "a": 0,
+  "exp": "the invention of the wheel 轮子的发明",
+  "id": "q4g008"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "Who first _____ (invention) the wheel? We will never know for sure.",
+  "opts": [
+   "invention",
+   "invented",
+   "inventor",
+   "invents"
+  ],
+  "a": 1,
+  "exp": "谓语动词：invent → invented",
+  "id": "q4g009"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "The inventors probably first used wheels _____ (make) pottery.",
+  "opts": [
+   "makes",
+   "making",
+   "to make",
+   "made"
+  ],
+  "a": 2,
+  "exp": "use sth to do sth 用…来做…",
+  "id": "q4g010"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "Later, they realized that they _____ (can) also use them to transport people.",
+  "opts": [
+   "must",
+   "could",
+   "can",
+   "may"
+  ],
+  "a": 1,
+  "exp": "宾语从句时态后移：can → could",
+  "id": "q4g011"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "They soon _____ (attachment) wheels to horse-pulled vehicles.",
+  "opts": [
+   "attack",
+   "attachment",
+   "attached",
+   "attaching"
+  ],
+  "a": 2,
+  "exp": "attach v. 固定 → attached（attach...to...）",
+  "id": "q4g012"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "Farmers were suddenly _____ (ability) to transport their goods to markets far away.",
+  "opts": [
+   "able",
+   "ably",
+   "ability",
+   "unable"
+  ],
+  "a": 0,
+  "exp": "be able to do sth 能够做某事",
+  "id": "q4g013"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "This invention increased _____ (nation) and international trade.",
+  "opts": [
+   "nationwide",
+   "internationally",
+   "nation",
+   "national"
+  ],
+  "a": 3,
+  "exp": "national and international trade 国内国际贸易",
+  "id": "q4g014"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "The wheel changed the way villages, towns and even _____ (country) did business.",
+  "opts": [
+   "countryside",
+   "country's",
+   "country",
+   "countries"
+  ],
+  "a": 3,
+  "exp": "villages, towns and even countries 并列复数",
+  "id": "q4g015"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "These old paths quickly became _____ (extreme) difficult to use in wet weather.",
+  "opts": [
+   "extremely",
+   "extreme",
+   "extremes",
+   "extremity"
+  ],
+  "a": 0,
+  "exp": "修饰形容词 difficult 用副词：extremely",
+  "id": "q4g016"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "As a result, the first roads _____ (make) of stone appeared.",
+  "opts": [
+   "made",
+   "making",
+   "make",
+   "makes"
+  ],
+  "a": 0,
+  "exp": "过去分词作后置定语：roads made of stone 石头铺成的路",
+  "id": "q4g017"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "The Romans then invented new road-_____ (build) techniques.",
+  "opts": [
+   "build",
+   "builder",
+   "built",
+   "building"
+  ],
+  "a": 3,
+  "exp": "复合形容词：road-building techniques 筑路技术",
+  "id": "q4g018"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "The wheel also allowed us _____ (build) all types of amazing machines.",
+  "opts": [
+   "builds",
+   "built",
+   "to build",
+   "building"
+  ],
+  "a": 2,
+  "exp": "allow sb to do sth 允许某人做某事",
+  "id": "q4g019"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "Windmills, clocks and other machines all use _____ (wheel).",
+  "opts": [
+   "wheel's",
+   "wheels",
+   "wheel",
+   "wheeled"
+  ],
+  "a": 1,
+  "exp": "all use wheels 复数泛指",
+  "id": "q4g020"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·单词变形",
+  "unit": 4,
+  "q": "The Industrial Revolution _____ (dependence) on the wheel.",
+  "opts": [
+   "dependence",
+   "dependent",
+   "depended",
+   "depending"
+  ],
+  "a": 2,
+  "exp": "谓语动词过去式：depend → depended on",
+  "id": "q4g021"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "When the first humans left their homes, they did it _____ foot.",
+  "opts": [
+   "on",
+   "by",
+   "with",
+   "in"
+  ],
+  "a": 0,
+  "exp": "on foot 步行（固定搭配）",
+  "id": "q4g022"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "Humans walked across the globe _____ the next 94,000 years.",
+  "opts": [
+   "for",
+   "in",
+   "since",
+   "at"
+  ],
+  "a": 0,
+  "exp": "for + 时间段",
+  "id": "q4g023"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "About 6,000 years ago, a number of important changes took _____.",
+  "opts": [
+   "place",
+   "part",
+   "up",
+   "action"
+  ],
+  "a": 0,
+  "exp": "take place 发生（固定短语）",
+  "id": "q4g024"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "For instance, in Kazakhstan, people started to ride _____ (冠词不填).",
+  "opts": [
+   "a",
+   "/",
+   "the",
+   "an"
+  ],
+  "a": 1,
+  "exp": "ride horses 骑马（复数泛指不加冠词）",
+  "id": "q4g025"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "_____ all changed with the invention of the wheel.",
+  "opts": [
+   "What",
+   "That",
+   "This one",
+   "It"
+  ],
+  "a": 1,
+  "exp": "That all changed 那一切都变了",
+  "id": "q4g026"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The roads were old walking _____.",
+  "opts": [
+   "streets",
+   "ways",
+   "lanes",
+   "paths"
+  ],
+  "a": 3,
+  "exp": "old walking paths 古老的步行小径（原文用词）",
+  "id": "q4g027"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "We will never know _____ sure who invented the wheel.",
+  "opts": [
+   "in",
+   "for",
+   "with",
+   "at"
+  ],
+  "a": 1,
+  "exp": "for sure 确定地（never know for sure）",
+  "id": "q4g028"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The invention increased national and _____ trade.",
+  "opts": [
+   "international",
+   "nation",
+   "external",
+   "nationwide"
+  ],
+  "a": 0,
+  "exp": "national and international trade 固定并列",
+  "id": "q4g029"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "These old paths quickly became extremely difficult _____ use in wet weather.",
+  "opts": [
+   "to",
+   "for",
+   "using",
+   "with"
+  ],
+  "a": 0,
+  "exp": "be + adj. + to use 不定式搭配",
+  "id": "q4g030"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The first roads _____ stone appeared after the arrival of the wheel.",
+  "opts": [
+   "made from",
+   "made of",
+   "made in",
+   "made by"
+  ],
+  "a": 1,
+  "exp": "made of stone 石头制成（看得见原材料用 of）",
+  "id": "q4g031"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The Romans then invented new road-building _____.",
+  "opts": [
+   "techniques",
+   "means",
+   "skills",
+   "methods"
+  ],
+  "a": 0,
+  "exp": "原文：road-building techniques 筑路技术",
+  "id": "q4g032"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The new roads were very good, and we still use _____ of them today.",
+  "opts": [
+   "few",
+   "none",
+   "any",
+   "some"
+  ],
+  "a": 3,
+  "exp": "we still use some of them 今天仍在使用其中一些",
+  "id": "q4g033"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The wheel not only changed the way humans move, _____ it also allowed us to build machines.",
+  "opts": [
+   "also",
+   "and",
+   "but",
+   "or"
+  ],
+  "a": 2,
+  "exp": "not only...but also... 不但…而且…",
+  "id": "q4g034"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The Industrial Revolution depended _____ the wheel.",
+  "opts": [
+   "at",
+   "of",
+   "on",
+   "in"
+  ],
+  "a": 2,
+  "exp": "depend on 依靠",
+  "id": "q4g035"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "Even in our digitalized world, we still use wheels _____ devices such as 3D printers.",
+  "opts": [
+   "at",
+   "in",
+   "on",
+   "by"
+  ],
+  "a": 1,
+  "exp": "in devices 在设备中",
+  "id": "q4g036"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "_____ doubt, the wheel is one of the most important inventions of all time.",
+  "opts": [
+   "Without",
+   "Not",
+   "No",
+   "With"
+  ],
+  "a": 0,
+  "exp": "without doubt 毫无疑问（固定短语）",
+  "id": "q4g037"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "The wheel is one of the _____ important inventions of all time.",
+  "opts": [
+   "much",
+   "most",
+   "very",
+   "more"
+  ],
+  "a": 1,
+  "exp": "one of the + 最高级 + 复数名词",
+  "id": "q4g038"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "Farmers were suddenly able to transport their goods to markets far _____.",
+  "opts": [
+   "from",
+   "off",
+   "out",
+   "away"
+  ],
+  "a": 3,
+  "exp": "markets far away 遥远的市场",
+  "id": "q4g039"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "Who first invented the wheel? We will never know _____ certain.",
+  "opts": [
+   "for",
+   "on",
+   "in",
+   "with"
+  ],
+  "a": 3,
+  "exp": "with certainty = for sure 确定地（同义转换）",
+  "id": "q4g040"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "Cars will share data _____ the smart city network.",
+  "opts": [
+   "at",
+   "for",
+   "with",
+   "to"
+  ],
+  "a": 2,
+  "exp": "share...with... 与…分享",
+  "id": "q4g041"
+ },
+ {
+  "mod": "g",
+  "tag": "U4·虚词填空",
+  "unit": 4,
+  "q": "In search _____ new places to live, humans left their homes.",
+  "opts": [
+   "of",
+   "for",
+   "at",
+   "to"
+  ],
+  "a": 0,
+  "exp": "in search of 寻找（固定短语）",
+  "id": "q4g042"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "When the first humans decided to leave their homes over 100,000 years ago, they did it on _____.",
+  "opts": [
+   "wheel",
+   "boat",
+   "horse",
+   "foot"
+  ],
+  "a": 3,
+  "exp": "原文：they did it on foot 步行",
+  "id": "q4r001"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "They left their homes in search of new places to live and better _____ of food.",
+  "opts": [
+   "sources",
+   "tastes",
+   "stores",
+   "kinds"
+  ],
+  "a": 0,
+  "exp": "better sources of food 更好的食物来源",
+  "id": "q4r002"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Humans continued walking across the _____ for the next 94,000 years.",
+  "opts": [
+   "globe",
+   "continent",
+   "country",
+   "city"
+  ],
+  "a": 0,
+  "exp": "across the globe 遍及全球",
+  "id": "q4r003"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "About 6,000 years ago, a number of important changes took _____.",
+  "opts": [
+   "action",
+   "off",
+   "place",
+   "away"
+  ],
+  "a": 2,
+  "exp": "take place 发生",
+  "id": "q4r004"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "For instance, in the Central Asian country of _____, people started to ride horses.",
+  "opts": [
+   "India",
+   "Egypt",
+   "China",
+   "Kazakhstan"
+  ],
+  "a": 3,
+  "exp": "原文：Kazakhstan 哈萨克斯坦",
+  "id": "q4r005"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Although this meant that people could travel further and _____, transporting goods was still difficult.",
+  "opts": [
+   "safer",
+   "easier",
+   "faster",
+   "cheaper"
+  ],
+  "a": 2,
+  "exp": "travel further and faster 更远更快",
+  "id": "q4r006"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Transporting large amounts of _____ was still a difficult job.",
+  "opts": [
+   "rice",
+   "water",
+   "goods",
+   "stones"
+  ],
+  "a": 2,
+  "exp": "large amounts of goods 大量货物",
+  "id": "q4r007"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "That all changed, however, a few hundred years later with the _____ of the wheel.",
+  "opts": [
+   "invention",
+   "inventor",
+   "discovery",
+   "creation"
+  ],
+  "a": 0,
+  "exp": "the invention of the wheel 轮子的发明",
+  "id": "q4r008"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Who first invented the wheel? We will never know for _____.",
+  "opts": [
+   "certain",
+   "sure",
+   "ever",
+   "always"
+  ],
+  "a": 1,
+  "exp": "know for sure 确切知道",
+  "id": "q4r009"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The inventors probably first used wheels to make _____.",
+  "opts": [
+   "toys",
+   "bricks",
+   "pottery",
+   "bread"
+  ],
+  "a": 2,
+  "exp": "make pottery 制陶",
+  "id": "q4r010"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Later, they realized that they could also use them to transport _____ and things.",
+  "opts": [
+   "money",
+   "people",
+   "food",
+   "animals"
+  ],
+  "a": 1,
+  "exp": "transport people and things 运送人和物",
+  "id": "q4r011"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "They soon _____ wheels to horse-pulled vehicles.",
+  "opts": [
+   "sold",
+   "tied",
+   "attached",
+   "moved"
+  ],
+  "a": 2,
+  "exp": "attach wheels to 把轮子装到…",
+  "id": "q4r012"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Farmers were suddenly _____ to transport their goods to markets far away.",
+  "opts": [
+   "able",
+   "glad",
+   "ready",
+   "free"
+  ],
+  "a": 0,
+  "exp": "be able to do sth 能够",
+  "id": "q4r013"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "This invention increased national and international _____.",
+  "opts": [
+   "study",
+   "friendship",
+   "travel",
+   "trade"
+  ],
+  "a": 3,
+  "exp": "international trade 国际贸易",
+  "id": "q4r014"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The wheel changed the way villages, towns and even _____ did business with each other.",
+  "opts": [
+   "schools",
+   "companies",
+   "families",
+   "countries"
+  ],
+  "a": 3,
+  "exp": "villages, towns and even countries",
+  "id": "q4r015"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The roads were old walking _____.",
+  "opts": [
+   "paths",
+   "tracks",
+   "roads",
+   "steps"
+  ],
+  "a": 0,
+  "exp": "old walking paths 古老的步行小径",
+  "id": "q4r016"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "These old paths quickly became extremely difficult to use in _____ weather.",
+  "opts": [
+   "wet",
+   "dry",
+   "hot",
+   "cold"
+  ],
+  "a": 0,
+  "exp": "in wet weather 在潮湿天气",
+  "id": "q4r017"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "As a result, the first roads made of stone appeared after the _____ of the wheel.",
+  "opts": [
+   "leaving",
+   "loss",
+   "birth",
+   "arrival"
+  ],
+  "a": 3,
+  "exp": "the arrival of the wheel 轮子的到来",
+  "id": "q4r018"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The Romans then invented new road-_____ techniques.",
+  "opts": [
+   "digging",
+   "walking",
+   "building",
+   "making"
+  ],
+  "a": 2,
+  "exp": "road-building techniques 筑路技术",
+  "id": "q4r019"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The new roads were very good, and we still use _____ of them today.",
+  "opts": [
+   "none",
+   "some",
+   "all",
+   "few"
+  ],
+  "a": 1,
+  "exp": "we still use some of them",
+  "id": "q4r020"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The wheel not only changed the way humans move, but it also _____ us to build machines.",
+  "opts": [
+   "made",
+   "helped",
+   "allowed",
+   "taught"
+  ],
+  "a": 2,
+  "exp": "allowed us to build 允许我们建造",
+  "id": "q4r021"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "_____ , clocks and other machines all use wheels.",
+  "opts": [
+   "Windmills",
+   "Printers",
+   "Engines",
+   "Trains"
+  ],
+  "a": 0,
+  "exp": "原文：Windmills, clocks and other machines",
+  "id": "q4r022"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The Industrial _____ depended on the wheel.",
+  "opts": [
+   "Revolution",
+   "Movement",
+   "Period",
+   "Age"
+  ],
+  "a": 0,
+  "exp": "the Industrial Revolution 工业革命",
+  "id": "q4r023"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Even in our digitalized world, we still use wheels in _____ such as 3D printers.",
+  "opts": [
+   "devices",
+   "buildings",
+   "cars",
+   "schools"
+  ],
+  "a": 0,
+  "exp": "in devices such as 在…等设备中",
+  "id": "q4r024"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Without doubt, the wheel is one of the most important inventions of all _____.",
+  "opts": [
+   "years",
+   "time",
+   "ages",
+   "times"
+  ],
+  "a": 1,
+  "exp": "of all time 有史以来",
+  "id": "q4r025"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The wheel is one of the most important inventions of all time. Without _____, it is great.",
+  "opts": [
+   "pause",
+   "doubt",
+   "question",
+   "worry"
+  ],
+  "a": 1,
+  "exp": "Without doubt 毫无疑问",
+  "id": "q4r026"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The first humans left their homes over _____ years ago.",
+  "opts": [
+   "94,000",
+   "6,000",
+   "2,000",
+   "100,000"
+  ],
+  "a": 3,
+  "exp": "原文：over 100,000 years ago",
+  "id": "q4r027"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Humans continued walking for the next 94,000 years, until about _____ years ago.",
+  "opts": [
+   "3,500",
+   "6,000",
+   "100,000",
+   "94,000"
+  ],
+  "a": 1,
+  "exp": "until about 6,000 years ago",
+  "id": "q4r028"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "The inventors first used wheels to make pottery. Later they used them to _____.",
+  "opts": [
+   "transport",
+   "sell",
+   "count",
+   "travel"
+  ],
+  "a": 0,
+  "exp": "use them to transport people and things",
+  "id": "q4r029"
+ },
+ {
+  "mod": "r",
+  "tag": "U4·课文挖空",
+  "unit": 4,
+  "q": "Farmers transported their goods to markets far _____.",
+  "opts": [
+   "away",
+   "off",
+   "out",
+   "behind"
+  ],
+  "a": 0,
+  "exp": "markets far away 遥远的市场",
+  "id": "q4r030"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "A group of British students from Woodpark School in London are visiting Yangguang Junior High _____.",
+  "opts": [
+   "Park",
+   "Hall",
+   "College",
+   "School"
+  ],
+  "a": 3,
+  "exp": "原文：Yangguang Junior High School",
+  "id": "q5r001"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I was very _____ at first,\" says Sarah.",
+  "opts": [
+   "nervous",
+   "bored",
+   "tired",
+   "happy"
+  ],
+  "a": 0,
+  "exp": "very nervous at first 起初很紧张",
+  "id": "q5r002"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "However, my host family are really _____.",
+  "opts": [
+   "friendly",
+   "strict",
+   "busy",
+   "quiet"
+  ],
+  "a": 0,
+  "exp": "host family are really friendly",
+  "id": "q5r003"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "I'm really _____ that they let me stay in their home.",
+  "opts": [
+   "glad",
+   "afraid",
+   "grateful",
+   "sorry"
+  ],
+  "a": 2,
+  "exp": "be grateful that 很感激",
+  "id": "q5r004"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "I love Chinese food and _____ every meal I have with my host family.",
+  "opts": [
+   "share",
+   "waste",
+   "cook",
+   "enjoy"
+  ],
+  "a": 3,
+  "exp": "enjoy every meal 享受每一餐",
+  "id": "q5r005"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "I've learnt to use _____, and I can speak a little Chinese!",
+  "opts": [
+   "knives",
+   "forks",
+   "chopsticks",
+   "spoons"
+  ],
+  "a": 2,
+  "exp": "use chopsticks 用筷子",
+  "id": "q5r006"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The students spend the weekdays _____ with Chinese students.",
+  "opts": [
+   "teaching",
+   "playing",
+   "studying",
+   "living"
+  ],
+  "a": 2,
+  "exp": "spend the weekdays studying 平日学习",
+  "id": "q5r007"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "At the weekend, they go on tours with their host families around _____.",
+  "opts": [
+   "Beijing",
+   "Hong Kong",
+   "London",
+   "Shanghai"
+  ],
+  "a": 0,
+  "exp": "around Beijing 在北京周边",
+  "id": "q5r008"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "They visit places of interest, such as the Great Wall, the Summer _____ and the National Museum.",
+  "opts": [
+   "Park",
+   "Palace",
+   "Garden",
+   "Hall"
+  ],
+  "a": 1,
+  "exp": "the Summer Palace 颐和园",
+  "id": "q5r009"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I've watched videos about the Great Wall before, but seeing it in person is definitely an _____ experience!\"",
+  "opts": [
+   "unfair",
+   "unusual",
+   "unforgettable",
+   "unhappy"
+  ],
+  "a": 2,
+  "exp": "an unforgettable experience 难忘的经历",
+  "id": "q5r010"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"The wall snakes its way through the mountains of north China for _____ of kilometres.\"",
+  "opts": [
+   "tens",
+   "thousands",
+   "hundreds",
+   "millions"
+  ],
+  "a": 1,
+  "exp": "thousands of kilometres 数千公里",
+  "id": "q5r011"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The Great Wall is no doubt one of the most amazing _____ in human history!",
+  "opts": [
+   "buildings",
+   "inventions",
+   "achievements",
+   "discoveries"
+  ],
+  "a": 2,
+  "exp": "amazing achievements 惊人的成就",
+  "id": "q5r012"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The students also spend time learning about Chinese _____.",
+  "opts": [
+   "culture",
+   "music",
+   "language",
+   "history"
+  ],
+  "a": 0,
+  "exp": "learning about Chinese culture",
+  "id": "q5r013"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "They get to _____ different things for themselves.",
+  "opts": [
+   "teach",
+   "make",
+   "buy",
+   "try"
+  ],
+  "a": 3,
+  "exp": "try different things 亲自尝试",
+  "id": "q5r014"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"It's been a fantastic _____ so far,\" says Eric.",
+  "opts": [
+   "holiday",
+   "lesson",
+   "trip",
+   "experience"
+  ],
+  "a": 3,
+  "exp": "a fantastic experience 极好的体验",
+  "id": "q5r015"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I've learnt a bit of _____, and I really enjoy it.\"",
+  "opts": [
+   "tai chi",
+   "kung fu",
+   "swimming",
+   "calligraphy"
+  ],
+  "a": 0,
+  "exp": "learnt a bit of tai chi 学了点太极",
+  "id": "q5r016"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The teachers have introduced us to Chinese _____ as well.",
+  "opts": [
+   "painting",
+   "writing",
+   "music",
+   "cooking"
+  ],
+  "a": 0,
+  "exp": "Chinese painting 中国画",
+  "id": "q5r017"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The way of painting is very interesting. It's quite _____ from what I've learnt in my art classes back home.",
+  "opts": [
+   "similar",
+   "far",
+   "same",
+   "different"
+  ],
+  "a": 3,
+  "exp": "quite different from 与…很不同",
+  "id": "q5r018"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "We _____ the brush in black ink, and paint on a special kind of paper.",
+  "opts": [
+   "cut",
+   "draw",
+   "dip",
+   "put"
+  ],
+  "a": 2,
+  "exp": "dip the brush in black ink 蘸墨",
+  "id": "q5r019"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "They paint on a special kind of paper, called _____ paper.",
+  "opts": [
+   "Bamboo",
+   "Xuan",
+   "Silk",
+   "Rice"
+  ],
+  "a": 1,
+  "exp": "Xuan paper 宣纸",
+  "id": "q5r020"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I haven't had much success yet, but I'll keep _____.\"",
+  "opts": [
+   "painting",
+   "going",
+   "trying",
+   "practising"
+  ],
+  "a": 2,
+  "exp": "keep trying 不断尝试",
+  "id": "q5r021"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I've made many new _____,\" says Sarah.",
+  "opts": [
+   "friends",
+   "plans",
+   "trips",
+   "calls"
+  ],
+  "a": 0,
+  "exp": "made many new friends 交了很多新朋友",
+  "id": "q5r022"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I plan to keep in _____ with them when I return home.\"",
+  "opts": [
+   "touch",
+   "mind",
+   "step",
+   "terms"
+  ],
+  "a": 0,
+  "exp": "keep in touch with 保持联系",
+  "id": "q5r023"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "We'll see one another soon because they'll come over to the _____ for the second part of the exchange.",
+  "opts": [
+   "UK",
+   "US",
+   "Canada",
+   "China"
+  ],
+  "a": 0,
+  "exp": "come over to the UK 来英国",
+  "id": "q5r024"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The second part of the exchange is next _____.",
+  "opts": [
+   "year",
+   "month",
+   "week",
+   "summer"
+  ],
+  "a": 1,
+  "exp": "next month 下个月",
+  "id": "q5r025"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "\"I can't _____!\" says Sarah.",
+  "opts": [
+   "leave",
+   "wait",
+   "stop",
+   "sleep"
+  ],
+  "a": 1,
+  "exp": "I can't wait! 迫不及待",
+  "id": "q5r026"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "A group of _____ students are visiting Yangguang Junior High School.",
+  "opts": [
+   "French",
+   "American",
+   "Japanese",
+   "British"
+  ],
+  "a": 3,
+  "exp": "British students 英国学生",
+  "id": "q5r027"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "Sarah was nervous at first, but her host family are really _____.",
+  "opts": [
+   "happy",
+   "friendly",
+   "polite",
+   "famous"
+  ],
+  "a": 1,
+  "exp": "语境呼应：really friendly",
+  "id": "q5r028"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "Lisa says seeing the Great Wall in person is an unforgettable _____.",
+  "opts": [
+   "experience",
+   "trip",
+   "journey",
+   "adventure"
+  ],
+  "a": 0,
+  "exp": "an unforgettable experience",
+  "id": "q5r029"
+ },
+ {
+  "mod": "r",
+  "tag": "U5·课文挖空",
+  "unit": 5,
+  "q": "The students go on tours with their host families at the _____.",
+  "opts": [
+   "weekend",
+   "weekday",
+   "noon",
+   "moment"
+  ],
+  "a": 0,
+  "exp": "at the weekend 在周末",
+  "id": "q5r030"
+ }
+]
