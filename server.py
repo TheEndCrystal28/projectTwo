@@ -27,7 +27,7 @@ from urllib.parse import urlparse
 HOST = os.environ.get("MAGIC_REWARDS_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MAGIC_REWARDS_PORT", "8000"))
 DB_PATH = Path(os.environ.get("MAGIC_REWARDS_DB", Path(__file__).with_name("magic_rewards.db")))
-ROOT = Path(__file__).resolve().parent.parent / "frontend"
+ROOT = Path(__file__).resolve().parent
 AUTH_PATH = Path(os.environ.get("MAGIC_REWARDS_AUTH", str(DB_PATH.with_name("teacher-auth.json"))))
 SESSION_COOKIE = "__Host-MagicRewardsSession"
 SESSION_TTL = 8 * 60 * 60
