@@ -1944,7 +1944,7 @@ function rankRow(no,s,right,sub){
 /* ---------- 6. PK 竞技 · 模块擂台 ---------- */
 /* —— PK：选对手 —— */
 function renderPkStart(){
-  if(!requirePkHours()){go('student');return '';}
+  if(!pkAllowedNow())return topbar('⚔️ PK 暂停开放',[{label:'⬅ 返回',fn:'go(\'student\')'}])+'<div class="panel"><h2>PK 暂停开放</h2><p>PK 每日仅在新加坡时间 08:00 至 17:35 开放。</p></div>';
   const s=getStudent(state.sid);if(!s){go('home');return '';}
   ensureDaily(s);
   let h=topbar('⚔️ 发起 PK',[{label:'⬅ 返回',fn:'go(\'student\')'}]);
