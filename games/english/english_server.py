@@ -136,7 +136,13 @@ def teacher_password_matches(password):
 
 
 def teacher_protected_change(old, new):
-    for key in ("settings", "bank", "shop", "priceOverride"):
+    old_settings = dict(old.get("settings", {}))
+    new_settings = dict(new.get("settings", {}))
+    old_settings.pop("lastSeenSeason", None)
+    new_settings.pop("lastSeenSeason", None)
+    if old_settings != new_settings:
+        return True
+    for key in ("bank", "shop", "priceOverride"):
         if old.get(key) != new.get(key):
             return True
     old_students = [(str(s.get("id", "")), str(s.get("name", ""))) for s in old.get("students", [])]
@@ -277,13 +283,18 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(401, {"error": "teacher_auth_required"})
                 return
 
-            if new_pk_log_entries(current, incoming) and not pk_is_open():
-                conn.rollback()
-                self.send_json(403, {
-                    "error": "pk_closed",
-                    "message": "PK is available only from 8:00 AM to 5:35 PM Singapore time."
-                })
-                return
+            if new_pk_log_entries(current, incoming):
+                if not current.get("settings", {}).get("pkEnabled", True):
+                    conn.rollback()
+                    self.send_json(403, {"error": "pk_disabled"})
+                    return
+                if not pk_is_open():
+                    conn.rollback()
+                    self.send_json(403, {
+                        "error": "pk_closed",
+                        "message": "PK is available only from 8:00 AM to 5:35 PM Singapore time."
+                    })
+                    return
 
             next_revision = revision + 1
             conn.execute(
