@@ -118,6 +118,10 @@ input[type=text],input[type=number],input[type=password],select{font-family:inhe
 .bdg-pop{background:var(--paper,#faf6ea);border:2px solid var(--ink);border-radius:14px;max-width:520px;width:92%;max-height:76vh;overflow:auto;padding:18px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .dmgpop{position:absolute;left:16%;top:18%;font-size:30px;font-weight:800;color:var(--coral);z-index:3;animation:dmgPop .9s forwards;text-shadow:2px 2px 0 #fff}
 @keyframes dmgPop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.25)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-18px)}}
+/* Responsive layout improvements */
+body{overflow-x:hidden}img,svg{max-width:100%}input,select,textarea{max-width:100%}.panel{min-width:0;overflow-wrap:anywhere}.panel [style*="min-width:280px"]{min-width:0!important}.grid{min-width:0}.rankrow>*{min-width:0}.topbar{flex-wrap:wrap}.topbar .title{min-width:0}table.list{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.shopitem{max-width:100%}
+@media (max-width:760px){body{font-size:17px;background-attachment:scroll}#app{padding:12px 12px 36px}.panel{padding:16px;margin-bottom:14px}.topbar{gap:8px;margin-bottom:14px}.topbar .title{font-size:23px;letter-spacing:1px;flex:1 1 100%}.topbar .spacer{display:none}.topbar .btn{flex:1 1 auto}.grid{gap:10px}.stucard{width:calc(50% - 6px);min-width:0;padding:10px}.stucard .avatarbox{height:104px}.modcard{min-width:calc(50% - 6px);padding:14px 10px}.modcard .big{font-size:21px}.stat{min-width:calc(50% - 8px);padding:9px}.stat .v{font-size:22px}.shopitem{width:calc(50% - 6px)!important;min-width:0;padding:9px}.rankrow{gap:8px;padding:8px 5px;flex-wrap:wrap}.rankrow .no{width:28px;font-size:18px}.opt{font-size:18px;padding:12px}.handover{font-size:23px;padding:28px 8px}.dice{width:76px;height:76px}.panel button[style*="position:fixed"]{right:12px!important;bottom:12px!important;max-width:calc(100vw - 24px);font-size:16px!important;padding:10px 18px!important}.tabbar .btn{flex:1 1 auto}.modal{padding:18px;width:94%;max-height:90vh}.bdg-pop{width:94%;padding:14px}.badge-cell{width:25%;padding:6px}.badge-cell .bicon{width:48px;height:48px;font-size:24px}}
+@media (max-width:420px){body{font-size:16px}#app{padding:9px 8px 28px}.panel{padding:12px;border-radius:8px}.panel h2{font-size:20px}.stucard{width:calc(50% - 5px)}.stucard .avatarbox{height:90px}.stucard .pname{font-size:18px}.stucard .ppower,.mini{font-size:13px}.modcard{min-width:100%}.shopitem{width:calc(50% - 5px)!important}.btn{padding:8px 12px}.btn.small{font-size:14px;padding:5px 8px}.topbar .btn{font-size:14px}.stat{min-width:100%}.handover{font-size:20px}.dice{width:68px;height:68px;font-size:38px}}
 </style>
 </head>
 <body>
@@ -127,7 +131,7 @@ input[type=text],input[type=number],input[type=password],select{font-family:inhe
 "use strict";
 /* ============================================================
    英语训练营 · 单文件本地版 v1（对应设计蓝图 v2.2）
-   数据全部存于本机浏览器 localStorage，不联网。
+   数据由服务器统一保存。
    ============================================================ */
 
 /* ---------- 1. 像素精灵引擎 ---------- */
@@ -644,9 +648,8 @@ function pngShopHTML(s){
 }
 
 /* ---------- 3. 存取 · 迁移 · 通用工具 ---------- */
-const DBKEY='english_camp_v1';
 const SCHEMA_VERSION=14;
-const DEFAULT_SETTINGS={teacherPass:'1234',roundCount:10,practicePoints:10,weakPoints:15,pkSeconds:60,pkPerDay:3,pkSameTarget:1,dailyLossCap:300,dailyPointCap:300,challengeFee:5,arenaQ:10,arenaPenalty:5,seasonStart:'2026-09-01',seasonNames:['S1·求知季','S2·探索季','S3·登顶季'],pkEnabled:true,arenaEnabled:true,modEnabled:{w:true,r:true,g:true}};
+const DEFAULT_SETTINGS={roundCount:10,practicePoints:10,weakPoints:15,pkSeconds:60,pkPerDay:3,pkSameTarget:1,dailyLossCap:300,dailyPointCap:300,challengeFee:5,arenaQ:10,arenaPenalty:5,seasonStart:'2026-09-01',seasonNames:['S1·求知季','S2·探索季','S3·登顶季'],pkEnabled:true,arenaEnabled:true,modEnabled:{w:true,r:true,g:true}};
 function mkStudent(id,name,char,bg){
   return {id:id,name:name,points:0,
     avatar:{char:char||'m1',pet:'penguin',bg:bg,accs:{head:null,face:null,neck:null},weapon:null,png:'主角-拳',pngWeapon:null,pngSkill:null},
@@ -666,146 +669,20 @@ function mkDefaultDB(){
   return db;
 }
 const ENGLISH_SYNC_API='/english-api';
-const ENGLISH_SYNC_QUEUE='english_score_sync_pending_v1';
 let DB=null;
-let hadLocalEnglishDB=false;
-let englishSyncReady=false;
-let englishSyncBusy=false;
-let englishRosterBusy=false;
-let englishRosterSignature=null;
-function englishReadQueue(){
-  try{return JSON.parse(localStorage.getItem(ENGLISH_SYNC_QUEUE)||'[]');}
-  catch(e){return [];}
+let serverRevision=0,serverReady=false,serverSaveTimer=null,serverSaveBusy=false,serverSaveAgain=false,serverDirty=false,serverConflict=false,serverPollTimer=null,teacherToken=null;
+function serverHeaders(extra){var headers=extra||{};if(teacherToken)headers.Authorization='Bearer '+teacherToken;return headers;}
+function serverSaveDB(){if(!serverReady||!DB||serverConflict)return;if(serverSaveBusy){serverSaveAgain=true;return;}serverSaveBusy=true;serverSaveAgain=false;var snapshot=JSON.stringify(DB);
+  fetch(ENGLISH_SYNC_API+'/state',{method:'PUT',headers:serverHeaders({'Content-Type':'application/json'}),body:JSON.stringify({revision:serverRevision,db:JSON.parse(snapshot),teacher_mode:!!state.teacher})})
+  .then(function(r){if(r.status===409){serverConflict=true;throw new Error('conflict');}if(r.status===401){state.teacher=false;teacherToken=null;throw new Error('teacher_auth_required');}if(r.status===403)throw new Error('pk_closed');if(!r.ok)throw new Error('save_http_'+r.status);return r.json();})
+  .then(function(data){serverRevision=data.revision;serverDirty=(JSON.stringify(DB)!==snapshot);serverSaveBusy=false;if(serverSaveAgain||serverDirty)serverSaveDB();})
+  .catch(function(e){serverSaveBusy=false;if(e.message==='conflict')toast('另一台设备已更新游戏数据。为防止覆盖，请刷新页面后继续。');else if(e.message==='teacher_auth_required')toast('教师权限已过期，请重新登录后重试保存。');else if(e.message==='pk_closed'||e.message==='pk_disabled'){serverConflict=true;toast('PK 当前不可结算。请刷新页面恢复服务器数据。');}else{serverDirty=true;toast('服务器暂时无法保存，正在等待重试。');setTimeout(function(){if(serverDirty&&!serverConflict)serverSaveDB();},4000);}});
 }
-function englishWriteQueue(q){
-  try{localStorage.setItem(ENGLISH_SYNC_QUEUE,JSON.stringify(q));}catch(e){}
-}
-function englishMarkLegacyLogs(){
-  DB.students.forEach(function(st){
-    (st.pointLog||[]).forEach(function(log,i){
-      if(!log._syncId)log._syncId='legacy:'+st.id+':'+String(log.t||0)+':'+i;
-    });
-  });
-}
-function englishPrepareScoreEvents(){
-  var q=englishReadQueue();
-  DB.students.forEach(function(st){
-    st.pointLog=st.pointLog||[];
-    st.pointLog.forEach(function(log){
-      if(log._syncId)return;
-      var eid='eg:'+Date.now()+':'+Math.random().toString(36).slice(2);
-      log._syncId=eid;
-      q.push({
-        event_id:eid,student_id:st.id,student_name:st.name,
-        delta:Math.round(Number(log.d)||0),reason:String(log.r||''),
-        timestamp:Number(log.t)||Date.now()
-      });
-    });
-  });
-  englishWriteQueue(q);
-}
-function englishFlushScoreEvents(){
-  if(!englishSyncReady||englishSyncBusy)return;
-  var q=englishReadQueue();
-  if(!q.length)return;
-  englishSyncBusy=true;
-  function next(){
-    if(!q.length){
-      englishWriteQueue([]);
-      englishSyncBusy=false;
-      try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}
-      return;
-    }
-    fetch(ENGLISH_SYNC_API+'/score-event',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(q[0])
-    }).then(function(response){
-      if(!response.ok)throw new Error('score sync HTTP '+response.status);
-      return response.json();
-    }).then(function(data){
-      var st=DB.students.find(function(x){return x.id===data.student_id;});
-      if(st&&typeof data.points==='number')st.points=data.points;
-      q.shift();
-      englishWriteQueue(q);
-      try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}
-      next();
-    }).catch(function(){
-      englishSyncBusy=false;
-    });
-  }
-  next();
-}
-function englishSyncRoster(){
-  if(!englishSyncReady||englishRosterBusy)return;
-  var roster=DB.students.map(function(st){return {id:st.id,name:st.name};});
-  var signature=JSON.stringify(roster);
-  if(signature===englishRosterSignature)return;
-  englishRosterBusy=true;
-  fetch(ENGLISH_SYNC_API+'/roster',{
-    method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({students:roster})
-  }).then(function(response){
-    if(!response.ok)throw new Error('roster sync HTTP '+response.status);
-    englishRosterSignature=signature;
-    englishRosterBusy=false;
-  }).catch(function(){englishRosterBusy=false;});
-}
-function englishSyncFromServer(){
-  fetch(ENGLISH_SYNC_API+'/state',{cache:'no-store'}).then(function(response){
-    if(!response.ok)throw new Error('state sync HTTP '+response.status);
-    return response.json();
-  }).then(function(data){
-    if(!data||!Array.isArray(data.students))throw new Error('invalid English game state');
-    var local=DB.students||[];
-    var merged=[];
-    data.students.forEach(function(remote,i){
-      var st=local.find(function(x){return x.id===remote.id;});
-      if(!st)st=mkStudent(remote.id,remote.name,'m1',BGS[i%BGS.length][0]);
-      st.name=remote.name;
-      st.points=Number(remote.points)||0;
-      if(!st.pointLog)st.pointLog=[];
-      merged.push(st);
-    });
-    if(hadLocalEnglishDB){
-      local.forEach(function(st){
-        if(!merged.some(function(x){return x.id===st.id;}))merged.push(st);
-      });
-    }
-    DB.students=merged;
-    englishMarkLegacyLogs();
-    englishSyncReady=true;
-    try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}
-    englishRosterSignature=JSON.stringify(data.students.map(function(st){return {id:st.id,name:st.name};}));
-    englishSyncRoster();
-    englishFlushScoreEvents();
-    render();
-  }).catch(function(){
-    /* Keep the existing local-only mode working if the separate API is unavailable. */
-  });
-}
-function loadDB(){
-  try{
-    const raw=localStorage.getItem(DBKEY);
-    if(raw){hadLocalEnglishDB=true;DB=JSON.parse(raw);migrate();
-      /* 启动全校准：修复存量非法形象（如引用已下架fit、形态与武器不匹配），自愈后落盘 */
-      let dirty=false;
-      DB.students.forEach(s=>{const before=JSON.stringify([s.avatar.png,s.avatar.pngWeapon,s.pngHint]);sanitizeAvatar(s);if(JSON.stringify([s.avatar.png,s.avatar.pngWeapon,s.pngHint])!==before)dirty=true;});
-      englishMarkLegacyLogs();
-      if(dirty)saveDB();
-      return;}
-  }catch(e){}
-  DB=mkDefaultDB();
-  englishMarkLegacyLogs();
-  saveDB();
-}
-function saveDB(){
-  try{
-    englishPrepareScoreEvents();
-    localStorage.setItem(DBKEY,JSON.stringify(DB));
-  }catch(e){toast('保存失败：浏览器存储不可用！');}
-  englishSyncRoster();
-  englishFlushScoreEvents();
-}
+function saveDB(){if(!serverReady)return;serverDirty=true;if(serverSaveTimer)clearTimeout(serverSaveTimer);serverSaveTimer=setTimeout(function(){serverSaveTimer=null;serverSaveDB();},220);}
+function serverPoll(){if(!serverReady||serverSaveBusy||serverSaveTimer||serverDirty||serverConflict)return;fetch(ENGLISH_SYNC_API+'/state',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('state');return r.json();}).then(function(data){if(data.revision<=serverRevision)return;DB=data.db;serverRevision=data.revision;migrate();DB.students.forEach(function(s){if(s.avatar)sanitizeAvatar(s);ensureDaily(s);});render();}).catch(function(){});}
+function loadDB(){return fetch(ENGLISH_SYNC_API+'/state',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(data){if(!data||!data.db||!Array.isArray(data.db.students))throw new Error('Invalid server game state');DB=data.db;migrate();var dirty=false;DB.students.forEach(function(s){var before=JSON.stringify([s.avatar.png,s.avatar.pngWeapon,s.pngHint]);sanitizeAvatar(s);if(JSON.stringify([s.avatar.png,s.avatar.pngWeapon,s.pngHint])!==before)dirty=true;ensureDaily(s);});serverRevision=data.revision;serverReady=true;if(dirty)saveDB();if(serverPollTimer)clearInterval(serverPollTimer);serverPollTimer=setInterval(serverPoll,4000);});}
+function pkAllowedNow(){if(!DB||!DB.settings||!DB.settings.pkEnabled)return false;var d=new Date(Date.now()+28800000),m=d.getUTCHours()*60+d.getUTCMinutes();return m>=480&&m<=1055;}
+function requirePkHours(){if(pkAllowedNow())return true;toast('PK 仅在新加坡时间 08:00 至 17:35 开放');return false;}
 function migrate(){
   if(DB.schemaVersion<2){
     DB.students.forEach(s=>{if(!s.petFeed)s.petFeed={lv:0,progress:0};if(!s.petEvo)s.petEvo=false;if(!s.pkStreak)s.pkStreak=0;if(!s.arena)s.arena={};if(!s.champSince)s.champSince=0;});
@@ -1445,7 +1322,7 @@ function renderHome(){
     h+='<div class="mini">'+LVS[levelOf(s.points)-1].name+' · '+s.points+'分</div>';
     h+='</div>';
   });
-  h+='</div><div class="mini mt">点击教师端可管理名单、题库与数据 · 所有数据保存在本机，请勿清除浏览器数据</div></div>';
+  h+='</div><div class="mini mt">点击教师端可管理名单、题库与数据 · 数据由服务器统一保存，多台设备共享</div></div>';
   if(state.pendingSettle)h+=settleModalHTML(state.pendingSettle);
   return h;
 }
@@ -1598,7 +1475,10 @@ function renderStudentHome(){
   h+='<div class="grid">';
   h+='<div class="modcard" onclick="go(\'profile\')"><div style="font-size:34px">📊</div><div class="big">我的成长档案</div><div class="sub">训练地图 · 正确率 · 弱点本 · 徽章</div></div>';
   h+='<div class="modcard" onclick="go(\'rewards\')"><div style="font-size:34px">🎁</div><div class="big">激励中心</div><div class="sub">形象 · 江湖商店 · 徽章</div></div>';
-  if(DB.settings.pkEnabled)h+='<div class="modcard" onclick="go(\'pkStart\')" style="background:var(--coral-soft)"><div style="font-size:34px">⚔️</div><div class="big">发起 PK</div><div class="sub">限时 60 秒 · 胜者掠夺积分</div></div>';
+  if(DB.settings.pkEnabled){
+    if(pkAllowedNow())h+='<div class="modcard" onclick="go(\'pkStart\')" style="background:var(--coral-soft)"><div style="font-size:34px">⚔️</div><div class="big">发起 PK</div><div class="sub">限时 60 秒 · PK 开放至 17:35</div></div>';
+    else h+='<div class="modcard" style="opacity:.55;cursor:not-allowed;background:var(--coral-soft)"><div style="font-size:34px">🔒</div><div class="big">PK 暂停开放</div><div class="sub">每日 08:00–17:35（新加坡时间）</div></div>';
+  }
   h+='</div>';
   /* 勋章说明弹窗：点勋章图标展开，介绍每枚勋章代表完成的事情 */
   if(state.showBadges){
@@ -2064,6 +1944,7 @@ function rankRow(no,s,right,sub){
 /* ---------- 6. PK 竞技 · 模块擂台 ---------- */
 /* —— PK：选对手 —— */
 function renderPkStart(){
+  if(!pkAllowedNow())return topbar('⚔️ PK 暂停开放',[{label:'⬅ 返回',fn:'go(\'student\')'}])+'<div class="panel"><h2>PK 暂停开放</h2><p>PK 每日仅在新加坡时间 08:00 至 17:35 开放。</p></div>';
   const s=getStudent(state.sid);if(!s){go('home');return '';}
   ensureDaily(s);
   let h=topbar('⚔️ 发起 PK',[{label:'⬅ 返回',fn:'go(\'student\')'}]);
@@ -2089,9 +1970,10 @@ function renderPkStart(){
   h+='</div><button class="btn small mt" onclick="state.pk=null;render()">重新选人</button></div>';
   return h;
 }
-function pkPickTarget(id){state.pk={sid:state.sid,target:id};render();}
+function pkPickTarget(id){if(!requirePkHours())return;state.pk={sid:state.sid,target:id};render();}
 /* —— PK：限时作答（复用答题页，计时） —— */
 function pkGo(mod){
+  if(!requirePkHours())return;
   const pool=DB.bank.filter(q=>q.on&&q.mod===mod);
   if(pool.length<4){toast('该模块题目不足');return;}
   shuffle(pool);
@@ -2127,6 +2009,7 @@ function renderPkHandover(){
   return h;
 }
 function pkDefenderReady(){
+  if(!requirePkHours())return;
   const p=state.pk;
   /* 守方单独抽题：同模块（同范围同题型）纯随机，题库够时与攻方题目零重复 */
   const pool=DB.bank.filter(q=>q.on&&q.mod===p.module);
@@ -2232,6 +2115,7 @@ function pkDiceResult(){
 }
 /* 第一幕 → 第二幕：点「下一步」进入掷骰界面（只调度一次滚动动画） */
 function pkDiceNext(){
+  if(!requirePkHours())return;
   const st=state.diceState;
   if(!st||st.tie||st.phase!=='win')return;
   st.phase='dice';
@@ -2254,6 +2138,7 @@ function pkDiceSpin(){
   },90);
 }
 function pkDiceApply(){
+  if(!requirePkHours())return;
   const st=state.diceState;
   st.phase='atk'; /* 第三幕：攻击演出界面 */
   render();
@@ -2449,15 +2334,17 @@ function teacherLogin(){
 function tt(t){state.teacherTab=t;render();}
 function teacherTryPass(){
   const v=document.getElementById('tpass').value;
-  if(v===DB.settings.teacherPass){state.teacher=true;state.teacherTab='stu';toast('欢迎，老师！');go('teacher');}
-  else toast('口令错误');
+  fetch(ENGLISH_SYNC_API+'/teacher-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})})
+  .then(function(r){if(!r.ok)throw new Error('password');return r.json();})
+  .then(function(d){teacherToken=d.token;state.teacher=true;state.teacherTab='stu';toast('欢迎，老师！');go('teacher');if(serverDirty)saveDB();})
+  .catch(function(){toast('口令错误或服务器暂不可用');});
 }
-function teacherLogout(){state.teacher=false;go('home');}
+function teacherLogout(){state.teacher=false;teacherToken=null;go('home');}
 function renderTeacher(){
   if(!state.teacher||state.teacherTab==='login'){
     let h=topbar('👩‍🏫 教师端登录',[{label:'⬅ 返回',fn:'go(\'home\')'}]);
     h+='<div class="panel" style="max-width:420px;margin:40px auto;text-align:center">';
-    h+='<h2>请输入教师口令</h2><div class="mini mb">默认口令 1234，可在「系统设置」中修改</div>';
+    h+='<h2>请输入教师口令</h2><div class="mini mb">默认口令 1234（由服务器验证）</div>';
     h+='<input type="password" id="tpass" style="width:100%;text-align:center;font-size:24px;letter-spacing:8px" onkeydown="if(event.key===\'Enter\')teacherTryPass()">';
     h+='<button class="btn primary mt" style="width:100%" onclick="teacherTryPass()">进入教师端</button></div>';
     setTimeout(()=>{const el=document.getElementById('tpass');if(el)el.focus();},50);
@@ -2481,7 +2368,7 @@ function renderTeacher(){
 }
 /* 名单管理 */
 function teacherStu(){
-  let h='<div class="panel"><h2>名单管理</h2><div class="mini mb">当前为 8 个示例同学，请在此改成真实名单（建议真名，仅存本机）</div>';
+  let h='<div class="panel"><h2>名单管理</h2><div class="mini mb">当前为 8 个示例同学，请在此改成真实名单（建议使用真实姓名）</div>';
   h+='<div class="mb"><input type="text" id="newname" placeholder="新学生姓名"><button class="btn small teal" onclick="tAddStudent()">添加学生</button></div>';
   h+='<table class="list"><tr><th>学生</th><th>积分</th><th>操作</th></tr>';
   DB.students.forEach(s=>{
@@ -2662,9 +2549,7 @@ function tDelStudent(id){
   if(!confirm('确定删除 '+s.name+'？其全部数据将被移除！'))return;
   DB.students=DB.students.filter(x=>x.id!==id);
   saveDB();
-  if(englishSyncReady){
-    fetch(ENGLISH_SYNC_API+'/student?id='+encodeURIComponent(id),{method:'DELETE'}).catch(function(){});
-  }
+
   render();
 }
 /* 题库管理 */
@@ -3066,7 +2951,7 @@ function tExportCSV(){
 /* 数据安全 */
 function teacherData(){
   let h='<div class="panel"><h2>数据安全</h2>';
-  h+='<div class="mini mb">所有数据保存在这台一体机的浏览器中。清除浏览器数据、无痕模式、改动文件路径都会导致档案丢失，请养成每周备份的习惯。</div>';
+  h+='<div class="mini mb">所有游戏数据保存在服务器数据库中，多台设备共用同一份数据。建议定期导出备份。</div>';
   h+='<button class="btn teal" onclick="tExport()">⬇ 导出全部数据（每周备份）</button> ';
   h+='<label class="btn" style="display:inline-block">⬆ 导入恢复 <input type="file" accept=".json" style="display:none" onchange="tImportFile(this)"></label> ';
   h+='<button class="btn amber" onclick="tArchive()">📦 学期归档</button> ';
@@ -3110,25 +2995,26 @@ function tResetAll(){
 function teacherHelp(){
   return '<div class="panel"><h2>使用说明</h2>'+
   '<h3>日常使用（三步）</h3><div class="mini">① 学生在首页点击自己的头像 → ② 选择模块完成一轮练习 → ③ 结算后点「换人」下一位同学继续。</div>'+
-  '<h3 class="mt">三条使用纪律（很重要）</h3><div class="mini">① 不要改 HTML 文件名、不要移动文件位置；<br>② 不要用无痕/隐私模式打开本页面；<br>③ 不要在这台浏览器的设置里点「清除浏览数据」。<br>以上任何一条都可能导致学生档案丢失，请每周在「数据安全」里导出一次备份。</div>'+
+  '<h3 class="mt">三条使用纪律（很重要）</h3><div class="mini">① 不要改 HTML 文件名、不要移动文件位置；<br>② 确保设备能连接服务器；<br>③ 不要关闭或断开服务器。<br>网络中断时数据可能暂时无法保存，请每周在「数据安全」里导出一次备份。</div>'+
   '<h3 class="mt">版本更新</h3><div class="mini">网站更新 = 用新文件覆盖旧文件（同名同位置），学生数据自动保留；系统内置数据版本号，新版本会自动升级旧数据结构。更新前先导出备份最稳妥。</div>'+
   '<h3 class="mt">内容维护</h3><div class="mini">「题库管理」逐条添加或批量导入 JSON 题目；「练习配置」可随时调整题量、封顶、PK 与擂台参数，考前可一键关闭 PK/擂台。</div>'+
   '<h3 class="mt">教师口令</h3><div class="mini">默认 1234。修改口令：</div><button class="btn small mt" onclick="tChangePass()">修改口令</button></div>';
 }
 function tChangePass(){
-  const n=prompt('请输入新的 4 位数字口令：',DB.settings.teacherPass);
-  if(n&&/^\d{4}$/.test(n)){DB.settings.teacherPass=n;saveDB();toast('口令已修改');}
-  else if(n)toast('口令必须是 4 位数字');
+  const n=prompt('请输入新的 4 位数字口令：');
+  if(!n)return;if(!/^\d{4}$/.test(n)){toast('口令必须是 4 位数字');return;}
+  fetch(ENGLISH_SYNC_API+'/teacher-password',{method:'POST',headers:serverHeaders({'Content-Type':'application/json'}),body:JSON.stringify({new_password:n})})
+  .then(function(r){if(!r.ok)throw new Error('change');teacherToken=null;state.teacher=false;state.teacherTab='login';toast('口令已修改，请使用新口令重新登录');go('teacher');})
+  .catch(function(){toast('修改失败：教师登录可能已过期');});
 }
 /* ---------- 8. 启动 ---------- */
 function boot(){
-  loadDB();
+  loadDB().then(function(){
   DB.students.forEach(ensureDaily);
   go('home');
   /* 赛季更替检测：进入新赛季后首次打开 → 落幕快照+发勋章+弹结算窗 */
   checkSeasonSettle();
   render();
-  englishSyncFromServer();
   /* 自测钩子：?autotest=pk 直接进入PK结算（含攻击演出），?autotest=shop 进入商店 */
   const q=new URLSearchParams(location.search);
   if(q.get('autotest')==='pk'){
@@ -3155,6 +3041,9 @@ function boot(){
     state.pendingSettle={idx:seasonIdx(),name:seasonName(),settledAt:Date.now(),top:seasonTopStudents(9).map(seasonBoardRow)};
     render();
   }
+  }).catch(function(error){
+    document.getElementById('app').innerHTML='<div class="panel"><h2>无法连接游戏服务器</h2><p>游戏数据不会保存在此设备上。请检查网络、后端服务和 Nginx 配置后刷新。</p><p class="mini">'+esc(error.message)+'</p></div>';
+  });
 }
 boot();
 </script>

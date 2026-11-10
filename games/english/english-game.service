@@ -1,5 +1,5 @@
 [Unit]
-Description=English Training Camp score sync API
+Description=English Training Camp server-authoritative game API
 After=network.target
 
 [Service]

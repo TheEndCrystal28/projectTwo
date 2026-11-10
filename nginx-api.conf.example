@@ -16,6 +16,7 @@ location /api/ {
 # Keep the trailing slash on proxy_pass: it strips the /english-api/ prefix,
 # so /english-api/state reaches the backend as /state.
 location /english-api/ {
+    client_max_body_size 12m;
     proxy_pass http://127.0.0.1:8001/;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
