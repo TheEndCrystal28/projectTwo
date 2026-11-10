@@ -229,11 +229,7 @@ class Handler(BaseHTTPRequestHandler):
             if not teacher_token(self):
                 self.send_json(401, {"error": "teacher_auth_required"})
                 return
-            old_password = str(data.get("old_password", ""))
             new_password = str(data.get("new_password", ""))
-            if not teacher_password_matches(old_password):
-                self.send_json(401, {"error": "invalid_password"})
-                return
             if len(new_password) != 4 or not new_password.isdigit():
                 self.send_json(400, {"error": "password_must_be_four_digits"})
                 return
