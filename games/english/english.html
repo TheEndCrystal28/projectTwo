@@ -665,20 +665,147 @@ function mkDefaultDB(){
   db.settings.seasonStart=todayStr(); /* 全新档案：赛季时间线从今天起算 = S1 第 1 天 */
   return db;
 }
+const ENGLISH_SYNC_API='/english-api';
+const ENGLISH_SYNC_QUEUE='english_score_sync_pending_v1';
 let DB=null;
+let hadLocalEnglishDB=false;
+let englishSyncReady=false;
+let englishSyncBusy=false;
+let englishRosterBusy=false;
+let englishRosterSignature=null;
+function englishReadQueue(){
+  try{return JSON.parse(localStorage.getItem(ENGLISH_SYNC_QUEUE)||'[]');}
+  catch(e){return [];}
+}
+function englishWriteQueue(q){
+  try{localStorage.setItem(ENGLISH_SYNC_QUEUE,JSON.stringify(q));}catch(e){}
+}
+function englishMarkLegacyLogs(){
+  DB.students.forEach(function(st){
+    (st.pointLog||[]).forEach(function(log,i){
+      if(!log._syncId)log._syncId='legacy:'+st.id+':'+String(log.t||0)+':'+i;
+    });
+  });
+}
+function englishPrepareScoreEvents(){
+  var q=englishReadQueue();
+  DB.students.forEach(function(st){
+    st.pointLog=st.pointLog||[];
+    st.pointLog.forEach(function(log){
+      if(log._syncId)return;
+      var eid='eg:'+Date.now()+':'+Math.random().toString(36).slice(2);
+      log._syncId=eid;
+      q.push({
+        event_id:eid,student_id:st.id,student_name:st.name,
+        delta:Math.round(Number(log.d)||0),reason:String(log.r||''),
+        timestamp:Number(log.t)||Date.now()
+      });
+    });
+  });
+  englishWriteQueue(q);
+}
+function englishFlushScoreEvents(){
+  if(!englishSyncReady||englishSyncBusy)return;
+  var q=englishReadQueue();
+  if(!q.length)return;
+  englishSyncBusy=true;
+  function next(){
+    if(!q.length){
+      englishWriteQueue([]);
+      englishSyncBusy=false;
+      try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}
+      return;
+    }
+    fetch(ENGLISH_SYNC_API+'/score-event',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(q[0])
+    }).then(function(response){
+      if(!response.ok)throw new Error('score sync HTTP '+response.status);
+      return response.json();
+    }).then(function(data){
+      var st=DB.students.find(function(x){return x.id===data.student_id;});
+      if(st&&typeof data.points==='number')st.points=data.points;
+      q.shift();
+      englishWriteQueue(q);
+      try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}
+      next();
+    }).catch(function(){
+      englishSyncBusy=false;
+    });
+  }
+  next();
+}
+function englishSyncRoster(){
+  if(!englishSyncReady||englishRosterBusy)return;
+  var roster=DB.students.map(function(st){return {id:st.id,name:st.name};});
+  var signature=JSON.stringify(roster);
+  if(signature===englishRosterSignature)return;
+  englishRosterBusy=true;
+  fetch(ENGLISH_SYNC_API+'/roster',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({students:roster})
+  }).then(function(response){
+    if(!response.ok)throw new Error('roster sync HTTP '+response.status);
+    englishRosterSignature=signature;
+    englishRosterBusy=false;
+  }).catch(function(){englishRosterBusy=false;});
+}
+function englishSyncFromServer(){
+  fetch(ENGLISH_SYNC_API+'/state',{cache:'no-store'}).then(function(response){
+    if(!response.ok)throw new Error('state sync HTTP '+response.status);
+    return response.json();
+  }).then(function(data){
+    if(!data||!Array.isArray(data.students))throw new Error('invalid English game state');
+    var local=DB.students||[];
+    var merged=[];
+    data.students.forEach(function(remote,i){
+      var st=local.find(function(x){return x.id===remote.id;});
+      if(!st)st=mkStudent(remote.id,remote.name,'m1',BGS[i%BGS.length][0]);
+      st.name=remote.name;
+      st.points=Number(remote.points)||0;
+      if(!st.pointLog)st.pointLog=[];
+      merged.push(st);
+    });
+    if(hadLocalEnglishDB){
+      local.forEach(function(st){
+        if(!merged.some(function(x){return x.id===st.id;}))merged.push(st);
+      });
+    }
+    DB.students=merged;
+    englishMarkLegacyLogs();
+    englishSyncReady=true;
+    try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){}
+    englishRosterSignature=JSON.stringify(data.students.map(function(st){return {id:st.id,name:st.name};}));
+    englishSyncRoster();
+    englishFlushScoreEvents();
+    render();
+  }).catch(function(){
+    /* Keep the existing local-only mode working if the separate API is unavailable. */
+  });
+}
 function loadDB(){
   try{
     const raw=localStorage.getItem(DBKEY);
-    if(raw){DB=JSON.parse(raw);migrate();
+    if(raw){hadLocalEnglishDB=true;DB=JSON.parse(raw);migrate();
       /* 启动全校准：修复存量非法形象（如引用已下架fit、形态与武器不匹配），自愈后落盘 */
       let dirty=false;
       DB.students.forEach(s=>{const before=JSON.stringify([s.avatar.png,s.avatar.pngWeapon,s.pngHint]);sanitizeAvatar(s);if(JSON.stringify([s.avatar.png,s.avatar.pngWeapon,s.pngHint])!==before)dirty=true;});
+      englishMarkLegacyLogs();
       if(dirty)saveDB();
       return;}
   }catch(e){}
-  DB=mkDefaultDB();saveDB();
+  DB=mkDefaultDB();
+  englishMarkLegacyLogs();
+  saveDB();
 }
-function saveDB(){try{localStorage.setItem(DBKEY,JSON.stringify(DB));}catch(e){toast('保存失败：浏览器存储不可用！');}}
+function saveDB(){
+  try{
+    englishPrepareScoreEvents();
+    localStorage.setItem(DBKEY,JSON.stringify(DB));
+  }catch(e){toast('保存失败：浏览器存储不可用！');}
+  englishSyncRoster();
+  englishFlushScoreEvents();
+}
 function migrate(){
   if(DB.schemaVersion<2){
     DB.students.forEach(s=>{if(!s.petFeed)s.petFeed={lv:0,progress:0};if(!s.petEvo)s.petEvo=false;if(!s.pkStreak)s.pkStreak=0;if(!s.arena)s.arena={};if(!s.champSince)s.champSince=0;});
@@ -2534,7 +2661,11 @@ function tDelStudent(id){
   const s=getStudent(id);
   if(!confirm('确定删除 '+s.name+'？其全部数据将被移除！'))return;
   DB.students=DB.students.filter(x=>x.id!==id);
-  saveDB();render();
+  saveDB();
+  if(englishSyncReady){
+    fetch(ENGLISH_SYNC_API+'/student?id='+encodeURIComponent(id),{method:'DELETE'}).catch(function(){});
+  }
+  render();
 }
 /* 题库管理 */
 function teacherBank(){
@@ -2997,6 +3128,7 @@ function boot(){
   /* 赛季更替检测：进入新赛季后首次打开 → 落幕快照+发勋章+弹结算窗 */
   checkSeasonSettle();
   render();
+  englishSyncFromServer();
   /* 自测钩子：?autotest=pk 直接进入PK结算（含攻击演出），?autotest=shop 进入商店 */
   const q=new URLSearchParams(location.search);
   if(q.get('autotest')==='pk'){
