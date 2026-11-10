@@ -648,7 +648,6 @@ function pngShopHTML(s){
 }
 
 /* ---------- 3. 存取 · 迁移 · 通用工具 ---------- */
-const DBKEY='english_camp_v1';
 const SCHEMA_VERSION=14;
 const DEFAULT_SETTINGS={roundCount:10,practicePoints:10,weakPoints:15,pkSeconds:60,pkPerDay:3,pkSameTarget:1,dailyLossCap:300,dailyPointCap:300,challengeFee:5,arenaQ:10,arenaPenalty:5,seasonStart:'2026-09-01',seasonNames:['S1·求知季','S2·探索季','S3·登顶季'],pkEnabled:true,arenaEnabled:true,modEnabled:{w:true,r:true,g:true}};
 function mkStudent(id,name,char,bg){
@@ -2369,7 +2368,7 @@ function renderTeacher(){
 }
 /* 名单管理 */
 function teacherStu(){
-  let h='<div class="panel"><h2>名单管理</h2><div class="mini mb">当前为 8 个示例同学，请在此改成真实名单（建议真名，仅存本机）</div>';
+  let h='<div class="panel"><h2>名单管理</h2><div class="mini mb">当前为 8 个示例同学，请在此改成真实名单（建议使用真实姓名）</div>';
   h+='<div class="mb"><input type="text" id="newname" placeholder="新学生姓名"><button class="btn small teal" onclick="tAddStudent()">添加学生</button></div>';
   h+='<table class="list"><tr><th>学生</th><th>积分</th><th>操作</th></tr>';
   DB.students.forEach(s=>{
