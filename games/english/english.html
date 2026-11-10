@@ -3018,7 +3018,6 @@ function boot(){
   /* 赛季更替检测：进入新赛季后首次打开 → 落幕快照+发勋章+弹结算窗 */
   checkSeasonSettle();
   render();
-  englishSyncFromServer();
   /* 自测钩子：?autotest=pk 直接进入PK结算（含攻击演出），?autotest=shop 进入商店 */
   const q=new URLSearchParams(location.search);
   if(q.get('autotest')==='pk'){
