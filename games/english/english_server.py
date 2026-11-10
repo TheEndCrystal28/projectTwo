@@ -26,6 +26,7 @@ PORT = int(os.environ.get("ENGLISH_GAME_PORT", "8001"))
 MAX_BODY = 12 * 1024 * 1024
 SESSION_SECONDS = 12 * 60 * 60
 SESSIONS = {}
+LOGIN_ATTEMPTS = {}
 
 
 def connect():
@@ -37,7 +38,7 @@ def connect():
 
 
 def password_digest(salt, password):
-    return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 120000).hex()
 
 
 def clean_game_state(data):
@@ -298,9 +299,20 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/teacher-login":
             password = str(data.get("password", ""))
+            client_ip = self.client_address[0]
+            now = time.time()
+            recent = [stamp for stamp in LOGIN_ATTEMPTS.get(client_ip, [])
+                      if now - stamp < 300]
+            if len(recent) >= 8:
+                LOGIN_ATTEMPTS[client_ip] = recent
+                self.send_json(429, {"error": "too_many_attempts"})
+                return
             if not teacher_password_matches(password):
+                recent.append(now)
+                LOGIN_ATTEMPTS[client_ip] = recent
                 self.send_json(401, {"error": "invalid_password"})
                 return
+            LOGIN_ATTEMPTS.pop(client_ip, None)
             token = secrets.token_hex(32)
             SESSIONS[token] = time.time() + SESSION_SECONDS
             self.send_json(200, {"ok": True, "token": token, "expires_in": SESSION_SECONDS})
