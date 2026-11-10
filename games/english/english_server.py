@@ -103,7 +103,7 @@ def initialise():
                         if row is None or not row["active"]:
                             continue
                         student["name"] = row["name"]
-                        student["points"] = int(row["points"])
+                        student["points"] = max(int(student.get("points", 0)), int(row["points"]))
                         kept.append(student)
                     seed["students"] = kept
 
