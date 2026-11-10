@@ -2549,9 +2549,7 @@ function tDelStudent(id){
   if(!confirm('确定删除 '+s.name+'？其全部数据将被移除！'))return;
   DB.students=DB.students.filter(x=>x.id!==id);
   saveDB();
-  if(englishSyncReady){
-    fetch(ENGLISH_SYNC_API+'/student?id='+encodeURIComponent(id),{method:'DELETE'}).catch(function(){});
-  }
+
   render();
 }
 /* 题库管理 */
