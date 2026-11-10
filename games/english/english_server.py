@@ -365,7 +365,7 @@ class Handler(BaseHTTPRequestHandler):
                 })
                 return
 
-            if teacher_protected_change(current, incoming) and not teacher_token(self):
+            if (request.get("teacher_mode") or teacher_protected_change(current, incoming)) and not teacher_token(self):
                 conn.rollback()
                 self.send_json(401, {"error": "teacher_auth_required"})
                 return
