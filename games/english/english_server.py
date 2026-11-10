@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Standalone English Training Camp score-sync API.
-
-This service intentionally has its own SQLite database and does not import
-or connect to Magic Rewards' server or database.
-"""
+"""Server-authoritative storage and API for English Training Camp."""
+import datetime
+import hashlib
+import hmac
 import json
 import os
+import secrets
 import sqlite3
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -23,94 +23,189 @@ DB_FILE = Path(os.environ.get(
 ))
 HOST = os.environ.get("ENGLISH_GAME_HOST", "127.0.0.1")
 PORT = int(os.environ.get("ENGLISH_GAME_PORT", "8001"))
+MAX_BODY = 12 * 1024 * 1024
+SESSION_SECONDS = 12 * 60 * 60
+SESSIONS = {}
 
 
 def connect():
     DB_FILE.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(DB_FILE), timeout=15)
+    conn = sqlite3.connect(str(DB_FILE), timeout=20)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA busy_timeout = 15000")
+    conn.execute("PRAGMA busy_timeout = 20000")
     return conn
+
+
+def password_digest(salt, password):
+    return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+
+
+def clean_game_state(data):
+    if not isinstance(data, dict):
+        raise ValueError("game state must be an object")
+    if not isinstance(data.get("students"), list):
+        raise ValueError("students must be a list")
+    if len(data["students"]) > 500:
+        raise ValueError("too many students")
+    data = dict(data)
+    settings = data.get("settings")
+    if isinstance(settings, dict):
+        settings = dict(settings)
+        settings.pop("teacherPass", None)
+        data["settings"] = settings
+    return data
 
 
 def initialise():
     with connect() as conn:
         conn.execute("""
-            CREATE TABLE IF NOT EXISTS students (
-                id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                points INTEGER NOT NULL DEFAULT 0,
-                active INTEGER NOT NULL DEFAULT 1,
+            CREATE TABLE IF NOT EXISTS game_state (
+                id INTEGER PRIMARY KEY CHECK (id=1),
+                payload TEXT NOT NULL,
+                revision INTEGER NOT NULL,
                 updated_at INTEGER NOT NULL
             )
         """)
         conn.execute("""
-            CREATE TABLE IF NOT EXISTS score_events (
-                event_id TEXT PRIMARY KEY,
-                student_id TEXT NOT NULL,
-                delta INTEGER NOT NULL,
-                reason TEXT NOT NULL DEFAULT '',
-                created_at INTEGER NOT NULL
+            CREATE TABLE IF NOT EXISTS server_secrets (
+                name TEXT PRIMARY KEY,
+                value TEXT NOT NULL
             )
         """)
-        count = conn.execute(
-            "SELECT COUNT(*) FROM students WHERE active=1"
-        ).fetchone()[0]
-        if count == 0 and SEED_FILE.is_file():
-            with SEED_FILE.open("r", encoding="utf-8") as handle:
-                seed = json.load(handle)
-            for student in seed.get("students", []):
-                sid = str(student.get("id", "")).strip()
-                name = str(student.get("name", "")).strip()
-                if sid and name:
-                    conn.execute(
-                        """INSERT OR IGNORE INTO students
-                           (id, name, points, active, updated_at)
-                           VALUES (?, ?, ?, 1, ?)""",
-                        (sid, name, int(student.get("points", 0)), int(time.time()))
-                    )
+        row = conn.execute(
+            "SELECT payload FROM game_state WHERE id=1"
+        ).fetchone()
+        if row is None:
+            seed = None
+            if SEED_FILE.is_file():
+                with SEED_FILE.open("r", encoding="utf-8") as handle:
+                    seed = json.load(handle)
+            if not isinstance(seed, dict) or not isinstance(seed.get("students"), list):
+                raise RuntimeError("Seed backup missing or invalid: %s" % SEED_FILE)
+            seed = clean_game_state(seed)
+            conn.execute(
+                "INSERT INTO game_state (id, payload, revision, updated_at) VALUES (1, ?, 1, ?)",
+                (json.dumps(seed, ensure_ascii=False, separators=(",", ":")), int(time.time()))
+            )
+        salt_row = conn.execute(
+            "SELECT value FROM server_secrets WHERE name='teacher_salt'"
+        ).fetchone()
+        if salt_row is None:
+            salt = secrets.token_hex(16)
+            digest = password_digest(salt, os.environ.get("ENGLISH_GAME_TEACHER_PASSWORD", "1234"))
+            conn.execute(
+                "INSERT INTO server_secrets (name, value) VALUES ('teacher_salt', ?)",
+                (salt,)
+            )
+            conn.execute(
+                "INSERT INTO server_secrets (name, value) VALUES ('teacher_password_hash', ?)",
+                (digest,)
+            )
+
+
+def read_state():
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT payload, revision, updated_at FROM game_state WHERE id=1"
+        ).fetchone()
+    return json.loads(row["payload"]), int(row["revision"]), int(row["updated_at"])
+
+
+def teacher_token(handler):
+    header = handler.headers.get("Authorization", "")
+    if not header.startswith("Bearer "):
+        return False
+    token = header[7:].strip()
+    expiry = SESSIONS.get(token)
+    if not expiry or expiry < time.time():
+        SESSIONS.pop(token, None)
+        return False
+    return True
+
+
+def teacher_password_matches(password):
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT name, value FROM server_secrets WHERE name IN ('teacher_salt','teacher_password_hash')"
+        ).fetchall()
+    values = dict((row["name"], row["value"]) for row in rows)
+    if "teacher_salt" not in values or "teacher_password_hash" not in values:
+        return False
+    candidate = password_digest(values["teacher_salt"], password)
+    return hmac.compare_digest(candidate, values["teacher_password_hash"])
+
+
+def teacher_protected_change(old, new):
+    for key in ("settings", "bank", "shop", "priceOverride"):
+        if old.get(key) != new.get(key):
+            return True
+    old_students = [(str(s.get("id", "")), str(s.get("name", ""))) for s in old.get("students", [])]
+    new_students = [(str(s.get("id", "")), str(s.get("name", ""))) for s in new.get("students", [])]
+    return old_students != new_students
+
+
+def new_pk_log_entries(old, new):
+    old_ids = set()
+    for item in old.get("pkLog", []):
+        if isinstance(item, dict):
+            old_ids.add(str(item.get("id", "")))
+    result = []
+    for item in new.get("pkLog", []):
+        if isinstance(item, dict) and str(item.get("id", "")) not in old_ids:
+            result.append(item)
+    return result
+
+
+def pk_is_open():
+    # Singapore has no daylight-saving time; fixed UTC+8 is intentional.
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    minute = now.hour * 60 + now.minute
+    return 8 * 60 <= minute <= 17 * 60 + 35
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "EnglishGameSync/1.0"
+    server_version = "EnglishGame/2.0"
 
     def log_message(self, fmt, *args):
         print("%s - %s" % (self.log_date_time_string(), fmt % args))
 
-    def send_json(self, status, payload):
+    def send_json(self, status, payload, extra_headers=None):
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
+        if extra_headers:
+            for key, value in extra_headers:
+                self.send_header(key, value)
         self.end_headers()
         self.wfile.write(raw)
 
     def read_json(self):
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length < 1 or length > 1024 * 1024:
+            if length < 1 or length > MAX_BODY:
                 raise ValueError("invalid request size")
             return json.loads(self.rfile.read(length).decode("utf-8"))
         except Exception:
             raise ValueError("invalid JSON request")
 
     def do_GET(self):
-        if urlparse(self.path).path != "/state":
-            self.send_json(404, {"error": "not_found"})
+        path = urlparse(self.path).path
+        if path == "/state":
+            state, revision, updated_at = read_state()
+            self.send_json(200, {
+                "db": state,
+                "revision": revision,
+                "updated_at": updated_at,
+                "server_time": int(time.time() * 1000),
+                "pk_open": pk_is_open()
+            })
             return
-        with connect() as conn:
-            rows = conn.execute(
-                """SELECT id, name, points FROM students
-                   WHERE active=1 ORDER BY rowid"""
-            ).fetchall()
-        self.send_json(200, {
-            "students": [
-                {"id": row["id"], "name": row["name"], "points": row["points"]}
-                for row in rows
-            ]
-        })
+        if path == "/health":
+            self.send_json(200, {"ok": True, "pk_open": pk_is_open()})
+            return
+        self.send_json(404, {"error": "not_found"})
 
     def do_POST(self):
         path = urlparse(self.path).path
@@ -120,108 +215,102 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(400, {"error": str(exc)})
             return
 
-        if path == "/roster":
-            students = data.get("students")
-            if not isinstance(students, list) or len(students) > 500:
-                self.send_json(400, {"error": "invalid_roster"})
+        if path == "/teacher-login":
+            password = str(data.get("password", ""))
+            if not teacher_password_matches(password):
+                self.send_json(401, {"error": "invalid_password"})
                 return
-            now = int(time.time())
-            with connect() as conn:
-                for student in students:
-                    if not isinstance(student, dict):
-                        continue
-                    sid = str(student.get("id", "")).strip()
-                    name = str(student.get("name", "")).strip()
-                    if not sid or not name or len(sid) > 128 or len(name) > 100:
-                        continue
-                    conn.execute(
-                        """INSERT INTO students (id, name, points, active, updated_at)
-                           VALUES (?, ?, 0, 1, ?)
-                           ON CONFLICT(id) DO UPDATE SET
-                             name=excluded.name, active=1, updated_at=excluded.updated_at""",
-                        (sid, name, now)
-                    )
-            self.send_json(200, {"ok": True, "count": len(students)})
+            token = secrets.token_hex(32)
+            SESSIONS[token] = time.time() + SESSION_SECONDS
+            self.send_json(200, {"ok": True, "token": token, "expires_in": SESSION_SECONDS})
             return
 
-        if path == "/score-event":
-            event_id = str(data.get("event_id", "")).strip()
-            sid = str(data.get("student_id", "")).strip()
-            name = str(data.get("student_name", "")).strip() or sid
-            reason = str(data.get("reason", ""))[:300]
-            try:
-                delta = int(data.get("delta"))
-                created_at = int(data.get("timestamp", now_ms()))
-            except (TypeError, ValueError):
-                self.send_json(400, {"error": "invalid_score_event"})
+        if path == "/teacher-password":
+            if not teacher_token(self):
+                self.send_json(401, {"error": "teacher_auth_required"})
                 return
-            if not event_id or not sid or len(event_id) > 200 or len(sid) > 128:
-                self.send_json(400, {"error": "missing_event_or_student_id"})
+            old_password = str(data.get("old_password", ""))
+            new_password = str(data.get("new_password", ""))
+            if not teacher_password_matches(old_password):
+                self.send_json(401, {"error": "invalid_password"})
                 return
-            if abs(delta) > 100000:
-                self.send_json(400, {"error": "delta_out_of_range"})
+            if len(new_password) != 4 or not new_password.isdigit():
+                self.send_json(400, {"error": "password_must_be_four_digits"})
                 return
+            salt = secrets.token_hex(16)
+            digest = password_digest(salt, new_password)
             with connect() as conn:
-                conn.execute("BEGIN IMMEDIATE")
-                existing = conn.execute(
-                    "SELECT 1 FROM score_events WHERE event_id=?", (event_id,)
-                ).fetchone()
-                if not existing:
-                    conn.execute(
-                        """INSERT INTO students (id, name, points, active, updated_at)
-                           VALUES (?, ?, 0, 1, ?)
-                           ON CONFLICT(id) DO UPDATE SET
-                             name=excluded.name, active=1, updated_at=excluded.updated_at""",
-                        (sid, name, int(time.time()))
-                    )
-                    conn.execute(
-                        """UPDATE students SET points=MAX(0, points + ?), updated_at=?
-                           WHERE id=?""",
-                        (delta, int(time.time()), sid)
-                    )
-                    conn.execute(
-                        """INSERT INTO score_events
-                           (event_id, student_id, delta, reason, created_at)
-                           VALUES (?, ?, ?, ?, ?)""",
-                        (event_id, sid, delta, reason, created_at)
-                    )
-                row = conn.execute(
-                    "SELECT points FROM students WHERE id=?", (sid,)
-                ).fetchone()
-                conn.commit()
-            self.send_json(200, {
-                "ok": True,
-                "duplicate": bool(existing),
-                "student_id": sid,
-                "points": row["points"]
-            })
+                conn.execute("UPDATE server_secrets SET value=? WHERE name='teacher_salt'", (salt,))
+                conn.execute("UPDATE server_secrets SET value=? WHERE name='teacher_password_hash'", (digest,))
+            SESSIONS.clear()
+            self.send_json(200, {"ok": True})
             return
 
         self.send_json(404, {"error": "not_found"})
 
-    def do_DELETE(self):
-        parsed = urlparse(self.path)
-        if parsed.path != "/student":
+    def do_PUT(self):
+        if urlparse(self.path).path != "/state":
             self.send_json(404, {"error": "not_found"})
             return
-        from urllib.parse import parse_qs
-        sid = parse_qs(parsed.query).get("id", [""])[0].strip()
-        if not sid:
-            self.send_json(400, {"error": "missing_student_id"})
+        try:
+            request = self.read_json()
+            incoming = clean_game_state(request.get("db"))
+            expected_revision = int(request.get("revision"))
+        except (ValueError, TypeError) as exc:
+            self.send_json(400, {"error": str(exc)})
             return
+
         with connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT payload, revision FROM game_state WHERE id=1"
+            ).fetchone()
+            current = json.loads(row["payload"])
+            revision = int(row["revision"])
+            if expected_revision != revision:
+                conn.rollback()
+                self.send_json(409, {
+                    "error": "revision_conflict",
+                    "revision": revision,
+                    "message": "The game was updated on another device. Reload before continuing."
+                })
+                return
+
+            if teacher_protected_change(current, incoming) and not teacher_token(self):
+                conn.rollback()
+                self.send_json(401, {"error": "teacher_auth_required"})
+                return
+
+            if new_pk_log_entries(current, incoming) and not pk_is_open():
+                conn.rollback()
+                self.send_json(403, {
+                    "error": "pk_closed",
+                    "message": "PK is available only from 8:00 AM to 5:35 PM Singapore time."
+                })
+                return
+
+            next_revision = revision + 1
             conn.execute(
-                "UPDATE students SET active=0, updated_at=? WHERE id=?",
-                (int(time.time()), sid)
+                "UPDATE game_state SET payload=?, revision=?, updated_at=? WHERE id=1",
+                (
+                    json.dumps(incoming, ensure_ascii=False, separators=(",", ":")),
+                    next_revision,
+                    int(time.time())
+                )
             )
-        self.send_json(200, {"ok": True})
+            conn.commit()
 
+        self.send_json(200, {
+            "ok": True,
+            "revision": next_revision,
+            "updated_at": int(time.time())
+        })
 
-def now_ms():
-    return int(time.time() * 1000)
+    def do_OPTIONS(self):
+        self.send_json(204, {})
 
 
 if __name__ == "__main__":
     initialise()
-    print("English Game score API listening on %s:%s" % (HOST, PORT), flush=True)
+    print("English Game API listening on %s:%s" % (HOST, PORT), flush=True)
     HTTPServer((HOST, PORT), Handler).serve_forever()
