@@ -83,6 +83,81 @@ def initialise():
             if not isinstance(seed, dict) or not isinstance(seed.get("students"), list):
                 raise RuntimeError("Seed backup missing or invalid: %s" % SEED_FILE)
             seed = clean_game_state(seed)
+
+            # Migrate the previous score-sync database when it exists. Its
+            # points and roster are newer than the checked-in JSON backup.
+            old_tables = set(row[0] for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall())
+            if "students" in old_tables:
+                old_students = conn.execute(
+                    "SELECT id, name, points, active FROM students"
+                ).fetchall()
+                if old_students:
+                    old_by_id = dict((str(row["id"]), row) for row in old_students)
+                    kept = []
+                    for student in seed.get("students", []):
+                        sid = str(student.get("id", ""))
+                        row = old_by_id.get(sid)
+                        if row is None or not row["active"]:
+                            continue
+                        student["name"] = row["name"]
+                        student["points"] = int(row["points"])
+                        kept.append(student)
+                    seed["students"] = kept
+
+                    # Preserve students added after the JSON backup was made.
+                    known = set(s.get("id") for s in seed["students"])
+                    for row in old_students:
+                        sid = str(row["id"])
+                        if row["active"] and sid not in known:
+                            seed["students"].append({
+                                "id": sid, "name": row["name"], "points": int(row["points"]),
+                                "avatar": {"char": "m1", "pet": "penguin", "bg": "sky",
+                                           "accs": {"head": None, "face": None, "neck": None},
+                                           "weapon": None, "png": "主角-拳",
+                                           "pngWeapon": None, "pngSkill": None},
+                                "owned": ["pet_penguin", "png_主角-拳", "png_欧阳雪"],
+                                "equipped": {"pet": "pet_penguin"},
+                                "petFeed": {"lv": 0, "progress": 0}, "petEvo": False,
+                                "stats": {"rounds": 0, "correct": 0, "total": 0,
+                                          "perfect": {"w": 0, "r": 0, "g": 0},
+                                          "streak": 0, "lastPlay": "", "roundLog": [],
+                                          "firstAcc": {}, "recentAcc": []},
+                                "daily": {"date": "", "earned": 0, "lost": 0,
+                                          "pkUsed": 0, "targets": {}},
+                                "weak": {}, "repeats": [], "mistakes": [], "badges": [],
+                                "pointLog": [], "pkWins": 0, "pkLosses": 0, "pkStreak": 0,
+                                "weekly": {"wk": "", "prog": {}, "claimed": {}},
+                                "wAffixes": {}, "arena": {}, "champSince": 0, "gender": "男"
+                            })
+
+                if "score_events" in old_tables:
+                    event_rows = conn.execute(
+                        "SELECT event_id, student_id, delta, reason, created_at "
+                        "FROM score_events ORDER BY created_at DESC"
+                    ).fetchall()
+                    student_map = dict((str(s.get("id")), s) for s in seed["students"])
+                    for event in event_rows:
+                        student = student_map.get(str(event["student_id"]))
+                        if student is None:
+                            continue
+                        logs = student.setdefault("pointLog", [])
+                        duplicate = any(
+                            int(log.get("t", 0)) == int(event["created_at"]) and
+                            int(log.get("d", 0)) == int(event["delta"]) and
+                            str(log.get("r", "")) == str(event["reason"])
+                            for log in logs
+                        )
+                        if not duplicate:
+                            logs.insert(0, {
+                                "t": int(event["created_at"]),
+                                "d": int(event["delta"]),
+                                "r": str(event["reason"]),
+                                "_syncId": "server-event:" + str(event["event_id"])
+                            })
+                        del logs[60:]
+
             conn.execute(
                 "INSERT INTO game_state (id, payload, revision, updated_at) VALUES (1, ?, 1, ?)",
                 (json.dumps(seed, ensure_ascii=False, separators=(",", ":")), int(time.time()))
