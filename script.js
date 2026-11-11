@@ -426,7 +426,7 @@ const typeName = t => t === 'team' ? '多人小组' : '独立小队';
 const dimName = d => d === 'personal' ? '个人分（本轮）' : d === 'honor' ? '金币'
   : d === 'cycle' ? '个人分（旧记录）' : '—';
 const dimTag = d => d === 'personal' ? 't-lilac' : d === 'honor' ? 't-gold' : d === 'cycle' ? 't-blue' : 't-lilac';
-const TITLES = {overview:'首页概览', quick:'快速加分台', score:'积分操作台', groups:'小组与小队', ranks:'排行榜', shop:'积分商城',
+const TITLES = {overview:'首页概览', quick:'快速加分台', score:'积分操作台', groups:'小组与小队', ranks:'排行榜', shop:'积分商城', games:'游戏中心',
   wheel:'幸运转盘', wishes:'许愿池', archive:'存档与统计', settings:'工作台设置', student:'学生中心'};
 
 function rankRow(no, name, meta, pts, unit, right){
@@ -1029,6 +1029,23 @@ function renderShop(){
   '<div class="card card--scroll"><div class="card-head"><h3 class="card-title">' + svg(I.archive) + '兑换记录（永久留存）</h3></div>' + table + '</div>';
 }
 
+/* ═══════════════ 游戏中心 ═══════════════ */
+function renderGames(){
+  const games = [
+    {name:'英语训练营',desc:'英语词汇与知识闯关练习',detail:'在互动题目中练习英语，挑战自己的知识掌握程度。',href:'games/english/english.html',icon:'📚',theme:'english'},
+    {name:'中国省份拼图',desc:'中国 34 个省级行政区地图拼图',detail:'把省份碎片拖回正确位置，完成中国地图。',href:'games/china-province-puzzle/index.html',icon:'🗺️',theme:'china'}
+  ];
+  return '<div class="card card--scroll"><div class="card-head"><div><h3 class="card-title">' + svg(I.sparkle) + '游戏中心</h3>' +
+    '<p class="card-sub">选择一款游戏，在新标签页中打开</p></div><span class="tag t-blue">2 款游戏</span></div>' +
+    '<div class="shop-grid game-grid">' + games.map(function(g){
+      return '<a class="shop-card game-card" href="' + g.href + '" target="_blank" rel="noopener noreferrer">' +
+        '<div class="shop-img game-cover ' + g.theme + '"><span aria-hidden="true">' + g.icon + '</span></div>' +
+        '<div class="shop-body"><div class="shop-name">' + g.name + '</div><div class="stu-meta">' + g.desc + '</div>' +
+        '<div class="game-description">' + g.detail + '</div></div>' +
+        '<div class="game-card-foot"><span>打开游戏</span><span aria-hidden="true">↗</span></div></a>';
+    }).join('') + '</div></div>';
+}
+
 /* ═══════════════ ⑥ 幸运转盘 ═══════════════ */
 let wheelRot = 0, spinning = false;
 function wheelSVG(prizes, rot){
@@ -1479,12 +1496,12 @@ function renderStudent(){
 
 const views = {
   overview: renderOverview, quick: renderQuick, score: renderScore, groups: renderGroups, ranks: renderRanks,
-  shop: renderShop, wheel: renderWheel, wishes: renderWishes, archive: renderArchive,
+  shop: renderShop, games: renderGames, wheel: renderWheel, wishes: renderWishes, archive: renderArchive,
   settings: renderSettings, student: renderStudent
 };
-const NAV_ICON = {overview:I.home, quick:I.sparkle, score:I.scale, groups:I.users, ranks:I.trophy, shop:I.gift,
+const NAV_ICON = {overview:I.home, quick:I.sparkle, score:I.scale, groups:I.users, ranks:I.trophy, shop:I.gift, games:I.sparkle,
   wheel:I.wheel, wishes:I.wish, archive:I.archive, settings:I.gear, student:I.eye};
-const NAV_LABEL = {overview:'首页概览', quick:'快速加分台', score:'积分操作台', groups:'小组与小队', ranks:'排行榜', shop:'积分商城',
+const NAV_LABEL = {overview:'首页概览', quick:'快速加分台', score:'积分操作台', groups:'小组与小队', ranks:'排行榜', shop:'积分商城', games:'游戏中心',
   wheel:'幸运转盘', wishes:'许愿池', archive:'存档与统计', settings:'工作台设置', student:'学生中心'};
 let currentView = 'overview';
 let mode = 'student';
