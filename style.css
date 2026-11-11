@@ -717,3 +717,15 @@ body:has(.sidebar.open),body:has(.modal-mask:not(.hidden)){overflow:hidden}
   .wish-ribbon svg{stroke:#333!important}
   a{text-decoration:none;color:#333}
 }
+
+
+/* 游戏中心卡片：沿用积分商城卡片的视觉语言 */
+.game-card{color:inherit;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.game-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--gold)}
+.game-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.game-cover{height:170px;position:relative}
+.game-cover span{font-size:76px;line-height:1;filter:drop-shadow(0 8px 8px rgba(40,30,20,.14))}
+.game-cover.english{background:linear-gradient(135deg,#e8e7f5,#f8efdc)}
+.game-cover.china{background:linear-gradient(135deg,#e3efe5,#f7ead4)}
+.game-description{font-size:13.5px;color:var(--muted);line-height:1.65}
+.game-card-foot{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 16px;border-top:1px solid var(--line);font-size:14px;font-weight:800;color:var(--brand)}
