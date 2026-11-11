@@ -27,7 +27,7 @@
 <script>
 (function(){
 "use strict";
-var DATA_URL="https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json";
+var DATA_URL="./maps.json";
 var names=["安徽","福建","甘肃","广东","贵州","海南","河北","黑龙江","河南","湖北","湖南","江苏","江西","吉林","辽宁","青海","陕西","山东","山西","四川","云南","浙江","台湾","广西","内蒙古","宁夏","西藏","新疆","北京","重庆","上海","天津","香港","澳门"];
 var colours=["#f4c7a1","#b9d8c6","#d7c5e8","#f0d58d","#a9d4df","#efb7b2","#c6d9a8","#e7c1d3","#b6c6e8","#e8c99f","#b5d8ce","#e6b8a8","#c7d9a1","#d8c3a5","#b4d3df","#e8c5a8","#c4c7e4","#f0d09e","#afd4c1","#e5b8c7","#c2d9e8","#ead3a1","#e8b9a9","#b9d9c4","#d7c5a9","#c5d7e8","#e8d2a1","#b8d4cb","#e7bda8","#c7d4a6","#d4c1e8","#b6d7d8","#f0c5a2","#d8c6a8"];
 var app=document.getElementById("app"),features=[],byName={},placed={},projection,path,mapSvg,mapGroup,geoCollection,viewW=900,viewH=650,elapsed=0,startAt=0,timerId=null,paused=false,drag=null,zoomScale=1,zoomX=0,zoomY=0,soundOn=false,audioCtx=null,best=0;
