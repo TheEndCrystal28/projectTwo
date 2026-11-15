@@ -3956,7 +3956,7 @@ async function init(){
       n.innerHTML = svg(I.lock) + '<span>当前页面已连接到本机 SQLite 服务，数据不再只存在浏览器缓存中。</span>';
     }else if(n){
       n.classList.remove('hidden');
-      n.innerHTML = svg(I.lock) + '<span>数据由本地 / 服务器 SQLite 保存。</span>';
+      n.innerHTML = svg(I.lock) + '<span>数据由服务器保存。</span>';
     }
     try{ currentStudentId = localStorage.getItem('twb:' + WORKBENCH_ID + ':studentId') || ''; }catch(e){}
     const r = activeRound(); if(r) rankRoundId = r.id;
