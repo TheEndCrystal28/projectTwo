@@ -463,7 +463,6 @@ function renderOverview(){
       data.groups.filter(g => !g.archived && g.type === 'solo').length + ' 支独立小队分开排名，公平 PK</p>' +
       '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:20px">' +
         '<button class="btn btn-gold btn-lg" data-act="go" data-view="quick">' + svg(I.sparkle) + '快速加分台</button>' +
-        '<button class="btn btn-lg" data-act="shotOpen">' + svg(I.camera) + '拍照识别加分</button>' +
         '<button class="btn btn-lg" data-act="importScore">' + svg(I.upload) + '上传表格批量加分</button>' +
       '</div>' +
     '</div>' +
@@ -701,7 +700,6 @@ function renderQuick(){
         ? '<button class="qbtn sm on" data-act="qmode" data-v="0" title="退出多选，回到「点谁给谁记分」">' + svg(I.refresh) + '退出多选</button>'
         : '<button class="qbtn sm" data-act="qmode" data-v="1" title="勾选多名学生，一次提交">多选批量</button>') +
       '<button class="qbtn sm" data-act="importScore">' + svg(I.upload) + '粘贴一整批</button>' +
-      '<button class="qbtn sm" data-act="shotOpen">' + svg(I.camera) + '拍照识别</button>' +
     '</div>' +
     '<div class="qsimple" style="padding-top:2px">' +
       '<span class="muted" style="font-size:13.5px"><b>最推荐 · 直接填分：</b>每张学生卡片下都有一个「填分」框，' +
@@ -728,7 +726,6 @@ function renderQuick(){
       '<input id="qSearch" placeholder="搜索姓名或小组" value="' + esc(qk.kw) + '" style="width:190px;height:50px;' +
       'border:1px solid var(--line);border-radius:15px;padding:0 16px;font-size:15.5px;font-family:inherit">' +
       '<button class="qbtn sm" data-act="importScore">' + svg(I.upload) + '上传表格批量加分</button>' +
-      '<button class="qbtn sm" data-act="shotOpen">' + svg(I.camera) + '拍照识别加分</button>' +
       '<button class="qbtn sm" data-act="avatar">' + svg(I.camera) + '学生头像</button>' +
       '<button class="qbtn sm" data-act="qreset">' + svg(I.refresh) + '恢复默认</button></div>' +
     '<div class="q-summary">' + qkSummaryHTML() + '</div></details>';
@@ -3378,71 +3375,6 @@ document.addEventListener('click', e => {
       break;
     }
     case 'importScore': importModal('score'); break;
-    case 'shotOpen': openShotModal(); break;
-    case 'shotCamera': shotPickFile(true); break;
-    case 'shotPick': shotPickFile(false); break;
-    case 'shotRun': shotRun(); break;
-    case 'shotGotoText': {
-      if(!shot) shot = {dataUrl:'', text:'', items:null, busy:false, note:'', dims:{honor:true, personal:false}, amount:2, sign:1, tab:'text'};
-      shot.tab = 'text';
-      renderShotModal();
-      setTimeout(() => { const t = document.getElementById('shotText'); if(t) t.focus(); }, 120);
-      break;
-    }
-    case 'shotLoadMyRoster': {
-      if(!shot) return;
-      shot.text = data.students.map(s => s.name + ' ').join('\n');
-      if(shot.dims.honor === false && shot.dims.personal === false) shot.dims.honor = true;
-      const t = document.getElementById('shotText'); if(t) t.value = shot.text;
-      toast('已载入全班 ' + data.students.length + ' 人，对着照片把分值填在每个名字后面');
-      break;
-    }
-    case 'shotAddRow': shotAppendRow(); break;
-    case 'shotClear': shot = null; openShotModal(); break;
-    case 'shotDim': shot.dims[d.k] = !shot.dims[d.k]; renderShotModal(); break;
-    case 'shotUseCand': {
-      const it = shot.items[parseInt(d.i, 10)]; if(!it) break;
-      const s = stud(d.sid); if(!s) break;
-      it.id = s.sid; it.name = s.name; it.ok = true; it.hit = 'manual'; it.cands = [];
-      renderShotModal(); toast('已选为「' + s.name + '」'); break;
-    }
-    case 'shotDropBad': {
-      const keep = shot.items.filter(i => i.ok && i.id);
-      const drop = shot.items.length - keep.length;
-      shot.items = keep; renderShotModal();
-      toast(drop ? '已删掉 ' + drop + ' 行未匹配的' : '没有需要删除的行');
-      break;
-    }
-    case 'shotAsText': {
-      const t = shot.items.map(i => (i.name || i.raw || '') + ' ' + (i.delta == null ? '' : fmtPts(i.delta)) +
-        (i.reason ? ' ' + i.reason : '')).filter(x => x.trim()).join('\n');
-      shot.text = t; shot.items = null; renderShotModal();
-      toast('已转成文本，可继续手动修改后点「解析预览」');
-      break;
-    }
-    case 'shotParse': {
-      const ta = $('#shotText');
-      if(ta) shot.text = ta.value;
-      shot.items = shotItemsFromText(shot.text);
-      if(!shot.items.length) toast('没解析到有效数据，请检查每行格式', 'warn');
-      else {
-        const okN = shot.items.filter(i => i.ok).length;
-        toast('解析出 ' + shot.items.length + ' 行，已匹配 ' + okN + ' 行，请核对', 'gold');
-      }
-      renderShotModal(); break;
-    }
-    case 'shotCommit': shotCommit(); break;
-    case 'shotTab': {
-      shot.tab = d.v === 'text' ? 'text' : 'photo';
-      if(d.v === 'text' && shot.items){
-        shot.text = shot.items.map(i => (i.name || i.raw || '') + ' ' + (i.delta == null ? '' : fmtPts(i.delta)) +
-          (i.reason ? ' ' + i.reason : '')).filter(x => x.trim()).join('\n');
-        shot.items = null;
-      }else if(d.v === 'photo' && !shot.items){
-        shot.items = null;
-      }
-      renderShotModal(); break;
-    }
     case 'importRoster': importModal('roster'); break;
     case 'avatar': avatarModal(); break;
     case 'impTab': imp.kind = d.v; imp.items = null; imp.err = ''; renderImportModal(); break;
@@ -3659,12 +3591,6 @@ document.addEventListener('change', e => {
     }, 120);
     return;
   }
-  if(raw && (raw.id === 'shotCam' || raw.id === 'shotFile')){
-    const f = raw.files && raw.files[0];
-    raw.value = '';
-    if(f) shotOnFile(f);
-    return;
-  }
   const el = e.target.closest('[data-act]');
   if(!el) return;
   const act = el.dataset.act, d = el.dataset;
@@ -3741,11 +3667,6 @@ document.addEventListener('input', e => {
     imp.size = Math.max(2, Math.min(10, parseInt(el.value || '5', 10) || 5));
   }else if(el.id === 'impText'){
     imp.text = el.value;
-  }else if(el.id === 'shotText'){
-    if(shot) shot.text = el.value;
-  }else if(el.id === 'shotAmt'){
-    const v = parsePts(el.value);
-    if(shot) shot.amount = isFinite(v) ? Math.max(0.1, Math.min(999, v)) : 0.1;
   }else if(el.dataset && el.dataset.qfill){
     /* 卡片「直接填最终分数」：实时标出「有改动 / 已一致」，并切换「改」按钮可用状态 */
     fillDirty(el);
@@ -3766,42 +3687,7 @@ document.addEventListener('input', e => {
     if(ss) ss.note = el.value;
   }else if(el.dataset && el.dataset.grid){
     markGridDirty();
-  }else if(el.dataset && el.dataset.f && shot && shot.items){
-    /* 识别结果表格里的就地编辑：改完立刻校验匹配，不用重新识别 */
-    const i = parseInt(el.dataset.i, 10), it = shot.items[i];
-    if(it){
-      if(el.dataset.f === 'name'){
-        const m = matchTarget(el.value);
-        it.name = el.value; it.raw = el.value;
-        if(m.target === 'student' && (m.level === 'exact' || m.level === 'surname' || m.level === 'fuzzy')){
-          it.target = 'student'; it.id = m.sid; it.name = m.name; it.ok = true; it.hit = m.level; it.cands = [];
-        }else if(m.target === 'group'){
-          it.target = 'group'; it.id = m.gid; it.name = m.name; it.ok = true; it.hit = 'group'; it.cands = [];
-        }else{
-          it.target = 'student'; it.id = ''; it.ok = false; it.hit = 'none'; it.cands = m.cands || [];
-        }
-        const tr = el.closest('tr'), cell = tr ? tr.lastElementChild : null;
-        if(cell){
-          cell.innerHTML = it.ok
-            ? (it.hit === 'exact' ? '<span class="tag t-green">精确匹配</span>'
-               : it.hit === 'group' ? '<span class="tag t-gold">整组 / 整队</span>'
-               : it.hit === 'surname' ? '<span class="tag t-blue">同姓匹配</span>'
-               : '<span class="tag t-amber">字形相近</span>')
-            : ((it.cands && it.cands.length)
-                ? '<span class="tag t-gray">需确认</span><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
-                  it.cands.map(c => '<button class="btn btn-sm" data-act="shotUseCand" data-i="' + i + '" data-sid="' + c.sid + '">' +
-                  esc(c.name) + ' ·' + Math.round(c.score * 100) + '%</button>').join('') + '</div>'
-                : '<span class="tag t-gray">未找到</span>');
-        }
-        const tgt = $('#shotOkCount');
-        if(tgt) tgt.textContent = shot.items.filter(x => x.ok && x.id).length;
-      }else if(el.dataset.f === 'delta'){
-        const v = parsePts(el.value);
-        it.delta = isFinite(v) && v !== 0 ? r1(v) : r1(shot.amount || 2);
-      }else if(el.dataset.f === 'reason'){
-        it.reason = el.value;
-      }
-    }
+
   }
 });
 
