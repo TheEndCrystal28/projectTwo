@@ -1060,8 +1060,29 @@ function wheelSVG(prizes, rot){
       x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="' + cols[i % cols.length] + '" stroke="#E3D8C1" stroke-width="1.5"/>';
     const mid = (i*seg + seg/2 - 90) * Math.PI/180;
     const lx = cx + R*0.63*Math.cos(mid), ly = cy + R*0.63*Math.sin(mid);
+    /* 按扇区宽度自动换行，避免长奖项名称越过扇区边界 */
+    const labelChars = Array.from(String(p.name || ''));
+    const fontSize = n > 10 ? 10 : n > 7 ? 11 : 13;
+    const chord = 2 * R * 0.63 * Math.sin((seg * Math.PI / 180) / 2);
+    const maxChars = Math.max(2, Math.floor(chord / (fontSize * 1.08)));
+    const maxLines = 4;
+    const lines = [];
+    for(let j = 0; j < labelChars.length && lines.length < maxLines; j += maxChars){
+      lines.push(labelChars.slice(j, j + maxChars).join(''));
+    }
+    if(labelChars.length > maxChars * maxLines){
+      const last = Array.from(lines[maxLines - 1]);
+      last[last.length - 1] = '…';
+      lines[maxLines - 1] = last.join('');
+    }
+    const lineHeight = fontSize * 1.12;
+    const firstY = -((lines.length - 1) * lineHeight) / 2;
+    const tspans = lines.map((line,j) =>
+      '<tspan x="0" y="' + (firstY + j * lineHeight).toFixed(1) + '">' + esc(line) + '</tspan>'
+    ).join('');
     parts += '<g transform="translate(' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ') rotate(' + (i*seg + seg/2) + ')">' +
-      '<text text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="#241F2E">' + esc(p.name.slice(0,6)) + '</text></g>';
+      '<title>' + esc(p.name) + '</title>' +
+      '<text text-anchor="middle" dominant-baseline="middle" font-size="' + fontSize + '" font-weight="700" fill="#241F2E">' + tspans + '</text></g>';
   });
   return '<svg viewBox="0 0 340 340" class="wheel-svg">' +
     '<g style="transform-box:view-box;transform-origin:170px 170px;transform:rotate(' + rot + 'deg);transition:transform 4s cubic-bezier(.16,.72,.25,1)">' +
