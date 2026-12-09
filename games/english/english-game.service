@@ -13,7 +13,7 @@ Group=www-data
 StateDirectory=english-game
 StateDirectoryMode=0750
 Environment=ENGLISH_GAME_DB=/var/lib/english-game/english_game.db
-Environment=ENGLISH_GAME_SEED=/var/www/html/games/english/英语训练营备份_2026-11-10.json
+Environment="ENGLISH_GAME_SEED=/var/www/html/games/english/英语训练营备份_2026-12-09 (1).json"
 Environment=ENGLISH_GAME_HOST=127.0.0.1
 Environment=ENGLISH_GAME_PORT=8001
 NoNewPrivileges=true

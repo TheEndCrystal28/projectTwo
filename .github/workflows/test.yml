@@ -13,5 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: python3 -m py_compile server.py test_server.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 -m py_compile server.py test_server.py games/english/english_server.py
       - run: python3 test_server.py
+      - run: python3 -c "import re; s=open('games/english/english.html', encoding='utf-8').read(); m=re.search(r'<script>(.*?)</script>', s, re.S); assert m, 'inline game script not found'; open('/tmp/english-game.js', 'w', encoding='utf-8').write(m.group(1))"
+      - run: node --check /tmp/english-game.js

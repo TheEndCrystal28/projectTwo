@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent
 SEED_FILE = Path(os.environ.get(
     "ENGLISH_GAME_SEED",
-    str(ROOT / "英语训练营备份_2026-11-10.json")
+    str(ROOT / "英语训练营备份_2026-12-09 (1).json")
 ))
 DB_FILE = Path(os.environ.get(
     "ENGLISH_GAME_DB",
