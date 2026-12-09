@@ -3347,10 +3347,11 @@ function teacherHelp(){
   return '<div class="panel"><h2>使用说明</h2>'+
   '<h3>日常使用（三步）</h3><div class="mini">① 学生在首页点击自己的头像 → ② 选择模块完成一轮练习 → ③ 结算后点「换人」下一位同学继续。</div>'+
   '<h3 class="mt">v16 练习与成长</h3><div class="mini">语法填空每轮60秒；单词、课文背诵、综合练习每轮20秒；弱点特训不限时。普通练习答错后点击「看懂了，继续」，倒计时仍按整轮计算。累计经验决定等级，购物不降级；积分余额用于消费；本季学习榜只计有效学习所得。旧档起始经验与当季学习所得按可恢复流水估算，已有物品与往季荣誉保留。</div>'+
-  '<h3 class="mt">三条使用纪律（很重要）</h3><div class="mini">① 不要改 HTML 文件名、不要移动文件位置；<br>② 不要用无痕/隐私模式打开本页面；<br>③ 不要在这台浏览器的设置里点「清除浏览数据」。<br>以上任何一条都可能导致学生档案丢失，请每周在「数据安全」里导出一次备份。</div>'+
-  '<h3 class="mt">版本更新</h3><div class="mini">网站更新 = 用新文件覆盖旧文件（同名同位置），学生数据自动保留；系统内置数据版本号，新版本会自动升级旧数据结构。更新前先导出备份最稳妥。</div>'+
-  '<h3 class="mt">内容维护</h3><div class="mini">「题库管理」逐条添加或批量导入 JSON 题目；「练习配置」可随时调整题量、封顶、PK 与擂台参数，考前可一键关闭 PK/擂台。</div>'+
-  '<h3 class="mt">教师口令</h3><div class="mini">默认 1234。修改口令：</div><button class="btn small mt" onclick="tChangePass()">修改口令</button></div>';
+  '<h3 class="mt">数据同步与安全</h3><div class="mini">学生档案、积分、题库、商店和设置保存在服务器 SQLite 数据库中，联网设备自动同步。请保持网络连接；看到保存失败或版本冲突提示时，不要继续在其他设备修改，先刷新并确认最新数据。每周以及导入恢复前，都应在「数据安全」中导出 JSON 备份。</div>'+
+  '<h3 class="mt">教师权限</h3><div class="mini">修改名单、题库、商店和练习配置需要教师登录。学生答题与普通学习记录会自动保存。教师口令由服务器验证和保存，可在此修改。</div>'+
+  '<h3 class="mt">版本更新</h3><div class="mini">更新前先导出全部数据备份。部署新版本时替换 english.html 及其配套资源文件夹；不要删除服务器上的 /var/lib/english-game/english_game.db。</div>'+
+  '<h3 class="mt">内容维护</h3><div class="mini">「题库管理」逐条添加或批量导入 JSON 题目；「练习配置」可调整题量、封顶、PK 与擂台参数，考前可一键关闭 PK/擂台。</div>'+
+  '<button class="btn small mt" onclick="tChangePass()">修改教师口令</button></div>';
 }
 function tChangePass(){
   const n=prompt('请输入新的 4 位数字口令：');
