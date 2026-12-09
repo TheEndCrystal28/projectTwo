@@ -1,0 +1,6 @@
+SheetJS Community Edition 0.20.3
+来源：https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
+许可证来源：https://cdn.sheetjs.com/xlsx-0.20.3/package/LICENSE
+SHA256：cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41
+下载日期：2026-12-08
+保持上游文件原样；用于离线Excel名单导入。许可证见SheetJS-LICENSE.txt。
