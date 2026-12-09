@@ -272,8 +272,8 @@ body[data-view='teacher'] .game-main{max-width:none}.teacher-layout{display:grid
 <script>
 "use strict";
 /* ============================================================
-   英语训练营 · 单文件本地版 v16（逻辑修复与课堂成长规则）
-   数据全部存于本机浏览器 localStorage，不联网。
+   英语训练营 · 服务器版 v16（课堂成长规则与江湖 UI）
+   学生档案和游戏进度通过 /english-api 与服务器 SQLite 同步。
    ============================================================ */
 
 /* ---------- 1. 像素精灵引擎 ---------- */
@@ -840,7 +840,7 @@ function serverSaveDB(){
     if(e.message==='conflict'){serverConflict=true;toast('另一台设备已更新游戏数据。为防止覆盖，请刷新页面后继续。');}
     else if(e.message==='teacher_auth_required'){toast('需要教师权限才能保存名单、题库或设置变更。请登录教师端后重试。');}
     else if(e.message==='pk_closed'||e.message==='pk_disabled'){serverConflict=true;toast('PK 当前不可结算。请刷新页面恢复服务器数据。');}
-    else{toast('服务器暂时无法保存，修改仍保留在当前页面；请检查网络后重试。');}
+    else{toast('服务器暂时无法保存，修改仍保留在当前页面；正在等待重试。');setTimeout(function(){if(serverDirty&&!serverConflict&&!serverSaveBusy)serverSaveDB();},4000);}
   });
 }
 function saveDB(){
@@ -3317,7 +3317,7 @@ function dl(name,content,type){
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},300);
 }
 function tExport(){if(storageLocked){exportPreserved();return;}const copy=JSON.parse(JSON.stringify(DB));if(copy.settings)delete copy.settings.teacherPass;dl('英语训练营备份_'+todayStr()+'.json',JSON.stringify(copy));toast('服务器数据备份已导出');}
-function tArchive(){if(storageLocked){exportPreserved();return;}dl('英语训练营归档_'+todayStr()+'.json',JSON.stringify(DB));toast('归档已导出，可放心开启新学期');}
+function tArchive(){if(storageLocked){exportPreserved();return;}const copy=JSON.parse(JSON.stringify(DB));if(copy.settings)delete copy.settings.teacherPass;dl('英语训练营归档_'+todayStr()+'.json',JSON.stringify(copy));toast('归档已导出，可放心开启新学期');}
 function tImportFile(inp){
   const f=inp.files[0];if(!f)return;
   const rd=new FileReader();rd.onload=()=>{
