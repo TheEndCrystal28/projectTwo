@@ -30,6 +30,7 @@ DB_PATH = Path(os.environ.get("MAGIC_REWARDS_DB", Path(__file__).with_name("magi
 ROOT = Path(__file__).resolve().parent
 AUTH_PATH = Path(os.environ.get("MAGIC_REWARDS_AUTH", str(DB_PATH.with_name("teacher-auth.json"))))
 SESSION_COOKIE = "__Host-MagicRewardsSession"
+HTTP_SESSION_COOKIE = "MagicRewardsSession"
 SESSION_TTL = 8 * 60 * 60
 SESSIONS = {}
 LOGIN_FAILS = {}
@@ -230,12 +231,33 @@ def save_password_hash(encoded):
         pass
 
 
+def request_scheme(handler):
+    # Nginx terminates TLS and forwards the original scheme in this header.
+    proto = handler.headers.get("X-Forwarded-Proto", "http").split(",", 1)[0].strip().lower()
+    return "https" if proto == "https" else "http"
+
+
+def session_cookie_name(handler):
+    # The __Host- prefix is accepted only for Secure cookies. Use a separate
+    # name on HTTP so an insecure cookie cannot shadow or replace the HTTPS one.
+    return SESSION_COOKIE if request_scheme(handler) == "https" else HTTP_SESSION_COOKIE
+
+
+def session_cookie_header(handler, token, max_age=SESSION_TTL):
+    name = session_cookie_name(handler)
+    secure = "; Secure" if name == SESSION_COOKIE else ""
+    return "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d%s" % (
+        name, token, max_age, secure
+    )
+
+
 def session_from_request(handler):
     raw = handler.headers.get("Cookie", "")
+    expected_name = session_cookie_name(handler)
     token = None
     for part in raw.split(";"):
         name, sep, value = part.strip().partition("=")
-        if sep and name == SESSION_COOKIE:
+        if sep and name == expected_name:
             token = value
             break
     if not token:
@@ -250,14 +272,11 @@ def session_from_request(handler):
 
 
 def set_session_cookie(handler, token):
-    proto = handler.headers.get("X-Forwarded-Proto", "http").lower()
-    secure = "; Secure" if proto == "https" else ""
-    handler.send_header("Set-Cookie", "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d%s" %
-                        (SESSION_COOKIE, token, SESSION_TTL, secure))
+    handler.send_header("Set-Cookie", session_cookie_header(handler, token))
 
 
 def clear_session_cookie(handler):
-    handler.send_header("Set-Cookie", "%s=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0" % SESSION_COOKIE)
+    handler.send_header("Set-Cookie", session_cookie_header(handler, "", 0))
 
 
 def require_teacher(handler):
@@ -699,18 +718,19 @@ class Handler(SimpleHTTPRequestHandler):
                     return
                 token = secrets.token_urlsafe(32)
                 SESSIONS[token] = {"created": time.time(), "expires": time.time() + SESSION_TTL}
-                cookie = "%s=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d; Secure" % (SESSION_COOKIE, token, SESSION_TTL)
+                cookie = session_cookie_header(self, token)
                 con.close()
                 json_response(self, 200, {"ok": True, "authenticated": True}, [("Set-Cookie", cookie)])
                 return
 
             if path == "/api/auth/logout":
                 raw = self.headers.get("Cookie", "")
+                expected_cookie_name = session_cookie_name(self)
                 for part in raw.split(";"):
                     name, sep, value = part.strip().partition("=")
-                    if sep and name == SESSION_COOKIE:
+                    if sep and name == expected_cookie_name:
                         SESSIONS.pop(value, None)
-                cookie = "%s=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0" % SESSION_COOKIE
+                cookie = session_cookie_header(self, "", 0)
                 con.close()
                 json_response(self, 200, {"ok": True, "authenticated": False}, [("Set-Cookie", cookie)])
                 return
