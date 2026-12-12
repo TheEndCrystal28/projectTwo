@@ -1,4 +1,7 @@
-# Add these location blocks inside the existing HTTPS server block.
+# Add these location blocks inside BOTH the HTTP and HTTPS server blocks.
+# Keep the same-origin /api/ and /english-api/ paths on both protocols.
+# The X-Forwarded-Proto header below lets the backend choose the matching cookie.
+# Do not redirect the HTTP server to HTTPS if you intend to serve the app over HTTP.
 # Nginx continues serving index.html/style.css/script.js as static files.
 
 # Main Magic Rewards API.

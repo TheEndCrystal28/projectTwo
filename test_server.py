@@ -1,10 +1,134 @@
 #!/usr/bin/env python3
 """Small SQLite/API regression test for the migration layer."""
+import http.cookiejar
 import json
+import ssl
+import subprocess
 import tempfile
+import threading
+import urllib.request
 from pathlib import Path
 
 import server
+
+def test_http_https_auth_cookies():
+    """Exercise real HTTP and TLS requests through the same API handler."""
+    old_db = server.DB_PATH
+    old_auth = server.AUTH_PATH
+    old_sessions = dict(server.SESSIONS)
+    httpd = None
+    httpsd = None
+    threads = []
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        server.DB_PATH = root / "auth-test.db"
+        server.AUTH_PATH = root / "teacher-auth.json"
+        server.SESSIONS.clear()
+        con = server.connect()
+        server.seed_defaults(con)
+        con.close()
+        server.AUTH_PATH.write_text(json.dumps({
+            "version": 1,
+            "passwordHash": server.hash_password("test-password-123")
+        }), encoding="utf-8")
+
+        cert = root / "localhost.pem"
+        key = root / "localhost-key.pem"
+        subprocess.run([
+            "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+            "-keyout", str(key), "-out", str(cert), "-days", "1",
+            "-subj", "/CN=localhost"
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        try:
+            httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+            httpsd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+            tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            tls.load_cert_chain(str(cert), str(key))
+            httpsd.socket = tls.wrap_socket(httpsd.socket, server_side=True)
+
+            for daemon in (httpd, httpsd):
+                thread = threading.Thread(target=daemon.serve_forever)
+                thread.daemon = True
+                thread.start()
+                threads.append(thread)
+
+            jar = http.cookiejar.CookieJar()
+            context = ssl._create_unverified_context()
+            opener = urllib.request.build_opener(
+                urllib.request.HTTPCookieProcessor(jar),
+                urllib.request.HTTPSHandler(context=context)
+            )
+            test_cases = [
+                ("http", httpd.server_address[1], "MagicRewardsSession", False),
+                ("https", httpsd.server_address[1], "__Host-MagicRewardsSession", True),
+            ]
+
+            # Log in through both protocols using one cookie jar, as a browser
+            # would for the same hostname. The cookies must remain independent.
+            for scheme, port, expected_name, expected_secure in test_cases:
+                base = "%s://localhost:%d" % (scheme, port)
+                login = urllib.request.Request(
+                    base + "/api/auth/login",
+                    data=json.dumps({"password": "test-password-123"}).encode("utf-8"),
+                    headers={"Content-Type": "application/json", "X-Forwarded-Proto": scheme},
+                    method="POST"
+                )
+                with opener.open(login, timeout=5) as response:
+                    assert response.status == 200
+                    assert json.loads(response.read().decode("utf-8"))["authenticated"]
+
+                matching = [cookie for cookie in jar if cookie.name == expected_name]
+                assert len(matching) == 1, "wrong cookie name for %s" % scheme
+                assert matching[0].secure is expected_secure, "wrong Secure flag for %s" % scheme
+                assert matching[0].path == "/"
+
+            def check_status(scheme, port, expected):
+                status = urllib.request.Request(
+                    "%s://localhost:%d/api/auth/status" % (scheme, port),
+                    headers={"X-Forwarded-Proto": scheme}
+                )
+                with opener.open(status, timeout=5) as response:
+                    actual = json.loads(response.read().decode("utf-8"))["authenticated"]
+                assert actual is expected, "%s auth status was %s, expected %s" % (
+                    scheme, actual, expected
+                )
+
+            check_status("http", httpd.server_address[1], True)
+            check_status("https", httpsd.server_address[1], True)
+
+            # Logging out over HTTP must not revoke the separate HTTPS session.
+            for scheme, port in (("http", httpd.server_address[1]),
+                                 ("https", httpsd.server_address[1])):
+                logout = urllib.request.Request(
+                    "%s://localhost:%d/api/auth/logout" % (scheme, port),
+                    data=b"{}",
+                    headers={"Content-Type": "application/json", "X-Forwarded-Proto": scheme},
+                    method="POST"
+                )
+                with opener.open(logout, timeout=5) as response:
+                    assert response.status == 200
+                    assert not json.loads(response.read().decode("utf-8"))["authenticated"]
+                if scheme == "http":
+                    check_status("http", httpd.server_address[1], False)
+                    check_status("https", httpsd.server_address[1], True)
+                else:
+                    check_status("https", httpsd.server_address[1], False)
+
+        finally:
+            for daemon in (httpsd, httpd):
+                if daemon is not None:
+                    daemon.shutdown()
+                    daemon.server_close()
+            for thread in threads:
+                thread.join(timeout=5)
+            server.DB_PATH = old_db
+            server.AUTH_PATH = old_auth
+            server.SESSIONS.clear()
+            server.SESSIONS.update(old_sessions)
+
+    print("HTTP/HTTPS auth cookie tests: OK")
+
 
 def main():
     with tempfile.TemporaryDirectory() as td:
@@ -49,7 +173,9 @@ def main():
             con.close()
         finally:
             server.DB_PATH = old
+    test_http_https_auth_cookies()
     print("server tests: OK")
+
 
 if __name__ == "__main__":
     main()
