@@ -27,7 +27,10 @@ def test_http_https_auth_cookies():
         con = server.connect()
         server.seed_defaults(con)
         con.close()
-        server.save_password_hash(server.hash_password("test-password-123"))
+        server.AUTH_PATH.write_text(json.dumps({
+            "version": 1,
+            "passwordHash": server.hash_password("test-password-123")
+        }), encoding="utf-8")
 
         cert = root / "localhost.pem"
         key = root / "localhost-key.pem"
