@@ -50,17 +50,20 @@ def test_http_https_auth_cookies():
                 thread.start()
                 threads.append(thread)
 
+            jar = http.cookiejar.CookieJar()
+            context = ssl._create_unverified_context()
+            opener = urllib.request.build_opener(
+                urllib.request.HTTPCookieProcessor(jar),
+                urllib.request.HTTPSHandler(context=context)
+            )
             test_cases = [
                 ("http", httpd.server_address[1], "MagicRewardsSession", False),
                 ("https", httpsd.server_address[1], "__Host-MagicRewardsSession", True),
             ]
+
+            # Log in through both protocols using one cookie jar, as a browser
+            # would for the same hostname. The cookies must remain independent.
             for scheme, port, expected_name, expected_secure in test_cases:
-                jar = http.cookiejar.CookieJar()
-                context = ssl._create_unverified_context()
-                opener = urllib.request.build_opener(
-                    urllib.request.HTTPCookieProcessor(jar),
-                    urllib.request.HTTPSHandler(context=context)
-                )
                 base = "%s://localhost:%d" % (scheme, port)
                 login = urllib.request.Request(
                     base + "/api/auth/login",
@@ -77,17 +80,25 @@ def test_http_https_auth_cookies():
                 assert matching[0].secure is expected_secure, "wrong Secure flag for %s" % scheme
                 assert matching[0].path == "/"
 
+            def check_status(scheme, port, expected):
                 status = urllib.request.Request(
-                    base + "/api/auth/status",
+                    "%s://localhost:%d/api/auth/status" % (scheme, port),
                     headers={"X-Forwarded-Proto": scheme}
                 )
                 with opener.open(status, timeout=5) as response:
-                    assert json.loads(response.read().decode("utf-8"))["authenticated"], (
-                        "%s session cookie was not accepted" % scheme
-                    )
+                    actual = json.loads(response.read().decode("utf-8"))["authenticated"]
+                assert actual is expected, "%s auth status was %s, expected %s" % (
+                    scheme, actual, expected
+                )
 
+            check_status("http", httpd.server_address[1], True)
+            check_status("https", httpsd.server_address[1], True)
+
+            # Logging out over HTTP must not revoke the separate HTTPS session.
+            for scheme, port in (("http", httpd.server_address[1]),
+                                 ("https", httpsd.server_address[1])):
                 logout = urllib.request.Request(
-                    base + "/api/auth/logout",
+                    "%s://localhost:%d/api/auth/logout" % (scheme, port),
                     data=b"{}",
                     headers={"Content-Type": "application/json", "X-Forwarded-Proto": scheme},
                     method="POST"
@@ -95,11 +106,12 @@ def test_http_https_auth_cookies():
                 with opener.open(logout, timeout=5) as response:
                     assert response.status == 200
                     assert not json.loads(response.read().decode("utf-8"))["authenticated"]
+                if scheme == "http":
+                    check_status("http", httpd.server_address[1], False)
+                    check_status("https", httpsd.server_address[1], True)
+                else:
+                    check_status("https", httpsd.server_address[1], False)
 
-                with opener.open(status, timeout=5) as response:
-                    assert not json.loads(response.read().decode("utf-8"))["authenticated"], (
-                        "%s logout did not invalidate the session" % scheme
-                    )
         finally:
             for daemon in (httpsd, httpd):
                 if daemon is not None:
