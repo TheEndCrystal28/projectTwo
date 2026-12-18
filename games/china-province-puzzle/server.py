@@ -24,6 +24,7 @@ PORT = int(os.environ.get("PROVINCE_SERVER_PORT", "8765"))
 ROOMS = {}
 LOCK = threading.RLock()
 ROOM_TTL = 10 * 60
+PLAYER_TTL = 6
 PROVINCES = set([
     "安徽", "福建", "甘肃", "广东", "贵州", "海南", "河北", "黑龙江",
     "河南", "湖北", "湖南", "江苏", "江西", "吉林", "辽宁", "青海",
@@ -158,6 +159,8 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.send_json(403, {"error": "玩家身份验证失败。"})
                 viewer = token
             room["last_activity"] = time.time()
+            if viewer != "host":
+                player["last_seen"] = room["last_activity"]
             return self.send_json(200, room_snapshot(room, viewer))
 
     def do_POST(self):
@@ -229,7 +232,8 @@ class Handler(SimpleHTTPRequestHandler):
                     "name": name,
                     "placed_names": [],
                     "finished": False,
-                    "finish_seconds": None
+                    "finish_seconds": None,
+                    "last_seen": time.time()
                 }
                 return self.send_json(201, {
                     "player_id": player_id,
@@ -266,6 +270,7 @@ class Handler(SimpleHTTPRequestHandler):
                     if isinstance(name, str) and name in PROVINCES and name not in valid:
                         valid.append(name)
                 player["placed_names"] = valid
+                player["last_seen"] = time.time()
                 if len(valid) == len(PROVINCES) and not player["finished"]:
                     player["finished"] = True
                     player["finish_seconds"] = max(0, int(time.time() - room["started_at"]))
@@ -290,6 +295,10 @@ def expire_inactive_rooms(now=None):
     removed = []
     with LOCK:
         for code, room in list(ROOMS.items()):
+            for player_id, player in list(room["players"].items()):
+                if now - player.get("last_seen", now) > PLAYER_TTL:
+                    del room["players"][player_id]
+            update_room(room)
             if room["last_activity"] < cutoff:
                 del ROOMS[code]
                 removed.append(code)
@@ -298,7 +307,7 @@ def expire_inactive_rooms(now=None):
 
 def cleanup_rooms():
     while True:
-        time.sleep(30)
+        time.sleep(2)
         expire_inactive_rooms()
 
 
