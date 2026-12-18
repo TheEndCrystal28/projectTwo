@@ -38,7 +38,7 @@
 python3 games/china-province-puzzle/server.py
 ```
 
-默认监听 `0.0.0.0:8765`，并同时提供游戏静态文件和房间 API。房间状态保存在服务器内存中；服务器重启后，当前房间会消失。
+默认监听 `0.0.0.0:8765`，并同时提供游戏静态文件和房间 API。房间状态保存在服务器内存中；服务器重启后，当前房间会消失。房间在最后一次活动（创建、加入、轮询或提交进度）后 10 分钟自动过期。
 
 - 主持人打开 `http://HOST-IP:8765/games/china-province-puzzle/multiplayer.html`，设置时间并创建房间。
 - 玩家在同一局域网打开主持人提供的链接，或输入六位房间码和昵称。
@@ -49,3 +49,44 @@ python3 games/china-province-puzzle/server.py
 局域网内的其他设备需要使用运行服务器的电脑的局域网 IP，而不是 `localhost`。如需修改监听地址或端口，可设置 `PROVINCE_SERVER_HOST` 和 `PROVINCE_SERVER_PORT` 环境变量。
 
 直接打开 `index.html` 仍然是单人模式；多人模式必须通过上述 Python 服务器访问。
+
+
+### 公网部署（HTTPS）
+
+要让不同网络、不同地区的玩家都能加入，需要一台有公网 IP 的 Linux VPS 和一个指向它的域名。不要把 Python 的 8765 端口直接暴露到公网；让 Nginx 负责 HTTPS，并把请求转发到本机的 Python 服务。
+
+仓库提供了示例配置：
+
+- `deploy/province-puzzle.service.example`
+- `deploy/province-puzzle-nginx.conf.example`
+
+以 Ubuntu/Debian VPS、代码放在 `/opt/projectTwo`、域名为 `puzzle.example.com` 为例：
+
+1. 将域名的 DNS A 记录指向 VPS 公网 IPv4 地址（如有 IPv6，也配置 AAAA 记录），并把仓库部署到 `/opt/projectTwo`。
+2. 安装 Nginx 和 Certbot，然后复制 systemd 示例：
+
+   ```bash
+   sudo cp /opt/projectTwo/deploy/province-puzzle.service.example /etc/systemd/system/province-puzzle.service
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now province-puzzle
+   ```
+
+3. 将 Nginx 示例复制到 `/etc/nginx/sites-available/province-puzzle`，把 `server_name puzzle.example.com` 改成自己的域名，再启用它：
+
+   ```bash
+   sudo ln -s /etc/nginx/sites-available/province-puzzle /etc/nginx/sites-enabled/province-puzzle
+   sudo nginx -t
+   sudo systemctl reload nginx
+   ```
+
+4. 申请并启用 HTTPS 证书：
+
+   ```bash
+   sudo certbot --nginx -d puzzle.example.com
+   ```
+
+5. 在 VPS 防火墙和云服务安全组中只开放 TCP 80、443；不要开放 8765。systemd 服务只监听 `127.0.0.1:8765`。
+
+之后所有人访问 `https://puzzle.example.com/games/china-province-puzzle/multiplayer.html` 即可创建房间或加入房间。每个房间创建者都是该局主持人，只有该房间主持人能开始比赛。
+
+**部署限制：** 当前版本把房间存在单个 Python 进程的内存中，适合单台 VPS、单个服务进程。重启服务会清空房间；多实例负载均衡需要共享存储（例如 Redis），目前尚未实现。10 分钟是无活动超时，不是比赛时长上限；只要房间持续有活动，较长的比赛不会被清除。
