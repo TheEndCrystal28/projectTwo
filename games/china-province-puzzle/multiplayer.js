@@ -44,7 +44,7 @@ function poll(){
         }
         if(state.status==="running"){
             banner.textContent="Room "+room+" · "+timeText(state.remaining_seconds)+" remaining · "+state.finished_count+"/"+state.player_count+" finished";
-            if(!started&&typeof window.startProvinceGame==="function"){
+            if(!started&&window.PROVINCE_GAME_READY&&typeof window.startProvinceGame==="function"){
                 window.startProvinceGame();
                 started=true;
                 if(!restored&&state.your_placed_names&&state.your_placed_names.length&&typeof window.restoreProvinceGame==="function"){
