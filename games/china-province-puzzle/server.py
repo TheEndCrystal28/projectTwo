@@ -23,7 +23,7 @@ HOST = os.environ.get("PROVINCE_SERVER_HOST", "0.0.0.0")
 PORT = int(os.environ.get("PROVINCE_SERVER_PORT", "8765"))
 ROOMS = {}
 LOCK = threading.RLock()
-ROOM_TTL = 6 * 60 * 60
+ROOM_TTL = 10 * 60
 PROVINCES = set([
     "安徽", "福建", "甘肃", "广东", "贵州", "海南", "河北", "黑龙江",
     "河南", "湖北", "湖南", "江苏", "江西", "吉林", "辽宁", "青海",
@@ -111,7 +111,10 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def log_message(self, fmt, *args):
-        print("[province-server] " + (fmt % args))
+        message = fmt % args
+        if "/api/rooms/" in message and "?" in message:
+            message = message.split("?", 1)[0] + " [query redacted]"
+        print("[province-server] " + message)
 
     def send_json(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -282,7 +285,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def cleanup_rooms():
     while True:
-        time.sleep(300)
+        time.sleep(30)
         cutoff = time.time() - ROOM_TTL
         with LOCK:
             for code, room in list(ROOMS.items()):
