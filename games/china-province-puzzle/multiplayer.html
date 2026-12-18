@@ -25,32 +25,18 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <section class="panel">
   <div class="muted" style="font-weight:800;letter-spacing:.1em">CHINA PROVINCE PUZZLE</div>
   <h1>Multiplayer room</h1>
-  <p>Create a room and host a timed race, or join an existing room with its six-digit code.</p>
+  <p>Create and host a timed race. Players join from the main puzzle page using the six-digit room code.</p>
 </section>
 
-<div id="entry" class="grid">
-  <section class="panel">
-    <h2>Host a game</h2>
-    <p>Choose the time limit. Players can join until you start the match.</p>
-    <label class="field">Time limit (seconds)
-      <input id="timeLimit" type="number" min="30" max="3600" step="15" value="180">
-    </label>
-    <button id="createBtn">Create room</button>
-    <div id="createError" class="error"></div>
-  </section>
-  <section class="panel">
-    <h2>Join a game</h2>
-    <p>Enter the room code shown on the host's screen and choose a display name.</p>
-    <label class="field">Room code
-      <input id="roomCode" inputmode="numeric" maxlength="6" placeholder="123456">
-    </label>
-    <label class="field">Your name
-      <input id="playerName" maxlength="20" placeholder="Name">
-    </label>
-    <button id="joinBtn">Join room</button>
-    <div id="joinError" class="error"></div>
-  </section>
-</div>
+<section id="entry" class="panel">
+  <h2>Host a game</h2>
+  <p>Choose the time limit. Players can join from the main puzzle page until you start the match.</p>
+  <label class="field">Time limit (seconds)
+    <input id="timeLimit" type="number" min="30" max="3600" step="15" value="180">
+  </label>
+  <button id="createBtn">Create room</button>
+  <div id="createError" class="error"></div>
+</section>
 
 <section id="hostPanel" class="panel hidden">
   <div class="row" style="justify-content:space-between">
@@ -119,22 +105,11 @@ byId("createBtn").onclick=function(){
         code=result.code;hostToken=result.host_token;
         byId("entry").classList.add("hidden");byId("hostPanel").classList.remove("hidden");
         byId("roomCodeDisplay").textContent=code;
-        var link=location.origin+location.pathname+"?join="+code;
+        var link=location.origin+"/games/china-province-puzzle/index.html?join="+code;
         byId("joinLink").value=link;
         byId("hostTimer").textContent=formatTime(limit);
         pollHost();pollId=setInterval(pollHost,900);
     }).catch(function(error){showError("createError",error.message);byId("createBtn").disabled=false;});
-};
-byId("joinBtn").onclick=function(){
-    showError("joinError","");
-    var room=byId("roomCode").value.replace(/\D/g,"").slice(0,6);
-    var name=byId("playerName").value.trim();
-    if(room.length!==6){showError("joinError","Enter the six-digit room code.");return;}
-    if(!name){showError("joinError","Enter a display name.");return;}
-    byId("joinBtn").disabled=true;
-    request(api+"/"+room+"/join","POST",{name:name}).then(function(result){
-        location.href="index.html?room="+room+"&token="+encodeURIComponent(result.player_token)+"&role=player";
-    }).catch(function(error){showError("joinError",error.message);byId("joinBtn").disabled=false;});
 };
 byId("startBtn").onclick=function(){
     byId("startBtn").disabled=true;
@@ -145,8 +120,7 @@ byId("copyLink").onclick=function(){
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(function(){byId("copyLink").textContent="Copied";});}
     else{document.execCommand("copy");byId("copyLink").textContent="Copied";}
 };
-var params=new URLSearchParams(location.search),joinCode=params.get("join");
-if(joinCode)byId("roomCode").value=joinCode.replace(/\D/g,"").slice(0,6);
+
 })();
 </script>
 </body>
