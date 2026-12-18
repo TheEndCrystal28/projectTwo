@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Province Puzzle Multiplayer</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#20312d;background:#f3f5f1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px}
+main{width:min(920px,100%);margin:30px auto}.panel{background:#fff;border:1px solid #dce5df;border-radius:20px;padding:26px;box-shadow:0 12px 36px #233e3310;margin-bottom:16px}
+h1{margin:0 0 8px;color:#1c4035;font-size:clamp(28px,5vw,42px)}h2{margin:0 0 14px;font-size:22px}p{color:#71817b;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:block;margin:14px 0;color:#52665d;font-weight:700;font-size:14px}
+input{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #dce5df;border-radius:11px;font:inherit;color:#20312d}
+button{border:0;border-radius:11px;padding:12px 18px;background:#28745c;color:white;font:inherit;font-weight:800;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#edf2ee;color:#36564b}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.code{font-size:clamp(32px,7vw,54px);font-weight:900;letter-spacing:.14em;color:#28745c;font-variant-numeric:tabular-nums}
+.muted{color:#71817b}.hidden{display:none!important}.error{color:#b14e43;font-weight:700;min-height:24px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1ed}th{font-size:12px;color:#71817b;text-transform:uppercase;letter-spacing:.06em}td{font-weight:650}td:last-child,th:last-child{text-align:right}
+.status{display:inline-block;border-radius:999px;background:#edf2ee;padding:6px 10px;font-size:13px;font-weight:800}.status.running{background:#e1f3e8;color:#28745c}.status.finished{background:#f7ead1;color:#8a6425}
+@media(max-width:680px){body{padding:12px}.grid{grid-template-columns:1fr}.panel{padding:20px}.hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel">
+  <div class="muted" style="font-weight:800;letter-spacing:.1em">CHINA PROVINCE PUZZLE</div>
+  <h1>Multiplayer room</h1>
+  <p>Create a room and host a timed race, or join an existing room with its six-digit code.</p>
+</section>
+
+<div id="entry" class="grid">
+  <section class="panel">
+    <h2>Host a game</h2>
+    <p>Choose the time limit. Players can join until you start the match.</p>
+    <label class="field">Time limit (seconds)
+      <input id="timeLimit" type="number" min="30" max="3600" step="15" value="180">
+    </label>
+    <button id="createBtn">Create room</button>
+    <div id="createError" class="error"></div>
+  </section>
+  <section class="panel">
+    <h2>Join a game</h2>
+    <p>Enter the room code shown on the host's screen and choose a display name.</p>
+    <label class="field">Room code
+      <input id="roomCode" inputmode="numeric" maxlength="6" placeholder="123456">
+    </label>
+    <label class="field">Your name
+      <input id="playerName" maxlength="20" placeholder="Name">
+    </label>
+    <button id="joinBtn">Join room</button>
+    <div id="joinError" class="error"></div>
+  </section>
+</div>
+
+<section id="hostPanel" class="panel hidden">
+  <div class="row" style="justify-content:space-between">
+    <div><div class="muted">ROOM CODE</div><div id="roomCodeDisplay" class="code"></div></div>
+    <span id="roomStatus" class="status">Waiting for players</span>
+  </div>
+  <p>Share this room code with players, or send them this link:</p>
+  <div class="row"><input id="joinLink" readonly style="flex:1;min-width:220px"><button id="copyLink" class="secondary">Copy link</button></div>
+  <div class="row" style="justify-content:space-between;margin-top:20px">
+    <h2 style="margin:0">Leaderboard</h2>
+    <span id="playerCount" class="muted">0 players</span>
+  </div>
+  <table><thead><tr><th>Rank</th><th>Player</th><th>Provinces</th><th>Finished in</th></tr></thead><tbody id="leaderboard"><tr><td colspan="4" class="muted">Waiting for players…</td></tr></tbody></table>
+  <div class="row" style="justify-content:space-between;margin-top:22px">
+    <div><div class="muted">TIME REMAINING</div><div id="hostTimer" class="code">03:00</div></div>
+    <button id="startBtn" disabled>Start game</button>
+  </div>
+  <p id="hostMessage" class="muted">The timer starts when you press Start game.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var api="/api/rooms",code="",hostToken="",pollId=null;
+function byId(id){return document.getElementById(id);}
+function request(url,method,data){
+    return fetch(url,{method:method||"GET",headers:data?{"Content-Type":"application/json"}:{},body:data?JSON.stringify(data):undefined,cache:"no-store"})
+        .then(function(response){return response.json().then(function(body){if(!response.ok)throw new Error(body.error||"Request failed.");return body;});});
+}
+function showError(id,message){byId(id).textContent=message||"";}
+function formatTime(seconds){if(seconds===null||seconds===undefined)return "--:--";var m=Math.floor(seconds/60),s=seconds%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function drawLeaderboard(players){
+    var body=byId("leaderboard");
+    if(!players.length){body.innerHTML='<tr><td colspan="4" class="muted">Waiting for players…</td></tr>';return;}
+    body.innerHTML="";
+    players.forEach(function(player){
+        var row=document.createElement("tr");
+        var values=[player.rank,player.name,player.placed+" / 34",player.finish_time||"—"];
+        values.forEach(function(value){var cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+        body.appendChild(row);
+    });
+}
+function pollHost(){
+    request(api+"/"+code+"?role=host&token="+encodeURIComponent(hostToken)).then(function(room){
+        byId("playerCount").textContent=room.player_count+" player"+(room.player_count===1?"":"s");
+        byId("hostTimer").textContent=room.status==="waiting"?formatTime(room.time_limit):formatTime(room.remaining_seconds);
+        byId("roomStatus").textContent=room.status==="waiting"?"Waiting for players":room.status==="running"?"Game in progress":"Game finished";
+        byId("roomStatus").className="status "+room.status;
+        byId("startBtn").disabled=room.status!=="waiting"||room.player_count===0;
+        drawLeaderboard(room.players);
+        if(room.status==="finished"){
+            byId("startBtn").classList.add("hidden");
+            byId("hostMessage").textContent=room.end_reason==="time_limit"?"Time is up. Final leaderboard:":"Everyone has finished. Final leaderboard:";
+            clearInterval(pollId);
+        }else if(room.status==="running"){
+            byId("hostMessage").textContent="Live progress updates from all players.";
+        }
+    }).catch(function(error){byId("hostMessage").textContent=error.message;});
+}
+byId("createBtn").onclick=function(){
+    showError("createError","");
+    var limit=parseInt(byId("timeLimit").value,10);
+    if(!limit||limit<30||limit>3600){showError("createError","Choose a time between 30 and 3600 seconds.");return;}
+    byId("createBtn").disabled=true;
+    request(api,"POST",{time_limit:limit}).then(function(result){
+        code=result.code;hostToken=result.host_token;
+        byId("entry").classList.add("hidden");byId("hostPanel").classList.remove("hidden");
+        byId("roomCodeDisplay").textContent=code;
+        var link=location.origin+location.pathname+"?join="+code;
+        byId("joinLink").value=link;
+        byId("hostTimer").textContent=formatTime(limit);
+        pollHost();pollId=setInterval(pollHost,900);
+    }).catch(function(error){showError("createError",error.message);byId("createBtn").disabled=false;});
+};
+byId("joinBtn").onclick=function(){
+    showError("joinError","");
+    var room=byId("roomCode").value.replace(/\D/g,"").slice(0,6);
+    var name=byId("playerName").value.trim();
+    if(room.length!==6){showError("joinError","Enter the six-digit room code.");return;}
+    if(!name){showError("joinError","Enter a display name.");return;}
+    byId("joinBtn").disabled=true;
+    request(api+"/"+room+"/join","POST",{name:name}).then(function(result){
+        location.href="index.html?room="+room+"&token="+encodeURIComponent(result.player_token)+"&role=player";
+    }).catch(function(error){showError("joinError",error.message);byId("joinBtn").disabled=false;});
+};
+byId("startBtn").onclick=function(){
+    byId("startBtn").disabled=true;
+    request(api+"/"+code+"/start","POST",{host_token:hostToken}).then(pollHost).catch(function(error){byId("hostMessage").textContent=error.message;byId("startBtn").disabled=false;});
+};
+byId("copyLink").onclick=function(){
+    var input=byId("joinLink");input.select();input.setSelectionRange(0,99999);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(function(){byId("copyLink").textContent="Copied";});}
+    else{document.execCommand("copy");byId("copyLink").textContent="Copied";}
+};
+var params=new URLSearchParams(location.search),joinCode=params.get("join");
+if(joinCode)byId("roomCode").value=joinCode.replace(/\D/g,"").slice(0,6);
+})();
+</script>
+</body>
+</html>
