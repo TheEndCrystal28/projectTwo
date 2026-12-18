@@ -65,6 +65,8 @@ def room_snapshot(room, viewer=None):
     remaining = None
     if room["status"] == "running":
         remaining = max(0, int(math.ceil(room["deadline"] - now)))
+    elif room["status"] == "finished" and room["end_reason"] == "time_limit":
+        remaining = 0
     players = []
     for player in room["players"].values():
         finish_seconds = player["finish_seconds"]
