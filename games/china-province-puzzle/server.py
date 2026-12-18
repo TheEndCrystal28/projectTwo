@@ -146,16 +146,16 @@ class Handler(SimpleHTTPRequestHandler):
         with LOCK:
             room = ROOMS.get(code)
             if not room:
-                return self.send_json(404, {"error": "Room not found."})
+                return self.send_json(404, {"error": "房间不存在或已过期。"})
             if role == "host":
                 if not secrets.compare_digest(token, room["host_token"]):
-                    return self.send_json(403, {"error": "Invalid host token."})
+                    return self.send_json(403, {"error": "主持人身份验证失败。"})
                 viewer = "host"
             else:
                 player = next((p for p in room["players"].values()
                                if secrets.compare_digest(token, p["token"])), None)
                 if not player:
-                    return self.send_json(403, {"error": "Invalid player token."})
+                    return self.send_json(403, {"error": "玩家身份验证失败。"})
                 viewer = token
             room["last_activity"] = time.time()
             return self.send_json(200, room_snapshot(room, viewer))
@@ -164,7 +164,7 @@ class Handler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         data = self.read_json()
         if not isinstance(data, dict):
-            return self.send_json(400, {"error": "Invalid JSON request."})
+            return self.send_json(400, {"error": "请求数据格式无效。"})
         path = parsed.path.rstrip("/")
 
         if path == "/api/rooms":
@@ -181,7 +181,7 @@ class Handler(SimpleHTTPRequestHandler):
                         code = candidate
                         break
                 if code is None:
-                    return self.send_json(503, {"error": "Could not allocate a room."})
+                    return self.send_json(503, {"error": "暂时无法创建房间，请稍后重试。"})
                 room = {
                     "code": code,
                     "host_token": secrets.token_urlsafe(32),
@@ -203,24 +203,24 @@ class Handler(SimpleHTTPRequestHandler):
 
         parts = path.split("/")
         if len(parts) < 4 or parts[1] != "api" or parts[2] != "rooms":
-            return self.send_json(404, {"error": "Unknown endpoint."})
+            return self.send_json(404, {"error": "请求的接口不存在。"})
         code = parts[3].upper()
         action = parts[4] if len(parts) > 4 else ""
         with LOCK:
             room = ROOMS.get(code)
             if not room:
-                return self.send_json(404, {"error": "Room not found."})
+                return self.send_json(404, {"error": "房间不存在或已过期。"})
             update_room(room)
             room["last_activity"] = time.time()
 
             if action == "join":
                 if room["status"] != "waiting":
-                    return self.send_json(409, {"error": "This room has already started."})
+                    return self.send_json(409, {"error": "比赛已经开始，无法加入。"})
                 name = clean_name(data.get("name"))
                 if not name:
-                    return self.send_json(400, {"error": "Enter a player name."})
+                    return self.send_json(400, {"error": "请输入玩家昵称。"})
                 if len(room["players"]) >= 100:
-                    return self.send_json(409, {"error": "This room is full."})
+                    return self.send_json(409, {"error": "房间人数已满。"})
                 player_id = secrets.token_hex(8)
                 token = secrets.token_urlsafe(32)
                 room["players"][player_id] = {
@@ -240,11 +240,11 @@ class Handler(SimpleHTTPRequestHandler):
             if action == "start":
                 if not secrets.compare_digest(str(data.get("host_token", "")),
                                               room["host_token"]):
-                    return self.send_json(403, {"error": "Invalid host token."})
+                    return self.send_json(403, {"error": "主持人身份验证失败。"})
                 if room["status"] != "waiting":
-                    return self.send_json(409, {"error": "The match has already started."})
+                    return self.send_json(409, {"error": "比赛已经开始。"})
                 if not room["players"]:
-                    return self.send_json(409, {"error": "At least one player must join first."})
+                    return self.send_json(409, {"error": "至少需要一名玩家加入后才能开始比赛。"})
                 room["status"] = "running"
                 room["started_at"] = time.time()
                 room["deadline"] = room["started_at"] + room["time_limit"]
@@ -255,9 +255,9 @@ class Handler(SimpleHTTPRequestHandler):
                 player = next((p for p in room["players"].values()
                                if secrets.compare_digest(token, p["token"])), None)
                 if not player:
-                    return self.send_json(403, {"error": "Invalid player token."})
+                    return self.send_json(403, {"error": "玩家身份验证失败。"})
                 if room["status"] != "running":
-                    return self.send_json(409, {"error": "The match is not running."})
+                    return self.send_json(409, {"error": "比赛尚未开始或已经结束。"})
                 names = data.get("placed_names", [])
                 if not isinstance(names, list):
                     names = []
@@ -278,9 +278,9 @@ class Handler(SimpleHTTPRequestHandler):
                     if secrets.compare_digest(token, player["token"]):
                         del room["players"][player_id]
                         return self.send_json(200, {"ok": True})
-                return self.send_json(403, {"error": "Invalid player token."})
+                return self.send_json(403, {"error": "玩家身份验证失败。"})
 
-        return self.send_json(404, {"error": "Unknown endpoint."})
+        return self.send_json(404, {"error": "请求的接口不存在。"})
 
 
 def expire_inactive_rooms(now=None):
@@ -305,8 +305,8 @@ def cleanup_rooms():
 def main():
     threading.Thread(target=cleanup_rooms, daemon=True).start()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print("Province puzzle room server listening on http://%s:%d" % (HOST, PORT))
-    print("Open /games/china-province-puzzle/multiplayer.html on this server.")
+    print("中国省份拼图多人房间服务已启动：http://%s:%d" % (HOST, PORT))
+    print("主持人请访问 /games/china-province-puzzle/multiplayer.html 创建房间。")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
