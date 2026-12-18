@@ -75,6 +75,24 @@ class RoomStateTests(unittest.TestCase):
         self.assertEqual(state["your_placed_names"], ["安徽", "福建"])
         self.assertNotIn("placed_names", state["players"][0])
 
+    def test_rooms_expire_after_ten_minutes_of_inactivity(self):
+        self.assertEqual(server.ROOM_TTL, 600)
+        room = make_room()
+        room["last_activity"] = 1000
+        server.ROOMS[room["code"]] = room
+        removed = server.expire_inactive_rooms(now=1601)
+        self.assertEqual(removed, [room["code"]])
+        self.assertNotIn(room["code"], server.ROOMS)
+
+    def test_recently_active_rooms_are_kept(self):
+        room = make_room()
+        room["last_activity"] = 1000
+        server.ROOMS[room["code"]] = room
+        removed = server.expire_inactive_rooms(now=1599)
+        self.assertEqual(removed, [])
+        self.assertIn(room["code"], server.ROOMS)
+        del server.ROOMS[room["code"]]
+
 
 if __name__ == "__main__":
     unittest.main()
