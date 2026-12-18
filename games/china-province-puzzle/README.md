@@ -40,8 +40,9 @@ python3 games/china-province-puzzle/server.py
 
 默认监听 `0.0.0.0:8765`，并同时提供游戏静态文件和房间 API。房间状态保存在服务器内存中；服务器重启后，当前房间会消失。房间在最后一次活动（创建、加入、轮询或提交进度）后 10 分钟自动过期。
 
-- 主持人打开 `http://HOST-IP:8765/games/china-province-puzzle/multiplayer.html`，设置时间并创建房间。
-- 玩家在同一局域网打开主持人提供的链接，或输入六位房间码和昵称。
+- 主持人专门打开 `multiplayer.html`，设置时间并创建房间；该页面只提供建房和主持控制。
+- 玩家打开 `index.html`，输入六位房间码和昵称加入；主持人分享的链接也会直接打开 `index.html` 并预填房间码。
+- `index.html` 同时保留单人游戏入口；玩家不需要访问 `multiplayer.html`。
 - 玩家全部加入后，主持人点击 **Start game**。倒计时从服务器端开始。
 - 排行榜按已放置数量排序；完成全部 34 块的玩家会显示服务器记录的完成时间。
 - 时间耗尽或所有已加入玩家完成拼图时，比赛结束。
@@ -87,6 +88,6 @@ python3 games/china-province-puzzle/server.py
 
 5. 在 VPS 防火墙和云服务安全组中只开放 TCP 80、443；不要开放 8765。systemd 服务只监听 `127.0.0.1:8765`。
 
-之后所有人访问 `https://puzzle.example.com/games/china-province-puzzle/multiplayer.html` 即可创建房间或加入房间。每个房间创建者都是该局主持人，只有该房间主持人能开始比赛。
+主持人访问 `https://puzzle.example.com/games/china-province-puzzle/multiplayer.html` 创建并管理房间。玩家访问 `https://puzzle.example.com/games/china-province-puzzle/index.html` 加入房间或进行单人游戏。每个房间创建者都是该局主持人，只有该房间主持人能开始比赛。
 
 **部署限制：** 当前版本把房间存在单个 Python 进程的内存中，适合单台 VPS、单个服务进程。重启服务会清空房间；多实例负载均衡需要共享存储（例如 Redis），目前尚未实现。10 分钟是无活动超时，不是比赛时长上限；只要房间持续有活动，较长的比赛不会被清除。
