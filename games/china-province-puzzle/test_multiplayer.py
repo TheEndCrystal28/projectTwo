@@ -25,12 +25,12 @@ def make_room():
             "a": {
                 "id": "a", "token": "a-token", "name": "Alpha",
                 "placed_names": ["安徽", "福建"], "finished": False,
-                "finish_seconds": None
+                "finish_seconds": None, "last_seen": time.time()
             },
             "b": {
                 "id": "b", "token": "b-token", "name": "Beta",
                 "placed_names": ["安徽"], "finished": False,
-                "finish_seconds": None
+                "finish_seconds": None, "last_seen": time.time()
             }
         }
     }
@@ -83,6 +83,23 @@ class RoomStateTests(unittest.TestCase):
         removed = server.expire_inactive_rooms(now=1601)
         self.assertEqual(removed, [room["code"]])
         self.assertNotIn(room["code"], server.ROOMS)
+
+    def test_disconnected_players_are_removed(self):
+        room = make_room()
+        room["last_activity"] = 1005
+        room["players"]["a"]["last_seen"] = 1005
+        room["players"]["b"]["last_seen"] = 1000
+        server.ROOMS[room["code"]] = room
+        server.expire_inactive_rooms(now=1007)
+        self.assertEqual(
+            [p["name"] for p in room["players"].values()],
+            ["Alpha"]
+        )
+        del server.ROOMS[room["code"]]
+
+    def test_player_timeout_is_shorter_than_room_timeout(self):
+        self.assertEqual(server.PLAYER_TTL, 6)
+        self.assertLess(server.PLAYER_TTL, server.ROOM_TTL)
 
     def test_recently_active_rooms_are_kept(self):
         room = make_room()
