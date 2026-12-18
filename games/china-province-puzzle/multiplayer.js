@@ -7,6 +7,14 @@ function query(name){
 }
 var room=query("room"),token=query("token"),role=query("role"),api="/api/rooms/";
 if(!room||!token||role!=="player")return;
+var navigationType="",navigationEntries=window.performance&&performance.getEntriesByType?performance.getEntriesByType("navigation"):[];
+if(navigationEntries&&navigationEntries.length)navigationType=navigationEntries[0].type;
+else if(window.performance&&performance.navigation&&performance.navigation.type===1)navigationType="reload";
+if(navigationType==="reload"){
+    fetch(api+room+"/leave",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({player_token:token}),keepalive:true}).catch(function(){});
+    location.replace("index.html");
+    return;
+}
 window.PROVINCE_MULTIPLAYER=true;
 window.PROVINCE_MATCH_ENDED=false;
 var started=false,restored=false,lastPosted="",pollId=null;
@@ -80,4 +88,10 @@ window.addEventListener("province-progress",function(event){
 });
 poll();
 pollId=setInterval(poll,900);
+window.addEventListener("pagehide",function(){
+    if(pollId)clearInterval(pollId);
+    try{
+        fetch(api+room+"/leave",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({player_token:token}),keepalive:true}).catch(function(){});
+    }catch(ignore){}
+});
 })();
