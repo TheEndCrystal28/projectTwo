@@ -160,7 +160,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         parsed = urlparse(self.path)
         data = self.read_json()
-        if data is None:
+        if not isinstance(data, dict):
             return self.send_json(400, {"error": "Invalid JSON request."})
         path = parsed.path.rstrip("/")
 
