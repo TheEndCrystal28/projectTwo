@@ -112,7 +112,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         message = fmt % args
-        if "/api/rooms/" in message and "?" in message:
+        if "?" in message:
             message = message.split("?", 1)[0] + " [query redacted]"
         print("[province-server] " + message)
 
