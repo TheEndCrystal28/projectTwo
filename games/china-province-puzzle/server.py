@@ -283,14 +283,23 @@ class Handler(SimpleHTTPRequestHandler):
         return self.send_json(404, {"error": "Unknown endpoint."})
 
 
+def expire_inactive_rooms(now=None):
+    if now is None:
+        now = time.time()
+    cutoff = now - ROOM_TTL
+    removed = []
+    with LOCK:
+        for code, room in list(ROOMS.items()):
+            if room["last_activity"] < cutoff:
+                del ROOMS[code]
+                removed.append(code)
+    return removed
+
+
 def cleanup_rooms():
     while True:
         time.sleep(30)
-        cutoff = time.time() - ROOM_TTL
-        with LOCK:
-            for code, room in list(ROOMS.items()):
-                if room["last_activity"] < cutoff:
-                    del ROOMS[code]
+        expire_inactive_rooms()
 
 
 def main():
