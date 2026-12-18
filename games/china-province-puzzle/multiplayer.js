@@ -40,6 +40,8 @@ function poll(){
     request(api+room+"?role=player&token="+encodeURIComponent(token)).then(function(state){
         if(state.status==="waiting"){
             banner.textContent="Room "+room+" · Waiting for host to start · "+state.player_count+" players";
+            var soloStart=document.getElementById("startBtn");
+            if(soloStart)soloStart.style.display="none";
             return;
         }
         if(state.status==="running"){
