@@ -1,0 +1,22 @@
+[Unit]
+Description=China Province Puzzle multiplayer room server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/projectTwo
+Environment=PROVINCE_SERVER_HOST=127.0.0.1
+Environment=PROVINCE_SERVER_PORT=8765
+ExecStart=/usr/bin/python3 /opt/projectTwo/games/china-province-puzzle/server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/projectTwo
+
+[Install]
+WantedBy=multi-user.target
